@@ -1,11 +1,9 @@
-// Sends a "new feedback" email to a member via Gmail SMTP, using an app
-// password stored as secrets (SMTP_USERNAME / SMTP_PASSWORD). Never expose
-// those to the browser, this function is the only thing that reads them.
+// Emails a member when their mentor's feedback arrives.
 //
-// Only a signed-in mentor can trigger it, and only for a real member: the
-// recipient's address and name are looked up here from the member id, never
-// taken from the request, so this can't be used to email arbitrary people.
-// (Older pages also send "to"/"memberName"; those are ignored.)
+// Called from the browser with { requestId } right after the database function
+// send_mentor_feedback() succeeds, with the mentor's own login token. The member
+// and the address are looked up here, and each reply emails only once. The
+// feedback itself is not in the email: the member reads it after logging in.
 
 import nodemailer from "npm:nodemailer@^7";
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -13,10 +11,8 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 const SMTP_USERNAME = Deno.env.get("SMTP_USERNAME");
 const SMTP_PASSWORD = Deno.env.get("SMTP_PASSWORD");
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
-const SUPABASE_ANON_KEY = Deno.env.get("SUPABASE_ANON_KEY")!;
-const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const SITE_URL = "https://engkorkorean.com/";
-const MAX_FEEDBACK_CHARS = 4000;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -24,76 +20,59 @@ const corsHeaders = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
-}
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+
+const sendMail = (to: string, subject: string, text: string) =>
+  nodemailer.createTransport({
+    host: "smtp.gmail.com", port: 465, secure: true,
+    auth: { user: SMTP_USERNAME, pass: SMTP_PASSWORD },
+  }).sendMail({ from: `"EngKor" <${SMTP_USERNAME}>`, to, subject, text });
 
 Deno.serve(async (req) => {
-  if (req.method === "OPTIONS") {
-    return new Response(null, { headers: corsHeaders });
-  }
-
-  if (!SMTP_USERNAME || !SMTP_PASSWORD) {
-    return json({ error: "SMTP_USERNAME/SMTP_PASSWORD secrets are not set on this function" }, 500);
-  }
+  if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
+  if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
+  if (!SMTP_USERNAME || !SMTP_PASSWORD) return json({ error: "SMTP secrets are not set on this function" }, 500);
 
   try {
-    // Who is asking: must be a signed-in mentor (role 'leader' in the database).
     const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-    const { data: userData } = await createClient(SUPABASE_URL, SUPABASE_ANON_KEY).auth.getUser(token);
+    const admin = createClient(SUPABASE_URL, SERVICE_ROLE_KEY);
+    const { data: userData } = await admin.auth.getUser(token);
     if (!userData?.user) return json({ error: "NOT_SIGNED_IN" }, 401);
 
-    const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-    const { data: sender } = await admin.from("profiles").select("role").eq("id", userData.user.id).maybeSingle();
-    if (sender?.role !== "leader") return json({ error: "MENTORS_ONLY" }, 403);
+    const { requestId } = await req.json();
+    if (typeof requestId !== "string" || !/^[0-9a-f-]{36}$/.test(requestId)) return json({ error: "INVALID_REQUEST" }, 400);
 
-    const { memberId, feedbackText } = await req.json();
-    const text = String(feedbackText || "").trim();
-    if (!memberId || !text) return json({ error: "memberId and feedbackText are required" }, 400);
-    if (text.length > MAX_FEEDBACK_CHARS) return json({ error: "FEEDBACK_TOO_LONG" }, 400);
+    // Only the mentor who wrote this reply can trigger its email.
+    const { data: feedback, error } = await admin.from("mentor_feedback")
+      .update({ member_notified_at: new Date().toISOString() })
+      .eq("request_id", requestId).eq("mentor_id", userData.user.id).is("member_notified_at", null)
+      .select("request_id, mentor_name").maybeSingle();
+    if (error) throw error;
+    if (!feedback) return json({ ok: true, skipped: "already sent or not yours" });
 
-    // Who receives it: looked up here, only an existing member who isn't leaving.
-    const { data: member } = await admin
-      .from("profiles")
-      .select("email,name,nickname,role,deletion_requested_at")
-      .eq("id", memberId)
-      .maybeSingle();
-    if (!member || member.role !== "member" || member.deletion_requested_at || !member.email) {
-      return json({ error: "MEMBER_NOT_FOUND" }, 404);
-    }
-
-    // Free trial members who haven't bought a 30-day pass get a short invite.
-    const { data: paidPasses, error: paidErr } = await admin
-      .from("applications")
-      .select("id")
-      .eq("member_id", memberId)
-      .eq("is_trial", false)
-      .limit(1);
-    const trialOnly = !paidErr && (paidPasses || []).length === 0;
-
-    const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true,
-      auth: { user: SMTP_USERNAME, pass: SMTP_PASSWORD },
-    });
-
-    await transporter.sendMail({
-      from: `"EngKor" <${SMTP_USERNAME}>`,
-      to: member.email,
-      subject: "New feedback from your EngKor mentor",
-      text:
+    try {
+      const { data: request, error: requestError } = await admin.from("feedback_requests")
+        .select("member_id, entry_date").eq("id", requestId).single();
+      if (requestError) throw requestError;
+      const { data: member, error: memberError } = await admin.from("profiles")
+        .select("name, nickname, email, deletion_requested_at").eq("id", request.member_id).maybeSingle();
+      if (memberError) throw memberError;
+      if (!member?.email || member.deletion_requested_at) return json({ ok: true, skipped: "member not available" });
+      await sendMail(
+        member.email,
+        "Your Korean mentor feedback is here",
         `Hi ${member.nickname || member.name || "there"},\n\n` +
-        `Your mentor just left new feedback on your challenge:\n\n` +
-        `"${text}"\n\n` +
-        `Log in to see it: ${SITE_URL}` +
-        (trialOnly
-          ? `\n\nEnjoyed your free day? Keep going with a 30-day challenge: Writing and Speaking every day, with feedback from a Korean mentor. Start anytime from your dashboard.`
-          : ""),
-    });
-
+          `${feedback.mentor_name} just sent feedback on your ${request.entry_date} journal entry.\n\nLog in to read it: ${SITE_URL}`,
+      );
+    } catch (err) {
+      // Not sent: release it so the next call can try again.
+      await admin.from("mentor_feedback").update({ member_notified_at: null }).eq("request_id", requestId);
+      throw err;
+    }
     return json({ ok: true });
   } catch (err) {
-    return json({ error: String(err) }, 500);
+    console.error("notify-feedback failed:", String(err));
+    return json({ error: "SEND_FAILED" }, 500);
   }
 });
