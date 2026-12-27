@@ -1,16 +1,12 @@
 // Gives the browser short-lived, signed links to the private R2 bucket where
-// check-in photos and recordings live, so files go straight between the
-// member's browser and R2 and never pass through (or bloat) the database.
-// The database only keeps a path like "r2:<member id>/<date>/<kind>-<id>.<ext>".
+// diary photos live, so files go straight between the member's browser and R2
+// and never pass through the database. The database only keeps a path like
+// "r2:<member id>/<date>/diary-<id>.jpg" (table diary_photos).
 //
-//   upload  -> a 10-minute PUT link, only for the member's own check-in on a
-//              date their 30-day pass allows (same rule as the DB trigger).
-//   feedback-upload -> a 10-minute PUT link for a mentor's voice clip (Speaking
-//              feedback, 30 seconds or less), stored in the member's own folder so
-//              it's deleted together with the member's account.
-//   view    -> 1-hour GET links: members only for their own files, leaders for anyone's.
-//   delete  -> removes one of the member's own check-in files (Remove, or a
-//              replaced upload); mentors can also remove voice clips they added.
+//   upload -> a 10-minute PUT link for one of the member's own diary photos.
+//   view   -> 1-hour GET links, only for the member's own files. Mentors can't
+//             open photos: they only see the text sent with a feedback request.
+//   delete -> removes one of the member's own files.
 //
 // Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET.
 // Deploy with "Enforce JWT verification" on: callers send their own login token.
@@ -31,18 +27,9 @@ const VIEW_LINK_SECONDS = 3600;
 const MAX_VIEW_PATHS = 200;
 const PATH_PREFIX = "r2:";
 
-// What each check-in part may be, and the file extension it's stored under.
-const AUDIO_TYPES: Record<string, string> = {
-  "audio/webm": "webm", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/m4a": "m4a", "audio/aac": "aac",
-  "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/ogg": "ogg", "audio/wav": "wav", "audio/x-wav": "wav",
-  "video/webm": "webm", "video/mp4": "m4a", "": "audio",
-};
-const KINDS: Record<string, { maxBytes: number; types: Record<string, string> }> = {
-  diary: { maxBytes: 8 * 1024 * 1024, types: { "image/jpeg": "jpg" } },
-  shadowing: { maxBytes: 6 * 1024 * 1024, types: AUDIO_TYPES },
-  feedback: { maxBytes: 6 * 1024 * 1024, types: AUDIO_TYPES },
-};
-const MEMBER_KINDS = ["diary", "shadowing"];
+// Photos are resized to JPEG in the browser before upload.
+const PHOTO_TYPE = "image/jpeg";
+const MAX_PHOTO_BYTES = 8 * 1024 * 1024;
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -91,61 +78,33 @@ Deno.serve(async (req) => {
   try { body = await req.json(); } catch { return json({ error: "Invalid JSON body" }, 400); }
 
   const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
-  const isLeader = async () => {
-    const { data: me } = await admin.from("profiles").select("role").eq("id", uid).maybeSingle();
-    return me?.role === "leader";
-  };
-
+  const { data: me } = await admin.from("profiles").select("deletion_requested_at").eq("id", uid).maybeSingle();
+  if (!me || me.deletion_requested_at) return json({ error: "ACCOUNT_NOT_ACTIVE" }, 403);
   try {
     if (body.action === "upload") {
-      if (!MEMBER_KINDS.includes(body.kind)) return json({ error: "INVALID_KIND" }, 400);
-      const kind = KINDS[body.kind];
-      if (!kind) return json({ error: "INVALID_KIND" }, 400);
       if (typeof body.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(body.date)) return json({ error: "INVALID_DATE" }, 400);
       const type = String(body.contentType || "").split(";")[0].trim().toLowerCase();
-      const ext = kind.types[type];
-      if (!ext) return json({ error: "UNSUPPORTED_FILE_TYPE" }, 400);
+      if (type !== PHOTO_TYPE) return json({ error: "UNSUPPORTED_FILE_TYPE" }, 400);
       const size = Number(body.size);
-      if (!Number.isFinite(size) || size <= 0 || size > kind.maxBytes) return json({ error: "FILE_TOO_LARGE" }, 400);
+      if (!Number.isFinite(size) || size <= 0 || size > MAX_PHOTO_BYTES) return json({ error: "FILE_TOO_LARGE" }, 400);
 
-      // Same rule the database enforces on save: only inside the member's 30-day pass.
-      const asUser = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { global: { headers: { Authorization: `Bearer ${token}` } } });
-      const { data: allowed, error: ruleError } = await asUser.rpc("can_submit_on", { p_date: body.date });
-      if (ruleError) throw ruleError;
-      if (!allowed) return json({ error: "CHALLENGE_CLOSED" }, 403);
+      // The diary is saved first, so a photo always belongs to an existing entry.
+      const { data: diary, error: diaryError } = await admin.from("diaries").select("id")
+        .eq("member_id", uid).eq("date", body.date).maybeSingle();
+      if (diaryError) throw diaryError;
+      if (!diary) return json({ error: "DIARY_NOT_FOUND" }, 404);
 
-      const key = `${uid}/${body.date}/${body.kind}-${crypto.randomUUID()}.${ext}`;
-      return json({ path: PATH_PREFIX + key, uploadUrl: await signedLink("PUT", key, UPLOAD_LINK_SECONDS) });
-    }
-
-    if (body.action === "feedback-upload") {
-      if (!(await isLeader())) return json({ error: "MENTORS_ONLY" }, 403);
-      const memberId = String(body.memberId || "");
-      if (!/^[0-9a-f-]{36}$/.test(memberId)) return json({ error: "INVALID_MEMBER" }, 400);
-      if (typeof body.date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(body.date)) return json({ error: "INVALID_DATE" }, 400);
-      const type = String(body.contentType || "").split(";")[0].trim().toLowerCase();
-      const ext = KINDS.feedback.types[type];
-      if (!ext) return json({ error: "UNSUPPORTED_FILE_TYPE" }, 400);
-      const size = Number(body.size);
-      if (!Number.isFinite(size) || size <= 0 || size > KINDS.feedback.maxBytes) return json({ error: "FILE_TOO_LARGE" }, 400);
-
-      // Only for a Speaking check-in that actually exists.
-      const { data: sub } = await admin.from("submissions").select("has_shadowing")
-        .eq("member_id", memberId).eq("date", body.date).maybeSingle();
-      if (!sub?.has_shadowing) return json({ error: "NO_SPEAKING_CHECKIN" }, 404);
-
-      const key = `${memberId}/${body.date}/feedback-${crypto.randomUUID()}.${ext}`;
+      const key = `${uid}/${body.date}/diary-${crypto.randomUUID()}.jpg`;
       return json({ path: PATH_PREFIX + key, uploadUrl: await signedLink("PUT", key, UPLOAD_LINK_SECONDS) });
     }
 
     if (body.action === "view") {
       const paths: unknown[] = Array.isArray(body.paths) ? body.paths.slice(0, MAX_VIEW_PATHS) : [];
-      const leader = await isLeader();
       const urls: Record<string, string> = {};
       for (const path of paths) {
         const key = keyFromPath(path);
         if (!key) continue;
-        if (!leader && !key.startsWith(uid + "/")) continue;
+        if (!key.startsWith(uid + "/")) continue;
         urls[path as string] = await signedLink("GET", key, VIEW_LINK_SECONDS);
       }
       return json({ urls, expiresIn: VIEW_LINK_SECONDS });
@@ -153,11 +112,7 @@ Deno.serve(async (req) => {
 
     if (body.action === "delete") {
       const key = keyFromPath(body.path);
-      if (!key) return json({ error: "NOT_YOUR_FILE" }, 403);
-      // Members remove their own check-in files; mentors remove voice clips.
-      const isClip = key.split("/")[2].startsWith("feedback-");
-      const allowed = isClip ? await isLeader() : key.startsWith(uid + "/");
-      if (!allowed) return json({ error: "NOT_YOUR_FILE" }, 403);
+      if (!key || !key.startsWith(uid + "/")) return json({ error: "NOT_YOUR_FILE" }, 403);
       const res = await r2.fetch(objectUrl(key), { method: "DELETE" });
       if (!res.ok && res.status !== 404) throw new Error(`R2 delete failed with ${res.status}`);
       return json({ ok: true });
