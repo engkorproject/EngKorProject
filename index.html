@@ -1399,7 +1399,7 @@
 
   let state = {
     view: 'landing', // 'landing' | 'auth' | 'member' | 'leader' | 'account'
-    members: [], entries: {}, // member id -> date -> { id, body, createdAt, feedback, sentAt, seenAt }
+    members: [], entries: {}, // member id -> date -> { id, body, createdAt, requestId, feedback, sentAt, seenAt }
     loaded: false, loadError: false,
     memberDayOpen: {}, newFbKeys: null, // member dashboard: day cards opened/closed by hand; feedback that is new this visit
     diaryDrafts: {}, diarySaving: false, // text being typed, per date
@@ -1412,7 +1412,7 @@
   };
 
   // ---- diaries ----
-  const toEntry = (d) => ({ id: d.id, body: d.body, createdAt: d.created_at, feedback: '', sentAt: null, seenAt: null });
+  const toEntry = (d) => ({ id: d.id, body: d.body, createdAt: d.created_at, requestId: null, feedback: '', sentAt: null, seenAt: null });
   async function loadAll() {
     const next = {};
     let members = [], leaders = [], failed = false;
@@ -1434,11 +1434,11 @@
     const byId = {};
     (diaries || []).forEach(d => { if (next[d.member_id]) { const e = toEntry(d); next[d.member_id][d.date] = e; byId[d.id] = e; } });
     if (currentProfile.role !== 'leader') {
-      const { data: replies, error: fbErr } = await sb.from('mentor_feedback').select('diary_id,body,sent_at,seen_at');
+      const { data: replies, error: fbErr } = await sb.from('mentor_feedback').select('request_id,body,sent_at,seen_at,feedback_requests(diary_id)');
       if (fbErr) console.error(fbErr);
       (replies || []).forEach(f => {
-        const e = byId[f.diary_id];
-        if (e && f.sent_at) { e.feedback = f.body; e.sentAt = f.sent_at; e.seenAt = f.seen_at; }
+        const e = byId[f.feedback_requests && f.feedback_requests.diary_id];
+        if (e) { e.requestId = f.request_id; e.feedback = f.body; e.sentAt = f.sent_at; e.seenAt = f.seen_at; }
       });
     }
     state.members = members; state.leaders = leaders; state.entries = next;
@@ -1463,7 +1463,7 @@
       return;
     }
     const entry = toEntry(data);
-    if (existing) { entry.feedback = existing.feedback; entry.sentAt = existing.sentAt; entry.seenAt = existing.seenAt; }
+    if (existing) { entry.requestId = existing.requestId; entry.feedback = existing.feedback; entry.sentAt = existing.sentAt; entry.seenAt = existing.seenAt; }
     (state.entries[me] = state.entries[me] || {})[date] = entry;
     delete state.diaryDrafts[date];
     state.memberDayOpen[date] = true;
@@ -1934,7 +1934,7 @@
     const entry = currentProfile && getDay(currentProfile.id, date);
     if (!entry || !entry.feedback || entry.seenAt || feedbackSeenDone.has(entry.id)) return;
     feedbackSeenDone.add(entry.id);
-    const { error } = await sb.rpc('mark_feedback_seen', { p_diary: entry.id });
+    const { error } = await sb.rpc('mark_feedback_seen', { p_request: entry.requestId });
     if (error) { console.error('marking feedback as seen failed', error); feedbackSeenDone.delete(entry.id); }
   }
 
