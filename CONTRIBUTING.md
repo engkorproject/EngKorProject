@@ -126,6 +126,30 @@ bash tools/engkor-check.sh
 - 테이블, 권한, 함수, 예약 작업을 바꾸기 전에 팀에 먼저 알려요.
 - 저장해 둘 구조 변경 SQL에는 번호를 붙여요. 번호를 쓰기 전에 Supabase에 저장된 최신 번호를 확인해요. 한 번만 쓰는 조회나 수정에는 번호를 붙이지 않아요.
 - 조회 결과에는 키가 섞일 수 있어요 (특히 트리거 정의). 결과 파일을 저장소나 채팅에 올리지 않아요.
+- 구조를 바꾼 SQL은 실행한 뒤 `supabase/sql/`에 남겨요. 이미 실행한 파일이라 **다시 실행하지 않아요.**
+
+### v2 DB 구조 (SQL 43~46)
+
+| 표 | 용도 |
+|---|---|
+| `diaries`, `diary_photos` | 일기 글과 사진 경로. 사진 파일은 Cloudflare R2에 있고 본인만 봐요 |
+| `ai_corrections` | AI 교정 결과. 하루 1회, 일기당 1회 |
+| `feedback_requests`, `mentor_feedback` | 멘토 피드백 요청(요청 시점의 글 복사본)과 답변 |
+| `mentor_settings`, `coupon_grants` | 멘토 배정 순서, 추가 쿠폰 |
+| `subscriptions`, `subscription_payments`, `payment_events` | 구독과 결제 기록 |
+| `newsletter_issues` | 뉴스레터 |
+| `app_settings`, `kr_holidays` | 가격과 쿠폰 수 같은 설정값, 한국 공휴일 |
+
+화면에서는 표에 직접 쓰지 말고 이 함수를 써요 (일기 글과 사진은 직접 저장해요).
+
+| 누가 | 함수 |
+|---|---|
+| 회원 | `my_coupons`, `next_feedback_due`, `request_mentor_feedback`, `cancel_feedback_request`, `mark_feedback_seen`, `is_paid`, `record_my_consent` |
+| 멘토 | `my_mentor_requests`, `send_mentor_feedback` |
+| AI 서버 함수만 | `start_ai_correction`(교정할 글과 모델을 받아요), `finish_ai_correction`(결과를 저장해요. 실패하면 결과를 `null`로 보내요) |
+
+- 요청한 뒤에는 `notify-submission`, 답변한 뒤에는 `notify-feedback`을 `{ requestId }`로 불러요. 요청과 답변마다 메일은 한 번만 가요.
+- 유료 여부, 쿠폰 수, 하루 횟수는 DB 함수가 확인해요. 화면에서만 막지 않아요.
 
 ## 7. 버전
 
