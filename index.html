@@ -7,7 +7,9 @@
      /cdn-cgi/trace) get a cookie banner, and neither tool loads for them until
      they accept. Everyone else gets analytics as before and can opt out at any
      time from "Cookie settings" in the footer. The choice is kept in
-     localStorage under engkor_cookie_consent ('granted' | 'denied'). -->
+     localStorage under engkor_cookie_consent ('granted' | 'denied').
+     Clarity never records what members write: every logged-in screen, the popup
+     and the account menu carry data-clarity-mask="true". Keep it on new ones. -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -295,7 +297,6 @@
   .section-head p.price-tagline::before { content: none; }
   @media (max-width: 520px) { .section-head p.price-tagline { font-size: 17px; } }
 
-
   /* .compare-grid stacks each bad/good .compare-pair with a generous gap, so
      pairs read as clearly separate groups; .compare-pair itself uses a tighter
      gap internally so its own bad+arrow+good trio reads as one connected unit.
@@ -551,7 +552,6 @@
   .auth-switch { text-align: center; font-size: 14.5px; color: var(--muted); margin-top: 18px; }
   .auth-switch button { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; padding: 0; font-size: inherit; }
 
-
   /* ===== account menu (avatar in nav) ===== */
   .nav-avatar-wrap { position: relative; }
   .nav-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-tint); color: var(--btn-primary); border: 1.5px solid var(--hairline); font-family: var(--font-display); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; padding: 0; }
@@ -585,8 +585,6 @@
   .nick-form { display: flex; gap: 8px; justify-content: flex-end; }
   .nick-form input { font: inherit; font-weight: 600; width: 160px; padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--canvas); color: var(--foreground); }
   .nick-form input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
-  .dz-link-btn { background: none; border: none; padding: 0; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--btn-primary); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-  .dz-acct-details .dz-link-btn { margin-left: 6px; }
   .account-rows dd select { font: inherit; font-weight: 600; padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--canvas); color: var(--foreground); max-width: 220px; }
   .account-rows dd select:disabled { opacity: 0.5; }
   .account-rows > div.center { align-items: center; }
@@ -640,50 +638,12 @@
   }
   .dz-back { display: block; max-width: 800px; margin: 0 auto 20px; padding-left: 4px; font-size: 13px; color: var(--muted); cursor: pointer; transition: color 150ms var(--ease-standard); }
   .dz-back:hover { color: var(--primary); }
-  /* the leader view needs room for the member list beside the history */
   .dz-app.wide, .dz-back.wide { max-width: 1120px; }
   .dz-header { padding: 8px 4px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
   .dz-header h1 { font-size: 27px; font-weight: 900; margin: 0; letter-spacing: -0.03em; }
   .dz-header h1 .dz-name { text-transform: capitalize; }
   .dz-header p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
   .dz-body { padding: 28px 4px 32px; }
-  .dz-tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 8px; background: var(--primary-tint); color: var(--primary-hover); }
-  .dz-tag.leader { background: var(--btn-primary); color: #fff; }
-  /* leader assignment: header filter, tags, owner dropdown, progress rings */
-  .dz-head-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-  .dz-view-select, .dz-owner-select { height: 34px; border-radius: 9999px; border: 1px solid var(--hairline); padding: 0 32px 0 14px; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--foreground); cursor: pointer;
-    appearance: none; -webkit-appearance: none;
-    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A8478' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;
-    box-shadow: 0 1px 2px rgba(87,58,40,0.06); }
-  .dz-view-select:focus-visible, .dz-owner-select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .dz-owner { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); }
-  /* cool hues so tags stay readable on the orange-tinted rows */
-  .dz-ltag { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 6px; white-space: nowrap; border: 1px solid transparent; cursor: pointer; flex-shrink: 0; }
-  .dz-ltag::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-1px, -1px); opacity: 0.6; }
-  .dz-ltag.c0 { background: #E3EDFF; border-color: #C6D9FF; color: #1D4FA8; }
-  .dz-ltag.c1 { background: #DDF4EA; border-color: #B5E6D0; color: #106B4E; }
-  .dz-ltag.c2 { background: #EEE6FF; border-color: #D6C6FB; color: #5B33B5; }
-  .dz-ltag.c3 { background: #E9EDF3; border-color: #D3DAE5; color: #3B4A60; }
-  .dz-ltag.none { background: #fff; border-color: var(--hairline); color: var(--muted); }
-  .dz-ltag:hover { filter: brightness(0.97); }
-  .dz-ltag:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
-  .dz-lead-row .nmline { display: flex; align-items: center; gap: 6px; min-width: 0; }
-  .dz-lead-row .nmline .nm { min-width: 0; }
-  .dz-tag-menu { position: fixed; z-index: 1000; min-width: 160px; padding: 6px; border-radius: 14px; background: #fff; border: 1px solid var(--hairline); box-shadow: 0 12px 32px rgba(87,58,40,0.18); }
-  .dz-tag-menu .ttl { font-size: 11px; font-weight: 700; color: var(--muted); padding: 6px 8px 4px; }
-  .dz-tag-menu button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 7px 8px; border-radius: 9px; background: transparent; cursor: pointer; text-align: left; }
-  .dz-tag-menu button:hover, .dz-tag-menu button:focus-visible { background: var(--surface); outline: none; }
-  .dz-tag-menu .chk { font-size: 12px; color: var(--btn-primary); font-weight: 800; }
-  .dz-rings { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 4px 0 18px; }
-  .dz-ring-card { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,0.86); border: 1px solid rgba(255,255,255,0.9);
-    box-shadow: inset 0 1px 1px #fff, 0 2px 10px rgba(242,146,78,0.10); text-align: left;
-    transition: opacity 300ms var(--ease-standard), filter 300ms var(--ease-standard), transform 300ms var(--ease-standard), box-shadow 300ms var(--ease-standard); }
-  /* When the header dropdown shows one leader: that card lights up, the others step back. Display only, not clickable. */
-  .dz-rings.focused .dz-ring-card { opacity: 0.72; filter: grayscale(0.35); }
-  .dz-rings.focused .dz-ring-card.on { opacity: 1; filter: none;
-    box-shadow: inset 0 0 0 1.5px rgba(242,146,78,0.75), 0 3px 10px rgba(242,146,78,0.14); }
-  .dz-ring-card .viewing { display: none; margin-left: 6px; font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em; text-transform: uppercase; color: #fff; background: var(--btn-primary); padding: 3px 7px; border-radius: 9999px; vertical-align: 2px; }
-  .dz-ring-card.on .viewing { display: inline-block; }
   .dz-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
   .dz-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
   .dz-ring .track { stroke: rgba(242,146,78,0.16); }
@@ -693,8 +653,6 @@
   .dz-ring-meta .pct { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
   @media (prefers-reduced-motion: reduce) { .dz-ring .bar { transition: none; } }
   @media (max-width: 560px) {
-    .dz-rings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .dz-ring-card { flex-direction: column; gap: 6px; padding: 12px 6px; text-align: center; border-radius: 16px; }
     .dz-ring-meta .who { font-size: 13px; }
     .dz-ring-meta .pct { font-size: 11px; }
   }
@@ -754,75 +712,12 @@
   .dz-day-block:last-child { border-bottom: none; }
   .dz-day-block .day-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
   .dz-week-header { font-size: 12px; font-weight: 800; color: var(--primary-hover); background: var(--primary-tint); padding: 7px 12px; border-radius: 10px; margin: 16px 0 8px; }
-  .dz-feedback-note { background: var(--primary-tint); color: var(--primary-hover); font-size: 12px; border-radius: 10px; padding: 10px 12px; margin-top: 6px; line-height: 1.5; white-space: pre-wrap; }
   textarea.dz-ta { width: 100%; resize: vertical; min-height: 44px; font-family: inherit; font-size: 12px; border: 1px solid var(--hairline); border-radius: 8px; padding: 8px; background: var(--surface); color: var(--foreground); }
   .dz-muted { color: var(--muted); font-size: 12px; }
   .dz-shared-note { font-size: 10.5px; color: var(--muted); background: var(--surface-alt); border-radius: 8px; padding: 8px 10px; margin-top: 14px; line-height: 1.5; }
-  .dz-member-picker { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-  /* leader: member list on the left, selected member's history on the right */
-  .dz-leader { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
-  .dz-leader .dz-detail-panel { margin-top: 0; }
-  .dz-lead-side { position: sticky; top: 84px; background: var(--canvas); border-radius: 20px; box-shadow: var(--shadow-soft); padding: 14px; display: flex; flex-direction: column; gap: 10px; max-height: calc(100vh - 110px); }
-  /* October / All switch: a clear glass bubble that slides (with a little stretch) between the two */
-  .dz-lead-scope { position: relative; display: grid; grid-template-columns: 1fr 1fr; border-radius: 9999px; padding: 4px;
-    background: linear-gradient(180deg, rgba(242,146,78,0.10), rgba(242,146,78,0.16));
-    box-shadow: inset 0 1px 2px rgba(201,106,43,0.12), inset 0 0 0 1px rgba(242,146,78,0.10); }
-  .dz-scope-thumb { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9999px; pointer-events: none;
-    background: linear-gradient(180deg, rgba(255,255,255,0.78) 0%, rgba(255,255,255,0.42) 55%, rgba(255,255,255,0.58) 100%);
-    border: 1px solid rgba(255,255,255,0.9);
-    box-shadow: inset 0 1px 1px #fff, inset 0 -2px 5px rgba(242,146,78,0.14), 0 3px 10px rgba(242,146,78,0.22), 0 1px 2px rgba(242,146,78,0.18);
-    -webkit-backdrop-filter: blur(4px) saturate(180%); backdrop-filter: blur(4px) saturate(180%);
-    transform: translateX(0); transition: transform 420ms cubic-bezier(0.34, 1.32, 0.5, 1); }
-  .dz-scope-thumb::after { content: ""; position: absolute; left: 14%; right: 14%; top: 2px; height: 40%; border-radius: 9999px; background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0)); }
-  .dz-lead-scope[data-pos="all"] .dz-scope-thumb { transform: translateX(100%); }
-  .dz-scope-thumb.moving { animation: dz-scope-stretch 420ms cubic-bezier(0.3, 0.7, 0.4, 1); }
-  @keyframes dz-scope-stretch { 0% { scale: 1 1; } 35% { scale: 1.14 0.9; } 70% { scale: 0.97 1.03; } 100% { scale: 1 1; } }
-  .dz-lead-scope button { position: relative; z-index: 1; font-size: 12.5px; font-weight: 700; padding: 8px 8px; border-radius: 9999px; color: var(--muted); background: transparent; cursor: pointer; transition: color 250ms var(--ease-standard); }
-  .dz-lead-scope button.on { color: var(--foreground); }
-  @media (prefers-reduced-motion: reduce) { .dz-scope-thumb { transition: none; } .dz-scope-thumb.moving { animation: none; } }
-  .dz-lead-tools input, .dz-lead-tools select, .dz-lead-mobile select { width: 100%; height: 38px; border: 1px solid var(--hairline); border-radius: 10px; padding: 0 12px; font-family: inherit; font-size: 13px; background: var(--surface); color: var(--foreground); }
-  .dz-lead-tools { display: grid; gap: 8px; }
-  .dz-lead-tools label { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .dz-lead-list { overflow-y: auto; display: flex; flex-direction: column; gap: 2px; margin: 0 -6px; padding: 0 6px; }
-  .dz-lead-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; text-align: left; padding: 9px 10px; border-radius: 12px; background: transparent; color: var(--foreground); cursor: pointer; }
-  .dz-lead-row:hover { background: var(--surface); }
-  .dz-lead-row.active { background: var(--primary-tint); }
-  .dz-lead-row .nm { font-size: 13.5px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .dz-lead-row .meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-  .dz-lead-badge { min-width: 22px; height: 22px; padding: 0 7px; border-radius: 9999px; background: var(--btn-primary); color: #fff; font-size: 11.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
-  .dz-lead-empty { font-size: 14px; font-weight: 500; color: #5F574F; padding: 10px 4px; line-height: 1.55; }
-  .dz-lead-note { font-size: 15px; font-weight: 500; color: #5F574F; line-height: 1.55; }
-  .dz-lead-empty button { color: var(--btn-primary); font-weight: 700; background: none; padding: 0; cursor: pointer; text-decoration: underline; }
-  .dz-lead-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
-  .dz-lead-head h2 { font-size: 20px; font-weight: 800; }
-  .dz-lead-head .stats { display: flex; gap: 8px; flex-wrap: wrap; }
-  .dz-lead-pill { font-size: 12px; font-weight: 700; padding: 5px 10px; border-radius: 9999px; background: var(--surface-alt); color: var(--foreground); }
-  .dz-lead-pill.todo { background: var(--primary-tint); color: var(--primary-hover); }
-  .dz-lead-mobile { display: none; }
   /* leader history: one collapsible row per day, open by default only if it still needs feedback */
-  .dz-leader details.dz-day { border: 1px solid var(--hairline); border-radius: 14px; margin: 8px 0; background: var(--canvas); }
-  .dz-leader details.dz-day[open] { border-color: var(--primary-tint); box-shadow: var(--shadow-soft); }
-  .dz-leader details.dz-day > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 11px 14px; }
-  .dz-leader details.dz-day > summary::-webkit-details-marker { display: none; }
-  .dz-leader details.dz-day > summary .dl { font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .dz-leader details.dz-day > summary .dl::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 150ms var(--ease-standard); }
-  .dz-leader details.dz-day[open] > summary .dl::before { transform: rotate(45deg); }
-  .dz-leader .dz-day-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .dz-leader .dz-day-chip { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 9999px; background: var(--surface-alt); color: var(--muted); }
-  .dz-leader .dz-day-chip.todo { background: var(--primary-tint); color: var(--primary-hover); }
-  .dz-leader .dz-day-body { padding: 0 14px 14px; }
-  .dz-leader textarea.dz-ta { min-height: 120px; font-size: 14.5px; line-height: 1.6; padding: 11px 13px; resize: vertical; overflow-y: hidden; color: var(--foreground); background: #FFFDFB; border-color: #E3DAD2; }
-  .dz-leader textarea.dz-ta::placeholder { color: #A39A92; }
-  .dz-leader textarea.dz-ta:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
   /* section titles inside a day: Writing / Speaking, then "... feedback" */
   /* type scale, top to bottom: member name > week > day > Writing/Speaking and their feedback titles (same level) > feedback text */
-  .dz-leader .dz-lead-head h2 { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
-  .dz-leader .dz-lead-head .dz-muted { font-size: 13.5px; }
-  .dz-leader .dz-week-header { font-size: 17px; font-weight: 800; padding: 10px 16px; margin: 18px 0 10px; border-radius: 12px; }
-  .dz-leader details.dz-day > summary .dl { font-size: 16px; font-weight: 800; }
-  .dz-leader .dz-part-title, .dz-leader .dz-fb-label { font-size: 15px; font-weight: 700; color: var(--foreground); letter-spacing: -0.01em; }
-  .dz-leader .dz-part-title { margin: 2px 0 8px; }
-  .dz-leader .dz-fb-label { margin: 16px 0 8px; }
   /* Speaking feedback voice clips: mentors add up to 3, members hear them under the written feedback */
   .dz-fb-clips { margin-top: 12px; padding: 12px; border: 1px dashed #E3DAD2; border-radius: 12px; background: #FFFDFB; }
   .dz-fb-clips .dz-fb-label { margin: 0 0 4px !important; }
@@ -835,9 +730,6 @@
   .dz-fb-clip-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .dz-fb-clip-add input[type="text"] { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 9px; background: #fff; color: var(--foreground); }
   .dz-fb-clip-status { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--primary-hover); margin: 8px 0 0; }
-  .dz-leader .dz-media-slot > p.dz-muted { font-size: 14px; font-weight: 700; color: var(--primary-hover); background: #FFF6EE; padding: 16px; border: 1.5px dashed var(--primary); border-radius: 12px; text-align: center; margin: 0; }
-  .dz-leader .dz-day-chip { font-size: 13.5px; padding: 4px 11px; }
-  .dz-leader .dz-lead-pill { font-size: 14px; padding: 6px 13px; }
   /* Expand all / Collapse all: frosted-glass pill buttons */
   .dz-lead-daytools { gap: 8px; }
   .dz-lead-daytools button { font-size: 13.5px; font-weight: 700; color: var(--foreground); padding: 8px 15px; border-radius: 9999px; cursor: pointer;
@@ -850,12 +742,6 @@
   .dz-lead-daytools button:active { transform: translateY(0); }
   .dz-lead-daytools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .dz-lead-daytools { display: flex; justify-content: flex-end; margin-top: 12px; }
-  @media (max-width: 860px) {
-    .dz-leader { grid-template-columns: 1fr; }
-    .dz-lead-side { position: static; max-height: none; }
-    .dz-lead-list { display: none; }
-    .dz-lead-mobile { display: block; }
-  }
   .dz-member-chip { font-size: 12px; padding: 6px 12px; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--surface); cursor: pointer; color: var(--foreground); }
   .dz-member-chip.active { background: var(--btn-primary); color: #fff; border-color: var(--btn-primary); font-weight: 800; }
   .dz-btn { background: var(--btn-primary); color: #fff; padding: 8px 16px; font-size: 12.5px; border-radius: 9999px; }
@@ -976,8 +862,6 @@
   .dz-member .dz-week-header .wk-count { font-size: 12px; font-weight: 700; opacity: 0.85; }
   .dz-member .dz-part-title { margin: 2px 0 8px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
   .dz-member .dz-fb-label { margin: 16px 0 8px; font-size: 15px; font-weight: 700; color: var(--foreground); letter-spacing: -0.01em; }
-  .dz-member .dz-feedback-note { background: #FFFDFB; border: 1px solid #E3DAD2; border-radius: 8px; color: var(--foreground); font-size: 13px; line-height: 1.55; padding: 10px 12px; margin-top: 0; min-height: 72px; }
-  .dz-member .dz-feedback-note.empty { color: #A39A92; }
   /* "No submission" in the same dashed orange box the leader sees */
   .dz-member .dz-media-slot > p.dz-muted { font-size: 14px; font-weight: 700; color: var(--primary-hover); background: #FFF6EE; padding: 16px; border: 1.5px dashed var(--primary); border-radius: 12px; text-align: center; margin: 0; }
   .dz-new-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; background: var(--btn-primary); color: #fff; border-radius: 6px; padding: 2px 6px; }
@@ -1019,7 +903,6 @@
   .dz-member .dz-week-header { background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; padding: 8px 4px; margin: 28px 0 4px; border-radius: 0; border-bottom: 1px solid var(--hairline); }
   .dz-member .dz-week-header .wk-count { font-weight: 600; opacity: 1; }
   .dz-member .dz-part-title, .dz-member .dz-fb-label { font-weight: 600; }
-  .dz-member .dz-feedback-note { border-color: var(--hairline); }
   .dz-member .dz-media-slot > p.dz-muted { color: var(--muted); background: transparent; border: 1.5px dashed #D9D2CB; font-weight: 600; }
   .dz-board-scroll .dz-board-row .name { font-weight: 600; }
   .dz-medal.m4, .dz-medal.m5 { background: #F1EDE9; border-color: #D9D2CB; color: var(--muted); }
@@ -1056,6 +939,79 @@
     .dz-member-side { gap: 18px; }
     .dz-member-side .dz-side-card { padding: 16px; }
   }
+  /* ---- mentor requests (Figma 13) and received feedback (Figma 10-C) ---- */
+  .mr, .mf { --m-brand: #B85A1F; --m-brand-text: #A34C14; --m-tint: #FDF3EA; --m-tint-strong: #FBE3D0; --m-ink: #1F1D1A; --m-muted: #5F594F; --m-faint: #757066; --m-line: #EBE6DF; --m-canvas: #FAF8F5; --m-green: #2F7A57; --m-green-tint: #EAF4EE; color: var(--m-ink); font-size: 14px; line-height: 22px; }
+  .mr { max-width: 920px; margin: 0 auto; padding: 24px 0; display: flex; flex-direction: column; gap: 20px; }
+  .mr h1, .mr h2, .mf h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; color: var(--m-ink); }
+  .mr h1 { font-size: 28px; line-height: 36px; }
+  .mr header p { color: var(--m-muted); margin-top: 4px; }
+  .mr h2, .mf h3 { font-size: 20px; line-height: 28px; }
+  .mr h3, .mf h4, .mr-step { font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--m-ink); }
+  .mr-card { background: #FFFFFF; border: 1px solid var(--m-line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 20px; scroll-margin-top: 90px; }
+  .mr-card hr { border: 0; border-top: 1px solid var(--m-line); }
+  .mr ul, .mr ol, .mf ol { list-style: none; }
+  .mr-list { display: flex; flex-direction: column; gap: 10px; }
+  .mr-row { display: flex; align-items: center; gap: 20px; background: var(--m-canvas); border-radius: 14px; padding: 16px 18px; }
+  .mr-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .mr-info b { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--m-ink); }
+  .mr-info .q { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mr-info .due { color: var(--m-faint); }
+  .mr-left { flex: none; background: #FFFFFF; border: 1px solid var(--m-line); border-radius: 8px; padding: 3px 10px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-muted); }
+  .mr-left.urgent { background: var(--m-tint-strong); border-color: var(--m-tint-strong); color: var(--m-brand-text); }
+  .mr-btn { flex: none; min-height: 36px; padding: 0 14px; border: 1px solid var(--m-line); border-radius: 10px; background: #FFFFFF; color: var(--m-ink); font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 500; cursor: pointer; }
+  .mr-btn:hover { background: var(--m-canvas); }
+  .mr-btn.primary { background: var(--m-brand); border-color: var(--m-brand); color: #FFFFFF; }
+  .mr-btn.primary:hover { background: var(--m-brand-text); }
+  .mr-btn.big { min-height: 44px; padding: 0 18px; border-radius: 12px; font-size: 14px; }
+  .mr-btn:disabled { opacity: 0.6; cursor: default; }
+  .mr-note { font-size: 13px; line-height: 19px; font-weight: 400; color: var(--m-muted); }
+  .mr-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .mr-entry { background: var(--m-canvas); border-radius: 12px; padding: 18px 20px; margin-bottom: 8px; font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .mr-box { background: var(--m-canvas); border: 1px solid var(--m-line); border-radius: 12px; padding: 14px 18px; overflow-wrap: anywhere; }
+  .mr-box.tint { background: var(--m-tint); border-color: var(--m-tint); }
+  .mr-box b { display: block; margin-bottom: 4px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-muted); }
+  .mr-box.tint b { color: var(--m-brand-text); }
+  .mr-box p, .mf .why { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .mr textarea { display: block; width: 100%; margin-top: 10px; padding: 14px 16px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-ink); font-family: inherit; font-size: 14px; line-height: 22px; font-weight: 400; resize: none; overflow: hidden; }
+  .mr textarea::placeholder { color: var(--m-faint); }
+  .mr textarea:focus-visible, .mr button:focus-visible { outline: 2px solid var(--m-brand); outline-offset: 1px; }
+  .mr-sentences li { padding: 14px 0; border-bottom: 1px solid var(--m-line); }
+  .mr-sentences li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .mr-sentence { display: flex; align-items: center; gap: 14px; }
+  .mr-sentence p { flex: 1; min-width: 0; font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
+  .mr-no { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 8px; background: var(--m-tint); color: var(--m-brand-text); font-size: 13px; font-weight: 500; }
+  .mr-no.natural { background: var(--m-green-tint); color: var(--m-green); }
+  .mr-pick { flex: none; display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--m-canvas); }
+  .mr-pick button { padding: 5px 14px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--m-muted); font-family: inherit; font-size: 13px; line-height: 18px; font-weight: 500; cursor: pointer; }
+  .mr-pick .natural.on { background: #FFFFFF; border-color: var(--m-green); color: var(--m-green); }
+  .mr-pick .fix.on { background: #FFFFFF; border-color: var(--m-brand); color: var(--m-brand-text); }
+  .mr-fields { display: flex; flex-direction: column; gap: 14px; padding: 12px 0 4px 40px; }
+  .mr-fields label { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-muted); }
+  .mr-fields textarea { margin-top: 6px; padding: 11px 14px; border-radius: 10px; }
+  .mr-send { display: flex; justify-content: flex-end; }
+  .mf { margin-top: 16px; padding-top: 18px; border-top: 1px solid var(--m-line); display: flex; flex-direction: column; gap: 14px; }
+  .mf-tag { background: var(--m-green-tint); color: var(--m-green); border-radius: 8px; padding: 3px 10px; font-size: 13px; line-height: 18px; font-weight: 500; }
+  .mf-who span { margin-left: 8px; font-size: 13px; color: var(--m-muted); }
+  .mf-list li { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--m-line); }
+  .mf-list li > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .mf-list .ko { font-size: 16px; line-height: 26px; overflow-wrap: anywhere; }
+  .mf-list del { color: var(--m-faint); }
+  .mf-list ins { font-weight: 700; color: var(--m-brand-text); text-underline-offset: 3px; }
+  .mf-natural { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-green); }
+  @media (max-width: 640px) {
+    .mr h1 { font-size: 24px; line-height: 32px; }
+    .mr-card { padding: 20px 16px; border-radius: 16px; }
+    .mr-row, .mr-sentence { flex-wrap: wrap; gap: 10px 14px; }
+    .mr-info { flex-basis: 100%; }
+    .mr-row .mr-btn { margin-left: auto; }
+    .mr-sentence p { flex-basis: calc(100% - 40px); }
+    .mr-pick { margin-left: 40px; }
+    .mr-fields { padding-left: 0; }
+    .mr-btn, .mr-pick button { min-height: 44px; }
+    .mr textarea { font-size: 16px; }
+    .mr-send .mr-btn { width: 100%; }
+  }
+
   /* ---- text diary ---- */
   .dz-diary-card textarea.dz-ta { width: 100%; min-height: 180px; resize: vertical; line-height: 1.7; }
   .dz-diary-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
@@ -1074,7 +1030,7 @@
     <a href="#how">Getting Started</a>
     <a href="#pricing">Pricing</a>
   </div>
-  <div class="nav-actions" id="nav-actions"></div>
+  <div class="nav-actions" id="nav-actions" data-clarity-mask="true"></div>
 </nav>
 
 <!-- ============ LANDING VIEW ============ -->
@@ -1309,13 +1265,13 @@
 </div>
 
 <!-- ============ APP / DASHBOARD VIEW ============ -->
-<div id="app-view">
+<div id="app-view" data-clarity-mask="true">
   <div class="dz-back" id="back-link">← Back to website</div>
   <div class="dz-app" id="dz-root"><div class="dz-muted" style="padding:40px; text-align:center;">Loading...</div></div>
 </div>
 
 <!-- ============ IMAGE LIGHTBOX (zoom in on submitted writing screenshots) ============ -->
-<div class="dz-lightbox" id="dz-lightbox">
+<div class="dz-lightbox" id="dz-lightbox" data-clarity-mask="true">
   <button class="dz-lightbox-close" id="dz-lightbox-close" aria-label="Close">✕</button>
   <div class="dz-lb-controls" role="group" aria-label="Zoom">
     <button data-lb="out" aria-label="Zoom out">−</button>
@@ -1341,18 +1297,18 @@
 </div>
 
 <!-- ============ GENERIC MODAL (welcome popup, cohort-full notice) ============ -->
-<div class="ek-modal" id="ek-modal">
+<div class="ek-modal" id="ek-modal" data-clarity-mask="true">
   <div class="ek-modal-card" id="ek-modal-body"></div>
 </div>
 
 <!-- ============ LOGIN / SIGNUP VIEW ============ -->
-<div id="auth-view">
+<div id="auth-view" data-clarity-mask="true">
   <div class="dz-back" id="auth-back-link">← Back to website</div>
   <div class="auth-card" id="auth-card"></div>
 </div>
 
 <!-- ============ MY ACCOUNT VIEW ============ -->
-<div id="account-view">
+<div id="account-view" data-clarity-mask="true">
   <div class="dz-back" id="account-back-link">← Back to website</div>
   <div class="account-page" id="account-root"></div>
 </div>
@@ -1399,50 +1355,45 @@
 
   let state = {
     view: 'landing', // 'landing' | 'auth' | 'member' | 'leader' | 'account'
-    members: [], entries: {}, // member id -> date -> { id, body, createdAt, requestId, feedback, sentAt, seenAt }
+    members: [], entries: {}, // member id -> date -> { id, body, createdAt, requestId, feedback, seenAt }
     loaded: false, loadError: false,
     memberDayOpen: {}, newFbKeys: null, // member dashboard: day cards opened/closed by hand; feedback that is new this visit
     diaryDrafts: {}, diarySaving: false, // text being typed, per date
-    // mentor member list: 'mine' = members assigned to me
-    leaderScope: 'mine', leaderSearch: '', leaderSort: 'latest', leaderFocusId: null,
-    leaderDayOpen: {}, // "memberId|date" -> true/false once the mentor opens or closes a day
-    leaderShowDetails: null, // member id whose real name + email the mentor chose to reveal
-    leaders: [], // mentor accounts, for assigning members
-    calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDate: todayStr(),
+    requests: [], openRequestId: null, replySending: false, // mentor: feedback requests assigned to me
+    replyDrafts: {}, // request id -> { answer, overall, items: [{ status, corrected, comment }] }
+        calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDate: todayStr(),
   };
 
   // ---- diaries ----
-  const toEntry = (d) => ({ id: d.id, body: d.body, createdAt: d.created_at, requestId: null, feedback: '', sentAt: null, seenAt: null });
+  const toEntry = (d) => ({ id: d.id, body: d.body, createdAt: d.created_at, requestId: null, feedback: null, seenAt: null });
   async function loadAll() {
-    const next = {};
-    let members = [], leaders = [], failed = false;
     if (currentProfile.role === 'leader') {
-      // Members who requested account deletion are hidden during their 7-day grace period.
-      const m = await sb.from('profiles').select('id,name,nickname,email,assigned_leader_id').eq('role', 'member').is('deletion_requested_at', null).order('name');
-      const l = await sb.from('profiles').select('id,name').eq('role', 'leader').is('deletion_requested_at', null).order('name');
-      if (m.error) { console.error(m.error); failed = true; }
-      members = m.data || []; leaders = l.data || [];
-    } else {
-      members = [{ id: currentProfile.id, name: displayNameOf(currentProfile) }];
+      // Mentors only get the text sent with a request. The database gives them no diaries, names or emails.
+      const { data, error } = await sb.rpc('my_mentor_requests');
+      if (error) console.error(error);
+      else state.requests = data || [];
+      if (!state.requests.some(r => r.request_id === state.openRequestId)) state.openRequestId = null;
+      state.loadError = !!error; state.loaded = true;
+      renderApp();
+      return;
     }
-    members.forEach(m => { next[m.id] = {}; });
-    // The database only returns my own diaries, or those of members assigned to me.
-    let q = sb.from('diaries').select('id,member_id,date,body,created_at');
-    if (currentProfile.role !== 'leader') q = q.eq('member_id', currentProfile.id);
-    const { data: diaries, error } = await q;
-    if (error) { console.error(error); failed = true; }
-    const byId = {};
-    (diaries || []).forEach(d => { if (next[d.member_id]) { const e = toEntry(d); next[d.member_id][d.date] = e; byId[d.id] = e; } });
-    if (currentProfile.role !== 'leader') {
-      const { data: replies, error: fbErr } = await sb.from('mentor_feedback').select('request_id,body,sent_at,seen_at,feedback_requests(diary_id)');
-      if (fbErr) console.error(fbErr);
-      (replies || []).forEach(f => {
-        const e = byId[f.feedback_requests && f.feedback_requests.diary_id];
-        if (e) { e.requestId = f.request_id; e.feedback = f.body; e.sentAt = f.sent_at; e.seenAt = f.seen_at; }
-      });
-    }
-    state.members = members; state.leaders = leaders; state.entries = next;
-    state.loadError = failed; state.loaded = true;
+    const me = currentProfile.id;
+    const mine = {}, byId = {};
+    const { data: diaries, error } = await sb.from('diaries').select('id,date,body,created_at').eq('member_id', me);
+    if (error) console.error(error);
+    (diaries || []).forEach(d => { const e = toEntry(d); mine[d.date] = e; byId[d.id] = e; });
+    const { data: replies, error: fbErr } = await sb.from('mentor_feedback')
+      .select('request_id,mentor_name,answer,sentences,overall,sent_at,seen_at,feedback_requests(diary_id,question)');
+    if (fbErr) console.error(fbErr);
+    (replies || []).forEach(f => {
+      const req = f.feedback_requests || {}, e = byId[req.diary_id];
+      if (e) {
+        e.requestId = f.request_id; e.seenAt = f.seen_at;
+        e.feedback = { mentor: f.mentor_name, question: req.question, answer: f.answer, sentences: f.sentences || [], overall: f.overall, sentAt: f.sent_at };
+      }
+    });
+    state.entries = { [me]: mine };
+    state.loadError = !!error; state.loaded = true;
     renderApp();
   }
   async function saveDiary(date) {
@@ -1463,7 +1414,7 @@
       return;
     }
     const entry = toEntry(data);
-    if (existing) { entry.requestId = existing.requestId; entry.feedback = existing.feedback; entry.sentAt = existing.sentAt; entry.seenAt = existing.seenAt; }
+    if (existing) { entry.requestId = existing.requestId; entry.feedback = existing.feedback; entry.seenAt = existing.seenAt; }
     (state.entries[me] = state.entries[me] || {})[date] = entry;
     delete state.diaryDrafts[date];
     state.memberDayOpen[date] = true;
@@ -1475,7 +1426,8 @@
     if (!entry) return;
     showModal(`
       <h2>Delete this diary?</h2>
-      <p style="margin:10px 0 0;">Your diary for <b>${longDate(date)}</b> and any feedback on it will be permanently deleted.</p>
+      <p style="margin:10px 0 0;">Your diary for <b>${longDate(date)}</b> and its photos and feedback will be permanently deleted.</p>
+      <p style="margin:8px 0 0;">If a mentor hasn't replied yet, the request is canceled and your coupon comes back.</p>
       <div class="modal-actions">
         <button type="button" class="btn-sm" id="diary-del-cancel">Cancel</button>
         <button type="button" class="btn-danger" id="diary-del-ok">Delete diary</button>
@@ -1484,7 +1436,8 @@
     document.getElementById('diary-del-cancel').addEventListener('click', closeModal);
     document.getElementById('diary-del-ok').addEventListener('click', async (e) => {
       e.target.disabled = true;
-      const { error } = await sb.from('diaries').delete().eq('id', entry.id);
+      // The server removes the photo files too, so members can't delete the row directly.
+      const { error } = await sb.functions.invoke('media', { body: { action: 'delete-diary', diaryId: entry.id } });
       closeModal();
       if (error) { console.error(error); showToast("Couldn't delete it. Please try again.", true); return; }
       delete state.entries[currentProfile.id][date];
@@ -1528,87 +1481,8 @@
     return Object.keys(groups).sort().reverse().map(wk => [wk, groups[wk]]);
   }
 
-  // ---- mentor member list (scope, search, sort) ----
-  const isMine = (m) => !!(currentProfile && m.assigned_leader_id === currentProfile.id);
-  function memberListInfo(m) {
-    const dates = datesOf(m.id);
-    const last = dates[0] || null;
-    return { m, count: dates.length, lastDate: last, lastAt: last ? getDay(m.id, last).createdAt : null };
-  }
-  function timeAgo(iso, dateStr) {
-    if (!iso && !dateStr) return 'No diary yet';
-    const when = iso ? new Date(iso) : new Date(dateStr + 'T12:00:00');
-    const mins = Math.floor((Date.now() - when.getTime()) / 60000);
-    if (iso && mins < 1) return 'Just now';
-    if (iso && mins < 60) return `${mins}m ago`;
-    if (iso && mins < 1440) return `${Math.floor(mins / 60)}h ago`;
-    const days = Math.round((new Date(todayStr() + 'T12:00:00') - new Date(localDateStr(when) + 'T12:00:00')) / 86400000);
-    if (days <= 0) return 'Today';
-    if (days < 7) return `${days}d ago`;
-    return when.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-  }
   // "Jisoo Leader" / "Hyunho (Leader)" -> "Jisoo" / "Hyunho"
   function leaderShortName(l) { return ((l && l.name) || 'Mentor').replace(/\s*\(?(leader|mentor)\)?\s*$/i, '').trim() || 'Mentor'; }
-  // The tag sits inside the row button, so it's a span acting as a button
-  // (a real nested <button> isn't valid HTML). Clicking it opens the leader menu.
-  function leaderTagHtml(leaderId, memberId) {
-    const i = state.leaders.findIndex(l => l.id === leaderId);
-    const cls = i === -1 ? 'none' : `c${i % 4}`;
-    const label = i === -1 ? 'Unassigned' : escapeHtml(leaderShortName(state.leaders[i]));
-    return `<span class="dz-ltag ${cls}" role="button" tabindex="0" aria-haspopup="menu" aria-label="Mentor: ${label}. Change" data-tag-member="${memberId}">${label}</span>`;
-  }
-  async function assignLeader(memberId, leaderId) {
-    const { error } = await sb.rpc('set_assigned_leader', { p_member_id: memberId, p_leader_id: leaderId });
-    if (error) {
-      console.error(error);
-      showToast("Couldn't change the mentor. Please try again.", true);
-      renderApp();
-      return;
-    }
-    const m = state.members.find(x => x.id === memberId);
-    if (m) m.assigned_leader_id = leaderId;
-    const l = state.leaders.find(x => x.id === leaderId);
-    showToast(l ? `Assigned to ${leaderShortName(l)}.` : 'Mentor removed.');
-    loadAll(); // which diaries I may read depends on the assignment
-  }
-  function closeTagMenu() { const menu = document.getElementById('dz-tag-menu'); if (menu) menu.remove(); }
-  function openTagMenu(tagEl) {
-    closeTagMenu();
-    const memberId = tagEl.dataset.tagMember;
-    const m = state.members.find(x => x.id === memberId);
-    const current = (m && m.assigned_leader_id) || '';
-    const menu = document.createElement('div');
-    menu.className = 'dz-tag-menu';
-    menu.id = 'dz-tag-menu';
-    menu.setAttribute('role', 'menu');
-    const opts = [{ id: '', label: 'Unassigned' }].concat(state.leaders.map(l => ({ id: l.id, label: leaderShortName(l) })));
-    menu.innerHTML = `<div class="ttl">Assign mentor</div>` + opts.map(o =>
-      `<button role="menuitem" data-pick="${o.id}"><span>${escapeHtml(o.label)}</span>${o.id === current ? '<span class="chk">✓</span>' : ''}</button>`).join('');
-    document.body.appendChild(menu);
-    const r = tagEl.getBoundingClientRect();
-    const top = Math.min(r.bottom + 6, window.innerHeight - menu.offsetHeight - 8);
-    menu.style.top = `${Math.max(8, top)}px`;
-    menu.style.left = `${Math.min(r.left, window.innerWidth - menu.offsetWidth - 8)}px`;
-    menu.querySelectorAll('[data-pick]').forEach(b => b.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeTagMenu();
-      const picked = b.dataset.pick || null;
-      if (picked !== (current || null)) assignLeader(memberId, picked);
-    }));
-    const first = menu.querySelector('[data-pick]');
-    if (first) first.focus();
-  }
-  document.addEventListener('click', (e) => {
-    const tag = e.target.closest('[data-tag-member]');
-    if (tag) { e.preventDefault(); e.stopPropagation(); openTagMenu(tag); return; }
-    if (!e.target.closest('#dz-tag-menu')) closeTagMenu();
-  }, true);
-  document.addEventListener('keydown', (e) => {
-    const tag = e.target.closest && e.target.closest('[data-tag-member]');
-    if (tag && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); openTagMenu(tag); }
-    if (e.key === 'Escape') closeTagMenu();
-  }, true);
-  window.addEventListener('scroll', closeTagMenu, true);
   function ringHtml(done, total, label) {
     const r = 26, c = 2 * Math.PI * r;
     const frac = total ? done / total : 0;
@@ -1619,19 +1493,6 @@
         <circle class="bar" cx="32" cy="32" r="${r}" fill="none" stroke="url(#dzRingGrad)" stroke-width="8" stroke-linecap="round"
           stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-offset="${(c * (1 - frac)).toFixed(1)}"/>
       </svg><span class="num">${text}</span></div>`;
-  }
-
-  function leaderMemberRows() {
-    const q = state.leaderSearch.trim().toLowerCase();
-    const rows = state.members
-      .filter(m => state.leaderScope === 'all' || isMine(m))
-      // Mentors search by the name members chose to show, so a nickname never leads back to a real name.
-      .filter(m => !q || displayNameOf(m).toLowerCase().includes(q))
-      .map(memberListInfo);
-    const byLatest = (a, b) => (b.lastDate || '').localeCompare(a.lastDate || '') || (b.lastAt || '').localeCompare(a.lastAt || '');
-    const byName = (a, b) => displayNameOf(a.m).localeCompare(displayNameOf(b.m));
-    const sorters = { latest: (a, b) => byLatest(a, b) || byName(a, b), name: byName };
-    return rows.sort(sorters[state.leaderSort] || sorters.latest);
   }
 
   function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
@@ -1649,7 +1510,7 @@
       document.getElementById('nav-restore-btn').addEventListener('click', showRestoreModal);
       document.getElementById('nav-logout-btn').addEventListener('click', () => sb.auth.signOut());
     } else if (currentProfile.role === 'leader') {
-      el.innerHTML = `<button class="btn-sm" id="nav-dash-btn">🛠 Admin Dashboard</button>${accountMenuHtml()}`;
+      el.innerHTML = `<button class="btn-sm" id="nav-dash-btn">My requests</button>${accountMenuHtml()}`;
       document.getElementById('nav-dash-btn').addEventListener('click', () => showApp('leader'));
       bindAccountMenu();
     } else {
@@ -1876,7 +1737,7 @@
       sessionRoutedOnce = true;
     } else {
       currentUser = null; currentProfile = null;
-      state.entries = {}; state.members = []; state.diaryDrafts = {};
+      state.entries = {}; state.diaryDrafts = {}; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
       renderNav();
       updateStartButtonLabel();
       if (state.view === 'member' || state.view === 'leader' || state.view === 'account') showLanding();
@@ -2039,7 +1900,7 @@
 
       ${isLeader || !('nickname' in p) ? '' : `<p class="account-note nick-note">If you set a nickname, your mentor will see it instead of your real name. Your real name is kept only for payments and account support.</p>`}
 
-      ${isLeader ? `<section class="account-card"><h2>Mentor</h2><div class="account-status"><span><b>Mentor account</b></span><button type="button" class="btn-sm" id="account-go-dashboard">Go to Admin Dashboard</button></div></section>` : ''}
+      ${isLeader ? `<section class="account-card"><h2>Mentor</h2><div class="account-status"><span><b>Mentor account</b></span><button type="button" class="btn-sm" id="account-go-dashboard">Go to my requests</button></div></section>` : ''}
 
       <section class="account-card account-help">
         <h2>Help</h2>
@@ -2238,75 +2099,157 @@
   // ---- dashboard ----
   const bodyHtml = (text) => `<div class="dz-diary-text">${escapeHtml(text)}</div>`;
 
+  // ---- mentor: my requests ----
+  const kstDue = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'Asia/Seoul', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' KST';
+  function timeLeft(iso) {
+    const hours = Math.floor((new Date(iso) - Date.now()) / 3600000);
+    return hours < 0 ? 'Past due' : hours < 1 ? 'Under 1h left' : hours < 24 ? `${hours}h left` : `${Math.floor(hours / 24)}d left`;
+  }
+  const isUrgent = (iso) => new Date(iso) - Date.now() < 86400000;
+  function replyDraft(r) {
+    return state.replyDrafts[r.request_id] = state.replyDrafts[r.request_id]
+      || { answer: '', overall: '', items: r.sentences.map(() => ({ status: null, corrected: '', comment: '' })) };
+  }
   function leaderBody() {
-    const rows = leaderMemberRows();
-    const focusId = rows.some(r => r.m.id === state.leaderFocusId) ? state.leaderFocusId : (rows[0] ? rows[0].m.id : null);
-    state.leaderFocusId = focusId;
-    const focus = focusId ? state.members.find(m => m.id === focusId) : null;
-    const mineCount = state.members.filter(isMine).length;
-    const rowMeta = (r) => isMine(r.m) ? `${r.count} diar${r.count === 1 ? 'y' : 'ies'} · ${timeAgo(r.lastAt, r.lastDate)}` : 'Diaries hidden';
-    const listHtml = rows.map(r => `
-      <button class="dz-lead-row ${r.m.id === focusId ? 'active' : ''}" data-focus="${r.m.id}">
-        <span style="min-width:0;"><div class="nmline"><div class="nm">${escapeHtml(displayNameOf(r.m) || 'Unnamed')}</div>${leaderTagHtml(r.m.assigned_leader_id, r.m.id)}</div><div class="meta">${rowMeta(r)}</div></span>
-      </button>`).join('');
-    const emptyHtml = state.leaderSearch.trim()
-      ? `<p class="dz-lead-empty">No members match "${escapeHtml(state.leaderSearch.trim())}".</p>`
-      : (state.leaderScope === 'mine'
-        ? `<p class="dz-lead-empty">No members are assigned to you yet. <button id="lead-show-all">Show all members</button></p>`
-        : `<p class="dz-lead-empty">No members yet.</p>`);
-    const mobileOptions = rows.map(r => `<option value="${r.m.id}" ${r.m.id === focusId ? 'selected' : ''}>${escapeHtml(displayNameOf(r.m) || 'Unnamed')} · ${rowMeta(r)}</option>`).join('');
-    const side = `
-      <aside class="dz-lead-side">
-        <div class="dz-lead-scope" role="group" aria-label="Which members to show" data-pos="${state.leaderScope === 'mine' ? 'month' : 'all'}">
-          <span class="dz-scope-thumb" aria-hidden="true"></span>
-          <button id="lead-scope-mine" aria-pressed="${state.leaderScope === 'mine'}" class="${state.leaderScope === 'mine' ? 'on' : ''}">Mine (${mineCount})</button>
-          <button id="lead-scope-all" aria-pressed="${state.leaderScope === 'all'}" class="${state.leaderScope === 'all' ? 'on' : ''}">All (${state.members.length})</button>
+    const list = state.requests.map(r => {
+      const urgent = isUrgent(r.due_at), open = r.request_id === state.openRequestId;
+      return `<li class="mr-row">
+        <div class="mr-info">
+          <b>${escapeHtml(r.learner_name)} · ${shortDate(r.entry_date)} entry</b>
+          <span class="q">${r.question ? 'Question: ' + escapeHtml(r.question) : 'No question'}</span>
+          <span class="due">Due ${kstDue(r.due_at)}</span>
         </div>
-        <div class="dz-lead-tools">
-          <input type="search" id="lead-search" placeholder="Search name" value="${escapeHtml(state.leaderSearch)}" aria-label="Search members" />
-          <label for="lead-sort">Sort by
-            <select id="lead-sort">
-              <option value="latest" ${state.leaderSort === 'latest' ? 'selected' : ''}>Latest diary</option>
-              <option value="name" ${state.leaderSort === 'name' ? 'selected' : ''}>Name</option>
-            </select>
-          </label>
-        </div>
-        <div class="dz-lead-list">${rows.length ? listHtml : emptyHtml}</div>
-        <div class="dz-lead-mobile">${rows.length ? `<select id="lead-mobile-pick" aria-label="Choose a member">${mobileOptions}</select>` : emptyHtml}</div>
-      </aside>`;
+        <span class="mr-left ${urgent ? 'urgent' : ''}">${timeLeft(r.due_at)}</span>
+        <button type="button" class="mr-btn ${urgent ? 'primary' : ''}" data-open-request="${r.request_id}" aria-expanded="${open}">Open</button>
+      </li>`;
+    }).join('');
+    const current = state.requests.find(r => r.request_id === state.openRequestId);
+    return `<div class="mr">
+      <header><h1>My requests · ${escapeHtml(leaderShortName(currentProfile))}</h1>
+        <p>Sorted by deadline. Deadline = 48h on Korean business days after the request.</p></header>
+      <section class="mr-card">
+        <h2>Assigned to me (${state.requests.length})</h2>
+        ${list ? `<ul class="mr-list">${list}</ul>` : '<p class="mr-note">No requests right now. We\'ll email you when a new one arrives.</p>'}
+      </section>
+      ${current ? requestFormHtml(current) : ''}
+    </div>`;
+  }
+  function requestFormHtml(r) {
+    const draft = replyDraft(r);
+    const sentence = (text, i) => {
+      const it = draft.items[i], n = i + 1;
+      const pick = (value, label) => `<button type="button" class="${value} ${it.status === value ? 'on' : ''}" data-status="${value}" data-i="${i}" aria-pressed="${it.status === value}">${label}</button>`;
+      return `<li>
+        <div class="mr-sentence"><span class="mr-no">${n}</span><p lang="ko">${escapeHtml(text)}</p>
+          <div class="mr-pick" role="group" aria-label="Sentence ${n}">${pick('natural', 'Natural')}${pick('fix', 'Fix')}</div></div>
+        ${it.status ? `<div class="mr-fields">
+          ${it.status === 'fix' ? `<label>Corrected sentence<textarea rows="1" lang="ko" data-field="corrected" data-i="${i}">${escapeHtml(it.corrected)}</textarea></label>` : ''}
+          <label>Comment (2 to 3 sentences, in English)<textarea rows="3" maxlength="1500" data-field="comment" data-i="${i}" placeholder="Why it works, plus any tone or nuance to know">${escapeHtml(it.comment)}</textarea></label>
+        </div>` : ''}
+      </li>`;
+    };
+    const step = (n) => r.question ? n : n - 1; // no question, no "Answer the question" step
+    return `<section class="mr-card" id="mr-open">
+      <div class="mr-head"><div><h2>${escapeHtml(r.learner_name)} · ${shortDate(r.entry_date)} entry</h2><p class="mr-note">Due ${kstDue(r.due_at)}</p></div>
+        <span class="mr-left ${isUrgent(r.due_at) ? 'urgent' : ''}">${timeLeft(r.due_at)}</span></div>
+      <div><div class="mr-entry" lang="ko">${escapeHtml(r.entry_body)}</div>
+        <p class="mr-note">This is the entry as it was when requested. Later edits aren't shown.</p></div>
+      ${r.question ? `<div class="mr-box tint"><b>Learner's question</b><p>${escapeHtml(r.question)}</p></div>` : ''}
+      <hr>
+      ${r.question ? `<label class="mr-step">1. Answer the question<textarea rows="3" maxlength="3000" data-field="answer" placeholder="Write your answer">${escapeHtml(draft.answer)}</textarea></label>` : ''}
+      <div><h3>${step(2)}. Correct the sentences</h3>
+        <p class="mr-note">The entry is split into sentences automatically. Comment on every sentence, even the natural ones.</p>
+        <ol class="mr-sentences">${r.sentences.map(sentence).join('')}</ol></div>
+      <label class="mr-step">${step(3)}. Overall comment<textarea rows="5" maxlength="3000" data-field="overall" placeholder="What went well, what to work on next, and a short cheer in Korean">${escapeHtml(draft.overall)}</textarea></label>
+      <div class="mr-send"><button type="button" class="mr-btn primary big" id="mr-send" ${state.replySending ? 'disabled' : ''}>${state.replySending ? 'Sending...' : 'Send feedback'}</button></div>
+    </section>`;
+  }
+  // First thing still missing in a reply, or null when it's ready to send.
+  function replyProblem(r, d) {
+    if (r.question && !d.answer.trim()) return ['Please answer the question first.', '[data-field="answer"]'];
+    for (let i = 0; i < d.items.length; i++) {
+      const it = d.items[i], n = i + 1;
+      if (!it.status) return [`Choose Natural or Fix for sentence ${n}.`, `[data-status][data-i="${i}"]`];
+      if (it.status === 'fix' && !it.corrected.trim()) return [`Write the corrected sentence ${n}.`, `[data-field="corrected"][data-i="${i}"]`];
+      if (it.status === 'fix' && it.corrected.trim() === r.sentences[i].trim()) return [`Sentence ${n} is marked Fix but hasn't changed.`, `[data-field="corrected"][data-i="${i}"]`];
+      if (!it.comment.trim()) return [`Add a comment on sentence ${n}.`, `[data-field="comment"][data-i="${i}"]`];
+    }
+    return d.overall.trim() ? null : ['Please write an overall comment.', '[data-field="overall"]'];
+  }
+  async function sendReply() {
+    const r = state.requests.find(x => x.request_id === state.openRequestId);
+    if (!r || state.replySending) return;
+    const draft = replyDraft(r), problem = replyProblem(r, draft);
+    if (problem) {
+      showToast(problem[0], true);
+      const el = document.querySelector('#mr-open ' + problem[1]);
+      if (el) { el.scrollIntoView({ block: 'center' }); el.focus({ preventScroll: true }); }
+      return;
+    }
+    state.replySending = true; renderApp();
+    const { error } = await sb.rpc('send_mentor_feedback', {
+      p_request: r.request_id, p_answer: r.question ? draft.answer : null, p_overall: draft.overall,
+      p_sentences: draft.items.map(it => it.status === 'fix' ? it : { status: it.status, comment: it.comment }),
+    });
+    state.replySending = false;
+    if (error) {
+      console.error(error);
+      const closed = (error.message || '').includes('REQUEST_NOT_OPEN');
+      showToast(closed ? 'This request is closed. It was canceled or passed its deadline.' : "Couldn't send it. Your text is still here, please try again.", true);
+      if (closed) { delete state.replyDrafts[r.request_id]; loadAll(); } else renderApp();
+      return;
+    }
+    delete state.replyDrafts[r.request_id];
+    state.requests = state.requests.filter(x => x !== r);
+    state.openRequestId = null;
+    renderApp();
+    window.scrollTo(0, 0);
+    showToast('Feedback sent.');
+    const { error: mailError } = await sb.functions.invoke('notify-feedback', { body: { requestId: r.request_id } });
+    if (mailError) console.error('feedback email failed', mailError);
+  }
+  // A half-written reply is only kept in this tab.
+  window.addEventListener('beforeunload', (e) => {
+    const started = Object.values(state.replyDrafts).some(d => d.answer || d.overall || d.items.some(it => it.status));
+    if (started) e.preventDefault();
+  });
 
-    if (!focus) return `<div class="dz-leader">${side}<div><div class="dz-detail-panel"><p class="dz-lead-note">Pick a member on the left.</p></div></div></div>`;
-
-    const dates = datesOf(focus.id);
-    const history = groupByWeek(dates).map(([wk, days]) => `
-      <div class="dz-week-header">${weekKeyToLabel(wk)}</div>
-      ${days.map(d => {
-        const key = focus.id + '|' + d;
-        const open = key in state.leaderDayOpen ? state.leaderDayOpen[key] : d === dates[0];
-        return `<details class="dz-day" data-day-key="${key}" ${open ? 'open' : ''}>
-          <summary><span class="dl">${longDate(d)}</span></summary>
-          <div class="dz-day-body">${bodyHtml(getDay(focus.id, d).body)}</div>
-        </details>`;
-      }).join('')}`).join('');
-    const detail = `
-      <div class="dz-detail-panel">
-        <div class="dz-lead-head">
-          <div><h2>${escapeHtml(displayNameOf(focus) || 'Unnamed')}</h2>${state.leaderShowDetails === focus.id
-            ? `<p class="dz-muted dz-acct-details" style="margin-top:2px;">${focus.nickname ? `Real name: <b>${escapeHtml(focus.name || '')}</b> · ` : ''}${escapeHtml(focus.email || '')} <button type="button" class="dz-link-btn" id="lead-hide-details">Hide</button></p>`
-            : `<p style="margin-top:2px;"><button type="button" class="dz-link-btn" id="lead-show-details">Show account details</button></p>`}</div>
-          <div class="stats">
-            <label class="dz-owner">Mentor
-              <select class="dz-owner-select" id="lead-owner-select" data-member="${focus.id}" aria-label="Assigned mentor">
-                <option value="">Unassigned</option>
-                ${state.leaders.map(l => `<option value="${l.id}" ${focus.assigned_leader_id === l.id ? 'selected' : ''}>${escapeHtml(leaderShortName(l))}</option>`).join('')}
-              </select>
-            </label>
-          </div>
-        </div>
-        ${!isMine(focus) ? '<p class="dz-lead-note" style="margin-top:18px;">Only the assigned mentor can read this member\'s diaries.</p>'
-          : (history || '<p class="dz-lead-note" style="margin-top:18px;">No diaries yet.</p>')}
-      </div>`;
-    return `<div class="dz-leader">${side}<div>${detail}</div></div>`;
+  // ---- member: mentor feedback ----
+  // Marks what changed between two sentences, word by word: struck out, then bold and underlined.
+  function correctionHtml(before, after) {
+    const a = before.split(/\s+/), b = after.split(/\s+/);
+    const len = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+    for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+      len[i][j] = a[i] === b[j] ? len[i + 1][j + 1] + 1 : Math.max(len[i + 1][j], len[i][j + 1]);
+    const out = []; let i = 0, j = 0, del = [], ins = [];
+    const flush = () => {
+      if (del.length) out.push(`<del>${escapeHtml(del.join(' '))}</del>`);
+      if (ins.length) out.push(`<ins>${escapeHtml(ins.join(' '))}</ins>`);
+      del = []; ins = [];
+    };
+    while (i < a.length || j < b.length) {
+      if (i < a.length && j < b.length && a[i] === b[j]) { flush(); out.push(escapeHtml(a[i])); i++; j++; }
+      else if (j >= b.length || (i < a.length && len[i + 1][j] >= len[i][j + 1])) del.push(a[i++]);
+      else ins.push(b[j++]);
+    }
+    flush();
+    return out.join(' ');
+  }
+  function feedbackHtml(f) {
+    const fixes = f.sentences.filter(s => s.status === 'fix').length, natural = f.sentences.length - fixes;
+    const counts = [fixes && `${fixes} correction${fixes === 1 ? '' : 's'}`, natural && `${natural} already natural`].filter(Boolean).join(' · ');
+    return `<section class="mf">
+      <div class="mr-head"><h3>Mentor feedback</h3><span class="mf-tag">Received</span></div>
+      <p class="mf-who"><b>${escapeHtml(leaderShortName({ name: f.mentor }))}</b><span>${new Date(f.sentAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span></p>
+      ${f.question ? `<div class="mr-box"><b>Your question</b><p>${escapeHtml(f.question)}</p></div>` : ''}
+      ${f.answer ? `<div class="mr-box tint"><b>Answer to your question</b><p>${escapeHtml(f.answer)}</p></div>` : ''}
+      <div class="mr-head"><h4>Sentence by sentence</h4><span class="mr-note">${counts}</span></div>
+      <ol class="mf-list">${f.sentences.map(s => `<li><span class="mr-no ${s.status}">${s.no}</span><div>
+        <p class="ko" lang="ko">${s.status === 'fix' ? correctionHtml(s.original, s.corrected) : escapeHtml(s.original)}</p>
+        ${s.status === 'natural' ? '<p class="mf-natural">✓ Natural</p>' : ''}
+        <p class="why">${escapeHtml(s.comment)}</p></div></li>`).join('')}</ol>
+      <h4>Overall</h4><p class="why">${escapeHtml(f.overall)}</p>
+    </section>`;
   }
 
   function memberBody() {
@@ -2351,7 +2294,7 @@
           <summary><span class="dl">${longDate(d)}</span><span class="dz-day-chips">${chip}</span></summary>
           <div class="dz-day-body">
             ${bodyHtml(e.body)}
-            ${e.feedback ? `<p class="dz-fb-label">Mentor feedback</p><div class="dz-feedback-note">${escapeHtml(e.feedback)}</div>` : ''}
+            ${e.feedback ? feedbackHtml(e.feedback) : ''}
             <div class="dz-diary-actions"><span></span><span style="display:flex; gap:6px;">
               <button class="dz-btn ghost" data-edit="${d}">Edit</button>
               <button class="dz-btn ghost" data-delete="${d}">Delete</button>
@@ -2411,19 +2354,16 @@
       ? '<div class="dz-detail-panel" style="text-align:center;"><p class="dz-muted" style="margin-bottom:12px;">We couldn\'t load your data.</p><button class="dz-btn" id="retry-load">Try again</button></div>'
       : isLeader ? leaderBody() : memberBody();
     const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    dzRoot.innerHTML = `
+    dzRoot.innerHTML = isLeader ? body : `
       <div class="dz-header">
         <div>
-          <h1>${isLeader ? 'EngKor Dashboard' : 'Welcome back, <span class="dz-name">' + escapeHtml(displayNameOf(currentProfile)) + '</span>'}</h1>
+          <h1>Welcome back, <span class="dz-name">${escapeHtml(displayNameOf(currentProfile))}</span></h1>
           <p>${todayLabel}</p>
         </div>
-        ${isLeader ? '<div class="dz-head-right"><span class="dz-tag leader">Mentor</span></div>' : ''}
       </div>
       <div class="dz-body">
         ${body}
-        <div class="dz-shared-note">
-          ${isLeader ? 'You can read diaries only for members assigned to you.' : 'Your diary is private: only you and your assigned mentor can read it.'}
-        </div>
+        <div class="dz-shared-note">Your journal is private. A mentor sees an entry's text only when you ask for feedback on it, and never your photos.</div>
       </div>`;
     const useShell = !isLeader && !state.loadError;
     dzRoot.classList.toggle('dz-shell', useShell);
@@ -2476,25 +2416,33 @@
     });
   }
   function bindLeader() {
-    document.querySelectorAll('[data-focus]').forEach(chip => chip.addEventListener('click', () => { state.leaderFocusId = chip.getAttribute('data-focus'); renderApp(); }));
-    const setScope = (scope) => { state.leaderScope = scope; renderApp(); };
-    on('lead-scope-mine', 'click', () => setScope('mine'));
-    on('lead-scope-all', 'click', () => setScope('all'));
-    on('lead-show-all', 'click', () => setScope('all'));
-    on('lead-sort', 'change', (e) => { state.leaderSort = e.target.value; renderApp(); });
-    on('lead-show-details', 'click', () => { state.leaderShowDetails = state.leaderFocusId; renderApp(); });
-    on('lead-hide-details', 'click', () => { state.leaderShowDetails = null; renderApp(); });
-    on('lead-owner-select', 'change', (e) => { e.target.disabled = true; assignLeader(e.target.dataset.member, e.target.value || null); });
-    on('lead-mobile-pick', 'change', (e) => { state.leaderFocusId = e.target.value; renderApp(); });
-    document.querySelectorAll('.dz-leader details.dz-day').forEach(el => el.addEventListener('toggle', () => { state.leaderDayOpen[el.dataset.dayKey] = el.open; }));
-    // Re-rendering on each keystroke rebuilds the input, so put the cursor back.
-    on('lead-search', 'input', (e) => {
-      state.leaderSearch = e.target.value;
-      const pos = e.target.selectionStart;
+    document.querySelectorAll('[data-open-request]').forEach(btn => btn.addEventListener('click', () => {
+      state.openRequestId = btn.dataset.openRequest;
       renderApp();
-      const again = document.getElementById('lead-search');
-      if (again) { again.focus(); again.setSelectionRange(pos, pos); }
+      document.getElementById('mr-open').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    const r = state.requests.find(x => x.request_id === state.openRequestId);
+    if (!r) return;
+    const draft = replyDraft(r);
+    const fit = (el) => { el.style.height = 'auto'; el.style.height = el.scrollHeight + 2 + 'px'; };
+    document.querySelectorAll('#mr-open [data-field]').forEach(el => {
+      fit(el);
+      el.addEventListener('input', () => {
+        (el.dataset.i ? draft.items[el.dataset.i] : draft)[el.dataset.field] = el.value;
+        fit(el);
+      });
     });
+    document.querySelectorAll('#mr-open [data-status]').forEach(btn => btn.addEventListener('click', () => {
+      const i = Number(btn.dataset.i), it = draft.items[i];
+      it.status = btn.dataset.status;
+      if (it.status === 'fix' && !it.corrected) it.corrected = r.sentences[i];
+      const y = window.scrollY;
+      renderApp();
+      window.scrollTo(0, y);
+      const next = document.querySelector(`#mr-open [data-field="${it.status === 'fix' ? 'corrected' : 'comment'}"][data-i="${i}"]`);
+      if (next) next.focus({ preventScroll: true });
+    }));
+    on('mr-send', 'click', sendReply);
   }
 
 
@@ -2625,8 +2573,6 @@
   let pressedEl = null, pressAnim = null;
   document.addEventListener('pointerdown', (e) => {
     if (prefersReducedMotion || e.button !== 0) return;
-    // Leader tags and their menu sit inside the member row button; the row stays still.
-    if (e.target.closest('[data-tag-member], #dz-tag-menu')) return;
     const el = e.target.closest(PRESSABLE);
     if (!el || el.disabled || !el.animate) return;
     pressedEl = el;

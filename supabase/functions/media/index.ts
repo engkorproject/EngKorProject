@@ -7,6 +7,8 @@
 //   view   -> 1-hour GET links, only for the member's own files. Mentors can't
 //             open photos: they only see the text sent with a feedback request.
 //   delete -> removes one of the member's own files.
+//   delete-diary -> removes a diary entry together with its photo files. Members
+//             can't delete the row directly, so no file is ever left behind.
 //
 // Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET.
 // Deploy with "Enforce JWT verification" on: callers send their own login token.
@@ -115,6 +117,28 @@ Deno.serve(async (req) => {
       if (!key || !key.startsWith(uid + "/")) return json({ error: "NOT_YOUR_FILE" }, 403);
       const res = await r2.fetch(objectUrl(key), { method: "DELETE" });
       if (!res.ok && res.status !== 404) throw new Error(`R2 delete failed with ${res.status}`);
+      return json({ ok: true });
+    }
+
+    if (body.action === "delete-diary") {
+      const id = String(body.diaryId || "");
+      if (!/^[0-9a-f-]{36}$/.test(id)) return json({ error: "INVALID_DIARY" }, 400);
+      const { data: diary, error: diaryError } = await admin.from("diaries").select("id")
+        .eq("id", id).eq("member_id", uid).maybeSingle();
+      if (diaryError) throw diaryError;
+      if (!diary) return json({ error: "DIARY_NOT_FOUND" }, 404);
+
+      // Files first: if one fails, the entry stays and the member can try again.
+      const { data: photos, error: photoError } = await admin.from("diary_photos").select("path").eq("diary_id", id);
+      if (photoError) throw photoError;
+      for (const { path } of photos || []) {
+        const key = keyFromPath(path);
+        if (!key || !key.startsWith(uid + "/")) continue;
+        const res = await r2.fetch(objectUrl(key), { method: "DELETE" });
+        if (!res.ok && res.status !== 404) throw new Error(`R2 delete failed with ${res.status}`);
+      }
+      const { error: deleteError } = await admin.from("diaries").delete().eq("id", id).eq("member_id", uid);
+      if (deleteError) throw deleteError;
       return json({ ok: true });
     }
 
