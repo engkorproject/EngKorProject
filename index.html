@@ -148,7 +148,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Geist:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Sour+Gummy:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Geist:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Sour+Gummy:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sn-pro@5.3.0/400.css">
@@ -533,25 +533,6 @@
   }
 
   /* ===== AUTH (login / signup) ===== */
-  #auth-view { display: none; padding: 60px 20px; }
-  .auth-card { max-width: 380px; margin: 0 auto; background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; padding: 32px 28px; box-shadow: var(--shadow-soft); }
-  .auth-card h2 { font-size: 22px; margin-bottom: 4px; }
-  .auth-card p.sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
-  .auth-field { margin-bottom: 14px; }
-  .auth-field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
-  .auth-field input { width: 100%; height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--hairline); background: var(--canvas); font-family: inherit; font-size: 14px; color: var(--foreground); }
-  .auth-field input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
-  .birth-row { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr; gap: 8px; }
-  .auth-field select { width: 100%; height: 44px; padding: 0 30px 0 12px; border-radius: 8px; border: 1px solid var(--hairline); font-family: inherit; font-size: 14px; color: var(--foreground); cursor: pointer;
-                       appearance: none; -webkit-appearance: none;
-                       background: var(--canvas) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238A8478' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center; }
-  .auth-field select:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
-  .auth-field select:invalid { color: var(--muted); }
-  .auth-error { color: var(--error); font-size: 12.5px; margin-top: 10px; }
-  .auth-success { color: var(--success); font-size: 15px; font-weight: 700; margin-top: 10px; }
-  .auth-switch { text-align: center; font-size: 14.5px; color: var(--muted); margin-top: 18px; }
-  .auth-switch button { background: none; border: none; color: var(--primary); font-weight: 700; cursor: pointer; padding: 0; font-size: inherit; }
-
   /* ===== account menu (avatar in nav) ===== */
   .nav-avatar-wrap { position: relative; }
   .nav-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-tint); color: var(--btn-primary); border: 1.5px solid var(--hairline); font-family: var(--font-display); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; padding: 0; }
@@ -567,6 +548,7 @@
   /* ===== MY ACCOUNT VIEW ===== */
   #account-view { display: none; padding: 48px 20px 80px; }
   .account-page { max-width: 640px; margin: 0 auto; }
+  .account-back { display: block; max-width: 640px; width: 100%; margin: 0 auto 16px; text-align: left; }
   .account-title { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
   .account-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; padding: 24px 26px; box-shadow: var(--shadow-subtle); margin-bottom: 16px; }
   .account-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
@@ -579,7 +561,7 @@
   .status-pill { display: inline-block; background: var(--primary-tint); color: var(--btn-primary); border-radius: 9999px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-left: 6px; }
   .account-help p { font-size: 14px; margin-bottom: 6px; }
   .account-help a { color: var(--btn-primary); font-weight: 600; }
-  .account-danger { text-align: right; padding: 10px 6px 0; font-size: 12.5px; color: var(--muted); }
+  .account-danger { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 6px 0; font-size: 12.5px; color: var(--muted); }
   .account-note { font-size: 13.5px; color: var(--muted); margin: -6px 0 12px; line-height: 1.5; }
   .nick-note { margin: -8px 4px 16px; }
   .nick-form { display: flex; gap: 8px; justify-content: flex-end; }
@@ -606,12 +588,6 @@
      margin: auto on the card centers it when it fits, without cutting off its top when it doesn't. */
   .ek-modal { display: none; position: fixed; inset: 0; background: rgba(20,18,16,0.6); z-index: 999; padding: 20px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .ek-modal.open { display: flex; }
-  .kr-pay-note { text-align: left; font-size: 12.5px; line-height: 1.55; color: var(--foreground); background: #FFF6EE; border: 1px solid var(--primary-tint); border-radius: 12px; padding: 11px 13px; margin: 0 0 14px; }
-  .kr-pay-note a { color: var(--btn-primary); font-weight: 600; }
-  .pay-status { display: none; align-items: center; justify-content: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--foreground); margin: 0 0 10px; }
-  .pay-status.on { display: flex; }
-  .pay-status::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--primary-tint); border-top-color: var(--btn-primary); animation: pay-spin 700ms linear infinite; }
-  @keyframes pay-spin { to { transform: rotate(360deg); } }
   .ek-modal-card { margin: auto; max-width: 380px; width: 100%; background: var(--canvas); border-radius: 20px; padding: 30px 26px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
   /* Longer, left-aligned dialogs (account deletion) */
   .ek-modal-card.wide { max-width: 460px; text-align: left; max-height: 88vh; overflow-y: auto; }
@@ -623,47 +599,6 @@
   .btn-danger { background: #B4443A; color: #fff; height: 44px; padding: 0 20px; border: none; border-radius: 9999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
-
-  /* ===== dashboard banners (renewal reminder, read-only reapply prompt) ===== */
-  .dz-banner { text-align: center; }
-  .dz-banner.renewal { background: var(--primary-tint); }
-
-  /* ===== APP / DASHBOARD ZONE ===== */
-  #app-view { display: none; padding: 30px 20px 60px; }
-  .dz-app {
-    --foreground: #21201C; --muted: #6B635C; --hairline: #EDE7E2; --canvas: #FFFFFF;
-    --shadow-soft: 0 1px 3px rgba(87,58,40,0.05), 0 8px 24px -8px rgba(87,58,40,0.12);
-    --shadow-lift: 0 2px 6px rgba(87,58,40,0.07), 0 16px 40px -12px rgba(87,58,40,0.18);
-    font-family: inherit; color: var(--foreground); background: #FFF9F3; border-radius: 28px; padding: 4px 20px 20px; max-width: 800px; margin: 0 auto;
-  }
-  .dz-back { display: block; max-width: 800px; margin: 0 auto 20px; padding-left: 4px; font-size: 13px; color: var(--muted); cursor: pointer; transition: color 150ms var(--ease-standard); }
-  .dz-back:hover { color: var(--primary); }
-  .dz-app.wide, .dz-back.wide { max-width: 1120px; }
-  .dz-header { padding: 8px 4px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .dz-header h1 { font-size: 27px; font-weight: 900; margin: 0; letter-spacing: -0.03em; }
-  .dz-header h1 .dz-name { text-transform: capitalize; }
-  .dz-header p { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-  .dz-body { padding: 28px 4px 32px; }
-  .dz-ring { position: relative; width: 64px; height: 64px; flex-shrink: 0; }
-  .dz-ring svg { width: 64px; height: 64px; transform: rotate(-90deg); }
-  .dz-ring .track { stroke: rgba(242,146,78,0.16); }
-  .dz-ring .bar { transition: stroke-dashoffset 900ms cubic-bezier(0.22, 1, 0.36, 1); }
-  .dz-ring .num { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: min(calc(var(--ring-size, 64px) * 0.78 / var(--chars, 3)), calc(var(--ring-size, 64px) * 0.2)); font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; color: var(--foreground); font-variant-numeric: tabular-nums; }
-  .dz-ring-meta .who { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; color: var(--foreground); }
-  .dz-ring-meta .pct { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
-  @media (prefers-reduced-motion: reduce) { .dz-ring .bar { transition: none; } }
-  @media (max-width: 560px) {
-    .dz-ring-meta .who { font-size: 13px; }
-    .dz-ring-meta .pct { font-size: 11px; }
-  }
-  .dz-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0 0; }
-  @media (max-width: 520px) { .dz-cards { grid-template-columns: 1fr; } }
-  .dz-task-card { background: var(--canvas); border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-soft); transition: box-shadow 200ms var(--ease-standard), transform 200ms var(--ease-standard); }
-  .dz-task-card:hover { box-shadow: var(--shadow-lift); transform: translateY(-2px); }
-  .dz-task-card .title { display: flex; align-items: center; justify-content: space-between; }
-  .dz-task-card .title b { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
-  .dz-status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hairline); display: inline-block; }
-  .dz-status-dot.done { background: var(--primary); }
   .dz-thumb { width: 100%; max-height: 150px; object-fit: contain; border-radius: 12px; border: 1px solid var(--hairline); background: #fff; cursor: zoom-in; transition: opacity 150ms var(--ease-standard); }
   .dz-thumb:hover { opacity: 0.85; }
   .dz-lightbox { display: none; position: fixed; inset: 0; background: rgba(20,18,16,0.88); z-index: 999; align-items: center; justify-content: center; padding: 40px 40px 90px; overflow: hidden; touch-action: none; cursor: zoom-out; }
@@ -680,268 +615,12 @@
   .dz-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--foreground); color: #fff; font-size: 13px; font-weight: 700; padding: 12px 22px; border-radius: 9999px; box-shadow: 0 8px 24px rgba(0,0,0,0.2); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 200ms var(--ease-standard), transform 200ms var(--ease-standard); }
   .dz-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .dz-toast.error { background: var(--error); }
-  .dz-placeholder { border: 1px dashed var(--hairline); border-radius: 12px; padding: 16px; text-align: center; font-size: 12px; color: var(--muted); }
-  .dz-audio-len { display: block; font-size: 13.5px; font-weight: 700; color: var(--foreground); margin-top: 6px; padding-left: 4px; }
-  .dz-drop { border: 1.5px dashed var(--hairline); border-radius: 12px; padding: 14px; text-align: center; font-size: 12px; color: var(--muted); cursor: pointer; transition: border-color 150ms var(--ease-standard), color 150ms var(--ease-standard), background 150ms var(--ease-standard); }
-  .dz-drop:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
   audio { width: 100%; height: 32px; }
-  .dz-stat-row { display: flex; gap: 20px; margin: 20px 0 0; }
-  .dz-stat { flex: 1; background: var(--canvas); border-radius: 24px; padding: 22px 24px; text-align: left; box-shadow: var(--shadow-soft); }
-  .dz-stat .num { font-family: "Space Grotesk", sans-serif; font-size: 34px; font-weight: 800; color: var(--btn-primary); letter-spacing: -0.03em; line-height: 1.1; }
-  .dz-stat .label { font-size: 13px; color: var(--muted); margin-top: 6px; }
-  h2.dz-section { font-size: 16px; font-weight: 800; margin: 40px 0 0; color: var(--foreground); letter-spacing: -0.02em; font-family: inherit; }
-  .dz-board-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--hairline); }
-  .dz-board-row:last-child { border-bottom: none; }
-  .dz-board-row .name { flex: 1; font-size: 13px; font-weight: 700; }
-  .dz-board-row.me { background: var(--primary-tint); border-radius: 8px; padding: 8px 10px; }
-  .dz-bar-track { flex: 2; height: 6px; background: var(--hairline); border-radius: 9999px; overflow: hidden; }
-  .dz-bar-fill { height: 100%; background: var(--primary); }
-  .dz-pct { font-size: 11.5px; color: var(--muted); width: 32px; text-align: right; }
-  .dz-cal-nav { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 12px; }
-  .dz-cal-nav b { font-size: 15px; letter-spacing: -0.01em; }
-  .dz-cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; }
-  .dz-cal-dow { text-align: center; font-size: 11px; color: var(--muted); padding: 2px 0; }
-  .dz-cal-cell { aspect-ratio: 1; }
-  .dz-cal-btn { width: 100%; height: 100%; border-radius: 10px; border: 1px solid var(--hairline); background: var(--surface); font-size: 11px; color: var(--foreground); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; transition: border-color 150ms var(--ease-standard), transform 150ms var(--ease-standard); }
-  .dz-cal-btn:not(.future):not(:disabled):hover { border-color: var(--primary); transform: translateY(-1px); }
-  .dz-cal-btn.selected { border: 2px solid var(--primary); }
-  .dz-cal-btn.future { color: var(--muted); opacity: 0.5; }
-  .dz-cal-empty { visibility: hidden; }
-  .dz-detail-panel { background: var(--canvas); border-radius: 24px; padding: 24px; margin-top: 20px; box-shadow: var(--shadow-soft); }
-  .dz-day-block { border-bottom: 1px dashed var(--hairline); padding: 10px 0; }
-  .dz-day-block:last-child { border-bottom: none; }
-  .dz-day-block .day-label { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
-  .dz-week-header { font-size: 12px; font-weight: 800; color: var(--primary-hover); background: var(--primary-tint); padding: 7px 12px; border-radius: 10px; margin: 16px 0 8px; }
-  textarea.dz-ta { width: 100%; resize: vertical; min-height: 44px; font-family: inherit; font-size: 12px; border: 1px solid var(--hairline); border-radius: 8px; padding: 8px; background: var(--surface); color: var(--foreground); }
   .dz-muted { color: var(--muted); font-size: 12px; }
-  .dz-shared-note { font-size: 10.5px; color: var(--muted); background: var(--surface-alt); border-radius: 8px; padding: 8px 10px; margin-top: 14px; line-height: 1.5; }
-  /* leader history: one collapsible row per day, open by default only if it still needs feedback */
-  /* section titles inside a day: Writing / Speaking, then "... feedback" */
-  /* type scale, top to bottom: member name > week > day > Writing/Speaking and their feedback titles (same level) > feedback text */
-  /* Speaking feedback voice clips: mentors add up to 3, members hear them under the written feedback */
-  .dz-fb-clips { margin-top: 12px; padding: 12px; border: 1px dashed #E3DAD2; border-radius: 12px; background: #FFFDFB; }
-  .dz-fb-clips .dz-fb-label { margin: 0 0 4px !important; }
-  .dz-fb-clips .dz-fb-label small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 6px; }
-  .dz-fb-guide { font-size: 12.5px; line-height: 1.5; color: var(--muted); margin: 0 0 8px; }
-  .dz-fb-clip { display: flex; flex-direction: column; gap: 6px; padding: 8px 0; border-top: 1px solid var(--hairline); }
-  .dz-fb-clip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .dz-fb-clip-label { font-size: 13px; font-weight: 700; color: var(--foreground); margin: 0; line-height: 1.45; overflow-wrap: anywhere; }
-  .dz-fb-clip audio { width: 100%; }
-  .dz-fb-clip-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .dz-fb-clip-add input[type="text"] { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 13px; border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 9px; background: #fff; color: var(--foreground); }
-  .dz-fb-clip-status { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--primary-hover); margin: 8px 0 0; }
-  /* Expand all / Collapse all: frosted-glass pill buttons */
-  .dz-lead-daytools { gap: 8px; }
-  .dz-lead-daytools button { font-size: 13.5px; font-weight: 700; color: var(--foreground); padding: 8px 15px; border-radius: 9999px; cursor: pointer;
-    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,240,228,0.55));
-    border: 1px solid rgba(255,255,255,0.85);
-    box-shadow: inset 0 1px 1px rgba(255,255,255,1), inset 0 -2px 5px rgba(242,146,78,0.10), 0 2px 7px rgba(242,146,78,0.13), 0 0 0 1px rgba(242,146,78,0.08);
-    -webkit-backdrop-filter: blur(12px) saturate(170%); backdrop-filter: blur(12px) saturate(170%);
-    transition: transform 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard), background 150ms var(--ease-standard); }
-  .dz-lead-daytools button:hover { transform: translateY(-1px); background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(252,229,213,0.7)); box-shadow: inset 0 1px 1px #fff, inset 0 -2px 6px rgba(242,146,78,0.13), 0 4px 12px rgba(242,146,78,0.18), 0 0 0 1px rgba(242,146,78,0.11); }
-  .dz-lead-daytools button:active { transform: translateY(0); }
-  .dz-lead-daytools button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .dz-lead-daytools { display: flex; justify-content: flex-end; margin-top: 12px; }
-  .dz-member-chip { font-size: 12px; padding: 6px 12px; border-radius: 9999px; border: 1px solid var(--hairline); background: var(--surface); cursor: pointer; color: var(--foreground); }
-  .dz-member-chip.active { background: var(--btn-primary); color: #fff; border-color: var(--btn-primary); font-weight: 800; }
-  .dz-btn { background: var(--btn-primary); color: #fff; padding: 8px 16px; font-size: 12.5px; border-radius: 9999px; }
-  .dz-btn:hover { background: var(--btn-primary-hover); }
-  .dz-btn.blue { background: var(--surface-alt); color: var(--foreground); }
-  .dz-btn.blue:hover { background: var(--hairline); }
-  .dz-btn.ghost { background: transparent; color: var(--primary); border: 1px solid var(--primary); padding: 5px 12px; }
-  .dz-btn.ghost:hover { background: var(--primary-tint); }
-  .dz-btn.danger { background: transparent; color: var(--error); border: 1px solid var(--error); padding: 4px 10px; font-size: 11.5px; border-radius: 9999px; }
   .pass-start-note { margin: 0 0 18px; padding: 10px 14px; border-radius: 12px; background: var(--primary-tint); color: var(--foreground); font-size: 13.5px; font-weight: 700; line-height: 1.5; }
-  .dz-pass-day { margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .dz-save-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  .dz-save-status { margin: 0; font-size: 13px; font-weight: 700; color: var(--success); }
-  .dz-save-status.saving { color: #B5652E; animation: dz-save-pulse 1.2s ease-in-out infinite; }
-  @keyframes dz-save-pulse { 50% { opacity: 0.45; } }
-  @media (prefers-reduced-motion: reduce) { .dz-save-status.saving { animation: none; } }
-  .dz-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-  /* ===== member dashboard: stat tiles on top, check-in + history on the left, calendar + leaderboard on the right ===== */
-  @media (min-width: 961px) { #app-view.dz-shell-view .dz-app, #app-view.dz-shell-view .dz-back { max-width: 1120px; } }
-  .dz-member-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 0 24px; }
-  .dz-member-stats .dz-stat { padding: 18px 20px; }
-  .dz-member-stats .dz-stat .num { font-size: 30px; }
-  .dz-member-stats .dz-stat .num small { font-size: inherit; font-weight: inherit; letter-spacing: inherit; color: var(--muted); }
-  button.dz-stat-fb { display: block; width: 100%; font: inherit; cursor: pointer; border: 0; transition: transform 150ms var(--ease-standard), box-shadow 150ms var(--ease-standard); }
-  button.dz-stat-fb:hover { transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-  .dz-stat-fb.has-new { background: var(--primary-tint); }
-  .dz-stat-fb.has-new .num { color: var(--primary-hover); }
-  .dz-stat-fb.has-new .label { color: var(--primary-hover); font-weight: 700; }
-  .dz-member { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
-  .dz-member-side { order: -1; }
-  .dz-m-left, .dz-member-side { min-width: 0; }
-  .dz-m-left > .dz-m-history { margin-top: 28px; }
-  .dz-member-side { display: flex; flex-direction: column; gap: 20px; }
-  /* desktop: the page stays put and the left and right sides are two separate panels, each with its own scrollbar */
-  @media (min-width: 961px) {
-    /* fills the window; on a short window it keeps room for roomy panels and the page scrolls instead */
-    .dz-app.dz-shell { height: max(1100px, calc(100dvh - var(--dz-top, 100px) - var(--dz-below, 24px))); display: flex; flex-direction: column; }
-    #app-view.dz-shell-view { padding: 14px 20px 16px; }
-    #app-view.dz-shell-view .dz-back { margin-bottom: 10px; }
-    /* slimmer title and stat tiles so the panels get the height */
-    .dz-shell .dz-header { padding-top: 22px; }
-    .dz-shell .dz-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 28px 4px 6px; }
-    .dz-shell .dz-member-stats { flex: none; gap: 12px; margin-bottom: 14px; }
-    .dz-shell .dz-member-stats .dz-stat { padding: 12px 18px; border-radius: 18px; }
-    .dz-shell .dz-member-stats .dz-stat .num { font-size: 24px; }
-    .dz-shell .dz-member-stats .dz-stat .label { margin-top: 2px; font-size: 12.5px; }
-    .dz-shell .dz-shared-note { flex: none; margin-top: 10px; padding: 6px 10px; }
-    .dz-shell .dz-member { flex: 1; min-height: 0; align-items: stretch; }
-    .dz-m-left, .dz-member-side { min-height: 0; overflow-y: auto; background: #fff; border: 1px solid var(--hairline); box-shadow: var(--shadow-soft); border-radius: 24px; padding: 20px;
-      scrollbar-width: thin; scrollbar-color: #E3A877 transparent; scrollbar-gutter: stable; }
-    .dz-m-left::-webkit-scrollbar, .dz-member-side::-webkit-scrollbar { width: 12px; }
-    .dz-m-left::-webkit-scrollbar-thumb, .dz-member-side::-webkit-scrollbar-thumb { background: #E3A877; border-radius: 9999px; border: 3px solid #fff; }
-    .dz-m-left::-webkit-scrollbar-track, .dz-member-side::-webkit-scrollbar-track { background: transparent; }
-    .dz-board-scroll { max-height: none; overflow: visible; margin: 0; padding: 0; }
-    /* narrow sidebar: tighter padding so the calendar keeps roomy cells */
-    .dz-member-side { padding: 14px; gap: 14px; }
-    .dz-member-side .dz-side-card { padding: 14px; border-radius: 18px; background: #fff; border: 1px solid var(--hairline); box-shadow: none; }
-    .dz-member-side .dz-cal-grid { gap: 4px; }
-    .dz-member-side .dz-cal-btn { font-size: 13px; border-radius: 10px; }
-    .dz-member-side .dz-cal-nav { margin: 10px 0 8px; }
-    .dz-member-side .dz-cal-legend { gap: 4px 10px; font-size: 11.5px; }
-    .dz-member-side .dz-board-row .name { font-size: 13px; }
-  }
-  .dz-side-card { background: var(--canvas); border-radius: 24px; padding: 20px; box-shadow: var(--shadow-soft); }
-  .dz-qa-card { background: var(--primary-tint); }
-  .dz-member-side .dz-side-card.dz-qa-card { background: var(--primary-tint); border-color: transparent; }
-  .dz-qa-title { font-weight: 800; font-size: 15px; margin: 0 0 4px; }
-  .dz-qa-text { font-size: 13.5px; line-height: 1.5; margin: 0 0 12px; color: var(--foreground); }
-  .dz-qa-btn { width: 100%; justify-content: center; display: flex; }
-  .dz-qa-join { font-size: 12.5px; color: var(--muted); text-align: center; margin: 10px 0 0; }
-  .dz-qa-join a { color: var(--btn-primary); font-weight: 700; }
-  .dz-side-card h2.dz-section { margin: 0; }
-  .dz-member-side > .dz-side-card { flex: 0 0 auto; }
-  /* big calendar */
-  .dz-member-side .dz-cal-nav { margin: 14px 0 12px; }
-  .dz-member-side .dz-cal-nav b { font-size: 17px; }
-  .dz-member-side .dz-cal-dow { font-size: 12px; font-weight: 700; padding: 4px 0; }
-  .dz-member-side .dz-cal-grid { gap: 7px; }
-  .dz-member-side .dz-cal-btn { position: relative; font-size: 14px; font-weight: 700; border-radius: 12px; gap: 3px; line-height: 1; }
-  .dz-member-side .dz-cal-btn.today { background: var(--primary-tint); }
-  .dz-member-side .dz-cal-btn.selected { border: 2px solid var(--primary); }
-  .dz-fb-swatch { display: inline-block; flex: 0 0 auto; width: 12px; height: 12px; border-radius: 4px; background: #EFE6DB; }
-  .dz-fb-swatch.written { background: var(--primary-tint); }
-  .dz-fb-swatch.new { background: var(--btn-primary); }
-  .dz-cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; font-size: 12px; color: var(--muted); }
-  .dz-cal-legend span { display: inline-flex; align-items: center; gap: 5px; }
-  .dz-cal-caption { margin: 10px 0 0; font-size: 13px; font-weight: 700; color: var(--foreground); background: var(--surface); border-radius: 10px; padding: 9px 12px; }
-  /* leaderboard: everyone, scrolls inside the card; medals for ranks 1-5 */
-  .dz-board-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-  .dz-board-scroll { position: relative; max-height: 280px; overflow-y: auto; margin: 0 -8px; padding: 0 8px; }
-  .dz-board-scroll .dz-board-row { gap: 10px; }
-  .dz-board-scroll .dz-board-row .name { flex: 1.6 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
-  .dz-board-scroll .dz-bar-track { flex: 1 1 0; min-width: 48px; }
-  .dz-medal { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; box-sizing: border-box; box-shadow: inset 0 1px 1px rgba(255,255,255,0.65), 0 1px 3px rgba(0,0,0,0.18); }
-  .dz-medal.m1 { background: linear-gradient(145deg, #FFE98A, #E9B300); border: 1.5px solid #C99700; color: #5A4200; }
-  .dz-medal.m2 { background: linear-gradient(145deg, #F4F6F8, #B6BEC6); border: 1.5px solid #9AA3AC; color: #394148; }
-  .dz-medal.m3 { background: linear-gradient(145deg, #F4B684, #C77A3C); border: 1.5px solid #A8601F; color: #fff; }
-  .dz-medal.m4, .dz-medal.m5 { background: var(--primary-tint); border: 1.5px solid var(--primary); color: var(--primary-hover); box-shadow: none; }
-  .dz-rank { flex: 0 0 auto; width: 26px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); }
-  /* history: same collapsible day cards the leader uses */
-  .dz-hist-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .dz-member details.dz-day { border: 1px solid var(--hairline); border-radius: 14px; margin: 8px 0; background: var(--canvas); }
-  .dz-member details.dz-day[open] { border-color: var(--primary-tint); box-shadow: var(--shadow-soft); }
-  .dz-member details.dz-day.has-new { border-color: var(--primary); }
-  .dz-member details.dz-day > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 12px 14px; }
-  .dz-member details.dz-day > summary::-webkit-details-marker { display: none; }
-  .dz-member details.dz-day > summary .dl { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-  .dz-member details.dz-day > summary .dl::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); transition: transform 150ms var(--ease-standard); }
-  .dz-member details.dz-day[open] > summary .dl::before { transform: rotate(45deg); }
-  .dz-member .dz-day-chips { display: flex; gap: 6px; flex-wrap: wrap; }
-  .dz-member .dz-day-chip { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 9999px; background: var(--surface-alt); color: var(--muted); }
-  .dz-member .dz-day-chip.none { background: transparent; box-shadow: inset 0 0 0 1px var(--hairline); }
-  .dz-member .dz-day-chip.fb { background: var(--primary-tint); color: var(--primary-hover); }
-  .dz-member .dz-day-chip.todo { background: var(--btn-primary); color: #fff; }
-  .dz-member .dz-day-body { padding: 0 14px 14px; }
-  .dz-member .dz-week-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 15px; padding: 9px 14px; margin: 20px 0 8px; border-radius: 12px; }
-  .dz-member .dz-week-header .wk-count { font-size: 12px; font-weight: 700; opacity: 0.85; }
-  .dz-member .dz-part-title { margin: 2px 0 8px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .dz-member .dz-fb-label { margin: 16px 0 8px; font-size: 15px; font-weight: 700; color: var(--foreground); letter-spacing: -0.01em; }
-  /* "No submission" in the same dashed orange box the leader sees */
-  .dz-member .dz-media-slot > p.dz-muted { font-size: 14px; font-weight: 700; color: var(--primary-hover); background: #FFF6EE; padding: 16px; border: 1.5px dashed var(--primary); border-radius: 12px; text-align: center; margin: 0; }
-  .dz-new-tag { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; background: var(--btn-primary); color: #fff; border-radius: 6px; padding: 2px 6px; }
-  @media (max-width: 960px) {
-    /* phone and tablet: one column (check-in, calendar, leaderboard, history) and the normal page scroll */
-    .dz-member { grid-template-columns: 1fr; grid-template-areas: "checkin" "side" "history"; }
-    .dz-m-left { display: contents; }
-    .dz-m-left > .dz-m-history { margin-top: 0; }
-    .dz-m-checkin { grid-area: checkin; min-width: 0; }
-    .dz-m-history { grid-area: history; min-width: 0; }
-    .dz-member-side { grid-area: side; }
-  }
-  @media (max-width: 640px) {
-    .dz-member-stats { grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .dz-member-stats .dz-stat .num { font-size: 26px; }
-    .dz-side-card { padding: 16px; }
-    .dz-member-side .dz-cal-grid { gap: 5px; }
-    .dz-member-side .dz-cal-btn { font-size: 12px; gap: 2px; border-radius: 10px; }
-  }
-  /* ---- calmer member dashboard: fewer outlines, quieter orange, more air, lighter type ---- */
-  .dz-member { gap: 28px; }
-  .dz-member-side .dz-cal-btn { border: 0; background: transparent; font-weight: 600; }
-  .dz-member-side .dz-cal-btn:not(.future):not(:disabled):hover { background: var(--surface); transform: none; }
-  .dz-member-side .dz-cal-btn.today { background: var(--surface); }
-  .dz-member-side .dz-cal-btn.written, .dz-member-side .dz-cal-btn.written:not(.future):not(:disabled):hover { background: var(--primary-tint); }
-  .dz-member-side .dz-cal-btn.has-fb, .dz-member-side .dz-cal-btn.has-fb:not(.future):not(:disabled):hover { background: #E8DACB; }
-  .dz-member-side .dz-cal-btn.has-fb.fb-new, .dz-member-side .dz-cal-btn.has-fb.fb-new:not(.future):not(:disabled):hover { background: var(--btn-primary); color: #fff; }
-  .dz-member-side .dz-cal-btn.selected { border: 2px solid var(--primary); }
-  .dz-member-side .dz-side-card { border: 0; background: #FAF7F4; }
-  .dz-member details.dz-day { border: 0; background: #FAF7F4; border-radius: 16px; margin: 14px 0; }
-  .dz-member details.dz-day[open] { border: 0; background: #FAF7F4; box-shadow: none; }
-  .dz-member details.dz-day.has-new { border: 0; box-shadow: inset 4px 0 0 var(--primary); }
-  .dz-member details.dz-day > summary { padding: 16px 20px; }
-  .dz-member .dz-day-body { padding: 0 20px 20px; }
-  .dz-member details.dz-day > summary .dl { font-weight: 700; }
-  .dz-member .dz-day-chip { font-weight: 600; background: #EFEAE5; }
-  .dz-member .dz-day-chip.none { background: transparent; box-shadow: none; color: #A39A92; }
-  .dz-member .dz-day-chip.fb { background: #EFEAE5; color: var(--muted); }
-  .dz-member .dz-week-header { background: transparent; color: var(--muted); font-size: 13.5px; font-weight: 700; padding: 8px 4px; margin: 28px 0 4px; border-radius: 0; border-bottom: 1px solid var(--hairline); }
-  .dz-member .dz-week-header .wk-count { font-weight: 600; opacity: 1; }
-  .dz-member .dz-part-title, .dz-member .dz-fb-label { font-weight: 600; }
-  .dz-member .dz-media-slot > p.dz-muted { color: var(--muted); background: transparent; border: 1.5px dashed #D9D2CB; font-weight: 600; }
-  .dz-board-scroll .dz-board-row .name { font-weight: 600; }
-  .dz-medal.m4, .dz-medal.m5 { background: #F1EDE9; border-color: #D9D2CB; color: var(--muted); }
-  /* member stat tiles with a progress ring (same ring as the leader view) */
-  .dz-member-stats .dz-stat-ring { display: flex; align-items: center; gap: 14px; }
-  .dz-member-stats .dz-ring { --ring-size: 56px; }
-  /* the tile's big-number size must not leak into the ring label; the ring sizes its own text to fit */
-  .dz-member-stats .dz-stat.dz-stat-ring .dz-ring .num { font-size: min(calc(var(--ring-size) * 0.78 / var(--chars, 3)), calc(var(--ring-size) * 0.2)); line-height: 1; }
-  .dz-member-stats .dz-ring, .dz-member-stats .dz-ring svg { width: 56px; height: 56px; }
-  .dz-member-stats .dz-ring-meta { min-width: 0; }
-  .dz-member-stats .dz-ring-meta .sub { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 2px; }
-  /* calendar Prev/Next: clear glass pills */
-  .dz-member-side .dz-cal-nav .dz-btn { font-size: 13px; font-weight: 700; color: var(--foreground); padding: 7px 13px; border-radius: 9999px; cursor: pointer;
-    background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,240,228,0.55)); border: 1px solid rgba(255,255,255,0.85);
-    box-shadow: inset 0 1px 1px #fff, inset 0 -2px 5px rgba(242,146,78,0.10), 0 2px 7px rgba(242,146,78,0.13), 0 0 0 1px rgba(242,146,78,0.08);
-    -webkit-backdrop-filter: blur(8px) saturate(170%); backdrop-filter: blur(8px) saturate(170%);
-    transition: box-shadow 180ms var(--ease-standard), background 180ms var(--ease-standard); }
-  .dz-member-side .dz-cal-nav .dz-btn:hover { background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(252,229,213,0.7)); box-shadow: inset 0 1px 1px #fff, inset 0 -2px 6px rgba(242,146,78,0.13), 0 4px 12px rgba(242,146,78,0.18), 0 0 0 1px rgba(242,146,78,0.11); }
-  .dz-member-side .dz-cal-nav .dz-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  @media (max-width: 640px) { .dz-member-stats .dz-ring { --ring-size: 46px; } .dz-member-stats .dz-ring, .dz-member-stats .dz-ring svg { width: 46px; height: 46px; } .dz-member-stats .dz-stat-ring { flex-direction: column; align-items: flex-start; gap: 6px; } .dz-member-stats .dz-ring-meta .sub { display: none; } .dz-member-stats .dz-ring-meta .who { font-size: 13px; } .dz-member-stats .dz-ring-meta .sub { font-size: 11.5px; } }
-  /* calendar header: one line at any width, text scales with the card */
-  .dz-member-side .dz-cal-nav { container-type: inline-size; gap: 6px; flex-wrap: nowrap; }
-  .dz-member-side .dz-cal-nav b { flex: 1 1 auto; min-width: 0; text-align: center; white-space: nowrap; font-size: clamp(11px, 5.6cqw, 17px); }
-  .dz-member-side .dz-cal-nav .dz-btn { flex: 0 0 auto; white-space: nowrap; font-size: clamp(10.5px, 4.3cqw, 13px); padding: 6px clamp(7px, 3.4cqw, 13px); }
-  /* check-in cards: clearer outlines */
-  .dz-m-checkin .dz-task-card { border: 1.5px solid #EAE2DA; box-shadow: none; }
-  .dz-m-checkin .dz-task-card:hover { box-shadow: var(--shadow-soft); transform: none; }
-  .dz-m-checkin .dz-placeholder, .dz-m-checkin .dz-drop { border: 1.5px dashed #DDD3CA; }
-  .dz-m-checkin .dz-drop:hover { border-color: var(--primary); }
-  @media (min-width: 961px) {
-    #app-view.dz-shell-view .dz-app { padding: 4px 32px 32px; }
-    .dz-m-left, .dz-member-side { padding: 24px; scrollbar-color: #D9D2CB transparent; }
-    .dz-m-left::-webkit-scrollbar-thumb, .dz-member-side::-webkit-scrollbar-thumb { background: #D9D2CB; }
-    .dz-member-side { gap: 18px; }
-    .dz-member-side .dz-side-card { padding: 16px; }
-  }
   /* ---- mentor requests (Figma 13) and received feedback (Figma 10-C) ---- */
-  .mr, .mf { --m-brand: #B85A1F; --m-brand-text: #A34C14; --m-tint: #FDF3EA; --m-tint-strong: #FBE3D0; --m-ink: #1F1D1A; --m-muted: #5F594F; --m-faint: #757066; --m-line: #EBE6DF; --m-canvas: #FAF8F5; --m-green: #2F7A57; --m-green-tint: #EAF4EE; color: var(--m-ink); font-size: 14px; line-height: 22px; }
-  .mr { max-width: 920px; margin: 0 auto; padding: 24px 0; display: flex; flex-direction: column; gap: 20px; }
+  .mr, .mf { color: var(--m-ink); font-size: 14px; line-height: 22px; }
+  .mr { display: flex; flex-direction: column; gap: 20px; }
   .mr h1, .mr h2, .mf h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: 0; color: var(--m-ink); }
   .mr h1 { font-size: 28px; line-height: 36px; }
   .mr header p { color: var(--m-muted); margin-top: 4px; }
@@ -1011,14 +690,155 @@
     .mr textarea { font-size: 16px; }
     .mr-send .mr-btn { width: 100%; }
   }
+  /* ===== new design (Figma "UI Design v1"): every screen except the home page ===== */
+  :root { --m-brand: #B85A1F; --m-brand-text: #A34C14; --m-tint: #FDF3EA; --m-tint-strong: #FBE3D0; --m-ink: #1F1D1A; --m-muted: #5F594F; --m-faint: #757066; --m-line: #EBE6DF; --m-canvas: #FAF8F5; --m-green: #2F7A57; --m-green-tint: #EAF4EE; --m-danger: #C0392B; }
+  body:not([data-view="landing"]) { background: var(--m-canvas); color: var(--m-ink); font-family: "Geist", "Noto Sans KR", "Pretendard", -apple-system, sans-serif; font-size: 14px; line-height: 22px; }
+  .ic { flex: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .ui-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-ink); font-size: 14px; line-height: 20px; font-weight: 500; }
+  .ui-btn:hover { background: var(--m-canvas); }
+  .ui-btn.primary { background: var(--m-brand); border-color: var(--m-brand); color: #FFFFFF; }
+  .ui-btn.primary:hover { background: var(--m-brand-text); }
+  .ui-btn.big { width: 100%; min-height: 52px; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .ui-btn.small { min-height: 36px; padding: 0 14px; border-radius: 10px; font-size: 13px; line-height: 18px; }
+  .ui-btn:disabled { opacity: 0.6; cursor: default; }
+  .ui-link { padding: 0; border-radius: 4px; background: none; color: var(--m-brand-text); font-size: 13px; line-height: 18px; font-weight: 500; }
+  .ui-link.quiet { color: var(--m-muted); }
+  .ui-link:hover { text-decoration: underline; }
+  .ui-btn:focus-visible, .ui-link:focus-visible, .top-link:focus-visible, .home button:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--m-brand); outline-offset: 2px; }
 
-  /* ---- text diary ---- */
-  .dz-diary-card textarea.dz-ta { width: 100%; min-height: 180px; resize: vertical; line-height: 1.7; }
-  .dz-diary-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .dz-diary-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.7; margin-top: 8px; }
+  /* top bar */
+  body:not([data-view="landing"]) nav { display: flex; flex-wrap: nowrap; height: 68px; padding: 0 40px; background: #FFFFFF; border-color: var(--m-line); backdrop-filter: none; }
+  body:not([data-view="landing"]) .nav-links { display: none; }
+  body:not([data-view="landing"]) .logo { gap: 6px; font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--m-brand); }
+  body:not([data-view="landing"]) .logo-icon { width: 32px; height: 32px; }
+  body:not([data-view="landing"]) .nav-actions { gap: 12px; }
+  .top-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px; border-radius: 10px; background: none; color: var(--m-muted); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+  .top-link:hover { background: var(--m-canvas); }
+  .top-link .ic, .top-pill .ic { font-size: 16px; }
+  .top-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px; border-radius: 10px; background: var(--m-tint); color: var(--m-brand-text); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }
+  .top-pill .ic { color: var(--m-brand); }
+  .top-note { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-muted); }
+
+  /* log in, sign up, reset password */
+  #auth-view { display: none; padding: 56px 20px 72px; }
+  .auth-card { max-width: 420px; margin: 0 auto; padding: 32px; border-radius: 20px; background: #FFFFFF; box-shadow: 0 12px 32px -8px rgba(77,41,15,0.10); }
+  .auth-card, .auth-card form { display: flex; flex-direction: column; gap: 20px; }
+  .auth-card h1 { font-size: 28px; line-height: 36px; font-weight: 700; }
+  .auth-card .sub { color: var(--m-muted); }
+  .auth-field { display: flex; flex-direction: column; gap: 8px; }
+  .auth-field label { font-size: 14px; line-height: 20px; font-weight: 500; }
+  .auth-field input, .auth-field select { width: 100%; height: 46px; padding: 0 14px; border: 1px solid var(--m-line); border-radius: 10px; background: #FFFFFF; color: var(--m-ink); font-family: inherit; font-size: 14px; line-height: 22px; }
+  .auth-field select { padding-right: 38px; appearance: none; -webkit-appearance: none; cursor: pointer; text-overflow: ellipsis;
+    background: #FFFFFF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23757066' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  .auth-field input::placeholder { color: var(--m-faint); }
+  .auth-field input:focus, .auth-field select:focus { outline: 2px solid var(--m-brand); outline-offset: 0; border-color: transparent; }
+  .auth-field [aria-invalid="true"] { border-color: var(--m-danger); }
+  .auth-check { display: flex; gap: 10px; font-size: 13px; line-height: 19px; cursor: pointer; }
+  .auth-check input { flex: none; width: 20px; height: 20px; appearance: none; -webkit-appearance: none; border: 1.5px solid var(--m-faint); border-radius: 6px; background: #FFFFFF; cursor: pointer; }
+  .auth-check input:checked { border-color: var(--m-brand); background: var(--m-brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11.7 3.5L5.3 9.9 2.3 7'/%3E%3C/svg%3E") center / 14px no-repeat; }
+  .auth-check input[aria-invalid="true"] { border-color: var(--m-danger); }
+  .auth-check input:focus-visible { outline: 2px solid var(--m-brand); outline-offset: 2px; }
+  .auth-check a { color: var(--m-brand-text); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
+  .auth-msg { font-size: 13px; line-height: 19px; }
+  .auth-msg:empty { display: none; }
+  .auth-msg.error { color: var(--m-danger); }
+  .auth-msg.ok { padding: 12px 14px; border-radius: 10px; background: var(--m-green-tint); color: var(--m-green); font-weight: 500; }
+  .auth-links { display: flex; justify-content: space-between; gap: 12px; }
+  .auth-foot { text-align: center; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-muted); }
+
+  /* calendar home, entry and newsletter tab */
+  #app-view { display: none; }
+  .home { max-width: 1000px; margin: 0 auto; padding: 36px 40px 130px; display: flex; flex-direction: column; gap: 24px; }
+  .home h1 { font-size: 28px; line-height: 36px; font-weight: 700; overflow-wrap: anywhere; }
+  .home h2 { font-size: 20px; line-height: 28px; font-weight: 700; }
+  .home .muted { color: var(--m-muted); }
+  .home-hello { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .home-hello .ui-btn { flex: none; }
+  .home-hello p { margin-top: 4px; color: var(--m-muted); }
+  .home-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .home-stat { display: flex; align-items: center; gap: 14px; padding: 18px; border: 1px solid var(--m-line); border-radius: 16px; background: #FFFFFF; color: inherit; text-align: left; font-weight: 400; }
+  .home-stat .box { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 12px; background: var(--m-tint); color: var(--m-brand); font-size: 20px; }
+  .home-stat b { display: block; font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 700; }
+  .home-stat small { display: block; font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .home-stat .new { margin-left: 4px; font-family: "Geist", sans-serif; font-size: 13px; font-weight: 500; color: var(--m-brand-text); }
+  button.home-stat:hover { border-color: var(--m-brand); }
+  .home-cal { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; }
+  .home-month { display: flex; align-items: center; justify-content: space-between; }
+  .home-month span { display: flex; gap: 8px; }
+  .home-month button { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--m-line); border-radius: 10px; background: #FFFFFF; color: var(--m-ink); font-size: 18px; }
+  .home-month button:hover { background: var(--m-canvas); }
+  .home-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+  .home-dow { margin-bottom: 8px; text-align: center; font-size: 13px; line-height: 19px; color: var(--m-faint); }
+  .home-day { position: relative; height: 80px; padding: 8px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; overflow: hidden; border-radius: 10px; background: var(--m-canvas); color: var(--m-faint); font-size: 13px; line-height: 18px; font-weight: 500; }
+  .home-day.written { color: var(--m-ink); background: var(--m-tint); }
+  .home-day.today { box-shadow: inset 0 0 0 1.5px var(--m-brand); color: var(--m-ink); }
+  .home-day.today::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1.5px var(--m-brand); }
+  .home-day:not(:disabled):hover { background: var(--m-tint-strong); }
+  .home-day:disabled { cursor: default; }
+  .home-day img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .home-day .d, .home-day .marks { position: relative; }
+  .home-day img ~ .d { padding: 0 6px; border-radius: 6px; background: #FFFFFF; }
+  .marks { display: flex; gap: 4px; }
+  .mark { padding: 1px 7px; border-radius: 6px; font-size: 13px; line-height: 18px; font-weight: 500; background: var(--m-tint-strong); color: var(--m-brand-text); }
+  .mark.ai { background: var(--m-green-tint); color: var(--m-green); }
+  .home-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13px; line-height: 20px; color: var(--m-muted); }
+  .home-legend span { display: flex; align-items: center; gap: 8px; }
+  .home-recent { display: flex; flex-direction: column; gap: 12px; }
+  .home-row { display: flex; align-items: center; gap: 16px; width: 100%; padding: 12px 18px 12px 12px; border: 1px solid var(--m-line); border-radius: 16px; background: #FFFFFF; color: inherit; text-align: left; font-weight: 400; }
+  .home-row:hover { border-color: var(--m-brand); }
+  .home-row .pic { flex: none; width: 52px; height: 52px; display: grid; place-items: center; overflow: hidden; border-radius: 10px; background: var(--m-tint); color: var(--m-brand); font-size: 20px; }
+  .home-row .pic img { width: 100%; height: 100%; object-fit: cover; }
+  .home-row .txt { flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px 16px; }
+  .home-row .txt > span:first-child { flex: 1; min-width: 0; }
+  .home-row small { display: block; font-size: 13px; line-height: 19px; color: var(--m-faint); }
+  .home-row .one { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 22px; font-weight: 500; }
+  .tag { flex: none; padding: 3px 10px; border-radius: 8px; background: var(--m-canvas); color: var(--m-muted); font-size: 13px; line-height: 18px; font-weight: 500; }
+  .tag.mentor { background: var(--m-tint-strong); color: var(--m-brand-text); }
+  .tag.ai { background: var(--m-green-tint); color: var(--m-green); }
+  .home-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; }
+  .home-card textarea { width: 100%; min-height: 240px; padding: 16px 18px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-ink); font-family: inherit; font-size: 16px; line-height: 26px; resize: vertical; }
+  .home-card textarea::placeholder { color: var(--m-faint); }
+  .home-card textarea:focus { outline: 2px solid var(--m-brand); outline-offset: 0; border-color: transparent; }
+  .home-text { font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .home-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--m-muted); }
+  .home-actions span:last-child { display: flex; gap: 10px; }
+  .home-load { padding: 80px 20px; text-align: center; color: var(--m-muted); }
+  .tabs { position: fixed; left: 50%; bottom: 24px; z-index: 15; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border: 1px solid rgba(255,255,255,0.8); border-radius: 40px; background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 8px 24px -2px rgba(77,41,15,0.14); }
+  .tabs button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 34px; background: none; color: var(--m-ink); font-size: 14px; line-height: 20px; font-weight: 500; }
+  .tabs button .ic { font-size: 20px; }
+  .tabs button[aria-current="page"] { background: rgba(255,255,255,0.92); color: var(--m-brand-text); box-shadow: 0 2px 8px rgba(77,41,15,0.10); }
+  .tabs button[aria-current="page"] .ic { color: var(--m-brand); }
+  body[data-view="member"] .dz-toast { bottom: 104px; }
+  .only-s { display: none; }
+  @media (max-width: 640px) {
+    body:not([data-view="landing"]) nav { height: 60px; padding: 0 12px 0 20px; }
+    body:not([data-view="landing"]) .nav-actions { gap: 4px; }
+    .only-l { display: none; }
+    .only-s { display: inline; }
+    .top-link { min-width: 40px; min-height: 40px; justify-content: center; }
+    #auth-view { padding: 24px 20px 40px; }
+    .auth-card { padding: 20px; }
+    .auth-field input, .auth-field select, .home-card textarea { font-size: 16px; }
+    .home { padding: 24px 20px 112px; }
+    .home-hello { flex-direction: column; align-items: stretch; }
+    .home-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .home-stat { gap: 12px; padding: 14px; }
+    .home-stat .box { width: 36px; height: 36px; }
+    .home-cal { padding: 18px 12px; }
+    .home-month { padding: 0 4px; }
+    .home-grid { gap: 4px; }
+    .home-day { height: 56px; padding: 5px; }
+    .home-day .mark { padding: 1px 6px; }
+    .home-day .mark.ai:not(:only-child) { display: none; }
+    .home-row { gap: 14px; }
+    .home-row .txt { flex-direction: column; align-items: flex-start; }
+    .home-row .txt > span:first-child { width: 100%; }
+    .home-card { padding: 20px 16px; }
+  }
+
 </style>
 </head>
-<body>
+<body data-view="landing">
 
 <!-- ============ NAV ============ -->
 <nav>
@@ -1266,8 +1086,7 @@
 
 <!-- ============ APP / DASHBOARD VIEW ============ -->
 <div id="app-view" data-clarity-mask="true">
-  <div class="dz-back" id="back-link">← Back to website</div>
-  <div class="dz-app" id="dz-root"><div class="dz-muted" style="padding:40px; text-align:center;">Loading...</div></div>
+  <div id="dz-root"></div>
 </div>
 
 <!-- ============ IMAGE LIGHTBOX (zoom in on submitted writing screenshots) ============ -->
@@ -1303,13 +1122,12 @@
 
 <!-- ============ LOGIN / SIGNUP VIEW ============ -->
 <div id="auth-view" data-clarity-mask="true">
-  <div class="dz-back" id="auth-back-link">← Back to website</div>
   <div class="auth-card" id="auth-card"></div>
 </div>
 
 <!-- ============ MY ACCOUNT VIEW ============ -->
 <div id="account-view" data-clarity-mask="true">
-  <div class="dz-back" id="account-back-link">← Back to website</div>
+  <button type="button" class="ui-link quiet account-back" id="account-back-link"></button>
   <div class="account-page" id="account-root"></div>
 </div>
 
@@ -1346,7 +1164,6 @@
   // The name other members (and greetings) see: the nickname if set, else the real name.
   const displayNameOf = (p) => (p && (p.nickname || p.name)) || '';
   // Every date is a local YYYY-MM-DD string.
-  const addDaysStr = (dateStr, n) => { const [y, m, d] = dateStr.split('-').map(Number); return localDateStr(new Date(y, m - 1, d + n)); };
   const shortDate = (dateStr) => new Date(dateStr + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const longDate = (dateStr) => new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
@@ -1355,17 +1172,18 @@
 
   let state = {
     view: 'landing', // 'landing' | 'auth' | 'member' | 'leader' | 'account'
-    members: [], entries: {}, // member id -> date -> { id, body, createdAt, requestId, feedback, seenAt }
+    entries: {}, // member id -> date -> { id, body, photos, ai, request, feedback, seenAt }
     loaded: false, loadError: false,
-    memberDayOpen: {}, newFbKeys: null, // member dashboard: day cards opened/closed by hand; feedback that is new this visit
+    screen: 'home', editing: false, // member: 'home' (calendar) | 'entry' | 'newsletter'; editing = a saved entry is open for changes
+    coupons: null, // { paid, total, remaining, period_end, renews }
     diaryDrafts: {}, diarySaving: false, // text being typed, per date
     requests: [], openRequestId: null, replySending: false, // mentor: feedback requests assigned to me
     replyDrafts: {}, // request id -> { answer, overall, items: [{ status, corrected, comment }] }
-        calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDate: todayStr(),
+    calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDate: todayStr(),
   };
 
   // ---- diaries ----
-  const toEntry = (d) => ({ id: d.id, body: d.body, createdAt: d.created_at, requestId: null, feedback: null, seenAt: null });
+  const toEntry = (d) => ({ id: d.id, body: d.body, photos: [], ai: false, request: null, feedback: null, seenAt: null });
   async function loadAll() {
     if (currentProfile.role === 'leader') {
       // Mentors only get the text sent with a request. The database gives them no diaries, names or emails.
@@ -1378,23 +1196,32 @@
       return;
     }
     const me = currentProfile.id;
-    const mine = {}, byId = {};
-    const { data: diaries, error } = await sb.from('diaries').select('id,date,body,created_at').eq('member_id', me);
-    if (error) console.error(error);
-    (diaries || []).forEach(d => { const e = toEntry(d); mine[d.date] = e; byId[d.id] = e; });
-    const { data: replies, error: fbErr } = await sb.from('mentor_feedback')
-      .select('request_id,mentor_name,answer,sentences,overall,sent_at,seen_at,feedback_requests(diary_id,question)');
-    if (fbErr) console.error(fbErr);
-    (replies || []).forEach(f => {
-      const req = f.feedback_requests || {}, e = byId[req.diary_id];
-      if (e) {
-        e.requestId = f.request_id; e.seenAt = f.seen_at;
-        e.feedback = { mentor: f.mentor_name, question: req.question, answer: f.answer, sentences: f.sentences || [], overall: f.overall, sentAt: f.sent_at };
-      }
+    const [diaries, photos, ai, requests, replies, coupons] = await Promise.all([
+      sb.from('diaries').select('id,date,body').eq('member_id', me),
+      sb.from('diary_photos').select('diary_id,path').order('position'),
+      sb.from('ai_corrections').select('diary_id').eq('member_id', me).eq('status', 'succeeded'),
+      sb.from('feedback_requests').select('id,diary_id,status,question,due_at').eq('member_id', me).in('status', ['waiting', 'answered']),
+      sb.from('mentor_feedback').select('request_id,mentor_name,answer,sentences,overall,sent_at,seen_at'),
+      sb.rpc('my_coupons'),
+    ]);
+    if (!currentProfile || currentProfile.id !== me) return; // logged out meanwhile
+    const failed = [diaries, photos, ai, requests, replies, coupons].filter(r => r.error);
+    failed.forEach(r => console.error(r.error));
+    const mine = {}, byId = {}, byRequest = {};
+    (diaries.data || []).forEach(d => { byId[d.id] = mine[d.date] = toEntry(d); });
+    (photos.data || []).forEach(p => { if (byId[p.diary_id]) byId[p.diary_id].photos.push(p.path); });
+    (ai.data || []).forEach(a => { if (byId[a.diary_id]) byId[a.diary_id].ai = true; });
+    (requests.data || []).forEach(r => { if (byId[r.diary_id]) { byRequest[r.id] = byId[r.diary_id]; byId[r.diary_id].request = { id: r.id, status: r.status, question: r.question, dueAt: r.due_at }; } });
+    (replies.data || []).forEach(f => {
+      const e = byRequest[f.request_id];
+      if (e) { e.seenAt = f.seen_at; e.feedback = { mentor: f.mentor_name, question: e.request.question, answer: f.answer, sentences: f.sentences || [], overall: f.overall, sentAt: f.sent_at }; }
     });
     state.entries = { [me]: mine };
-    state.loadError = !!error; state.loaded = true;
+    state.coupons = (coupons.data || [])[0] || null;
+    state.loadError = failed.length > 0; state.loaded = true;
+    renderNav();
     renderApp();
+    if (state.view === 'member' && state.screen === 'entry') markFeedbackSeen(state.selectedDate);
   }
   async function saveDiary(date) {
     if (state.diarySaving) return;
@@ -1405,19 +1232,17 @@
     state.diarySaving = true; renderApp();
     const { data, error } = await sb.from('diaries')
       .upsert({ member_id: me, date, body }, { onConflict: 'member_id,date' })
-      .select('id,member_id,date,body,created_at').single();
+      .select('id,date,body').single();
     state.diarySaving = false;
     if (error || !data) {
       if (error) console.error(error);
-      showToast("Couldn't save your diary. Your text is still here, please try again.", true);
+      showToast("Couldn't save your entry. Your text is still here, please try again.", true);
       renderApp();
       return;
     }
-    const entry = toEntry(data);
-    if (existing) { entry.requestId = existing.requestId; entry.feedback = existing.feedback; entry.seenAt = existing.seenAt; }
-    (state.entries[me] = state.entries[me] || {})[date] = entry;
+    (state.entries[me] = state.entries[me] || {})[date] = { ...toEntry(data), ...existing, body: data.body };
     delete state.diaryDrafts[date];
-    state.memberDayOpen[date] = true;
+    state.editing = false;
     showToast('Saved.');
     renderApp();
   }
@@ -1425,12 +1250,12 @@
     const entry = getDay(currentProfile.id, date);
     if (!entry) return;
     showModal(`
-      <h2>Delete this diary?</h2>
-      <p style="margin:10px 0 0;">Your diary for <b>${longDate(date)}</b> and its photos and feedback will be permanently deleted.</p>
+      <h2>Delete this entry?</h2>
+      <p style="margin:10px 0 0;">Your entry for <b>${longDate(date)}</b> and its photos and feedback will be permanently deleted.</p>
       <p style="margin:8px 0 0;">If a mentor hasn't replied yet, the request is canceled and your coupon comes back.</p>
       <div class="modal-actions">
         <button type="button" class="btn-sm" id="diary-del-cancel">Cancel</button>
-        <button type="button" class="btn-danger" id="diary-del-ok">Delete diary</button>
+        <button type="button" class="btn-danger" id="diary-del-ok">Delete entry</button>
       </div>
     `);
     document.getElementById('diary-del-cancel').addEventListener('click', closeModal);
@@ -1442,8 +1267,9 @@
       if (error) { console.error(error); showToast("Couldn't delete it. Please try again.", true); return; }
       delete state.entries[currentProfile.id][date];
       delete state.diaryDrafts[date];
-      showToast('Diary deleted.');
-      renderApp();
+      showToast('Entry deleted.');
+      goTo('home');
+      loadAll(); // a canceled request gives its coupon back
     });
   }
   function getDay(memberId, date) { return (state.entries[memberId] || {})[date] || null; }
@@ -1456,66 +1282,60 @@
     while (getDay(memberId, localDateStr(d))) { streak++; d.setDate(d.getDate() - 1); }
     return streak;
   }
-  // Week key = the local date (YYYY-MM-DD) of the Sunday that starts that
-  // calendar week, matching the calendar grid below, which also starts on
-  // Sunday. Using a real date (instead of "day-of-month / 7") means weeks
-  // always run Sun to Sat regardless of which weekday the 1st falls on, and
-  // weeks that span a month boundary aren't split into two.
-  function weekKeyOf(dateStr) {
-    const [y, m, d] = dateStr.split('-').map(Number);
-    const date = new Date(y, m - 1, d);
-    date.setDate(date.getDate() - date.getDay());
-    return localDateStr(date);
-  }
   function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
-  function weekKeyToLabel(weekKey) {
-    const [y, m, d] = weekKey.split('-').map(Number);
-    const start = new Date(y, m - 1, d);
-    const end = new Date(start); end.setDate(start.getDate() + 6);
-    const fmt = (dt) => dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    return `Week of ${fmt(start)} to ${fmt(end)}`;
-  }
-  function groupByWeek(dates) {
-    const groups = {};
-    dates.forEach(d => { const wk = weekKeyOf(d); (groups[wk] = groups[wk] || []).push(d); });
-    return Object.keys(groups).sort().reverse().map(wk => [wk, groups[wk]]);
-  }
-
   // "Jisoo Leader" / "Hyunho (Leader)" -> "Jisoo" / "Hyunho"
   function leaderShortName(l) { return ((l && l.name) || 'Mentor').replace(/\s*\(?(leader|mentor)\)?\s*$/i, '').trim() || 'Mentor'; }
-  function ringHtml(done, total, label) {
-    const r = 26, c = 2 * Math.PI * r;
-    const frac = total ? done / total : 0;
-    const text = label || `${done}/${total}`;
-    return `<div class="dz-ring" style="--chars:${text.length}"><svg viewBox="0 0 64 64" aria-hidden="true">
-        <defs><linearGradient id="dzRingGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F7B07A"/><stop offset="100%" stop-color="#C96A2B"/></linearGradient></defs>
-        <circle class="track" cx="32" cy="32" r="${r}" fill="none" stroke-width="8"/>
-        <circle class="bar" cx="32" cy="32" r="${r}" fill="none" stroke="url(#dzRingGrad)" stroke-width="8" stroke-linecap="round"
-          stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-offset="${(c * (1 - frac)).toFixed(1)}"/>
-      </svg><span class="num">${text}</span></div>`;
-  }
-
   function escapeHtml(str) { const div = document.createElement('div'); div.textContent = str; return div.innerHTML; }
 
-  let authMode = 'login'; // 'login' | 'signup'
-  let authError = null, authMessage = null, authLoading = false;
+  // Line icons (Lucide, the set used in the design)
+  const ICONS = {
+    book: '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+    news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
+    ticket: '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/><path d="M13 5v2M13 17v2M13 11v2"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    left: '<path d="m15 18-6-6 6-6"/>',
+    right: '<path d="m9 18 6-6-6-6"/>',
+    inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    pen: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+    msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+  };
+  const icon = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
 
   function renderNav() {
     const el = document.getElementById('nav-actions');
+    const account = `<button type="button" class="top-link" id="nav-account" aria-label="Account">${icon('user')}<span class="only-l">Account</span></button>`;
+    if (state.view === 'auth') {
+      el.innerHTML = `<button type="button" class="top-link" id="nav-back">${icon('left')}Back to website</button>`;
+      on('nav-back', 'click', () => showLanding());
+    } else if (state.view === 'landing' || !currentProfile) {
+      renderLandingNav(el);
+    } else {
+      const c = state.coupons;
+      const lead = currentProfile.role === 'leader'
+        ? `<button type="button" class="top-pill" id="nav-dash-btn">${icon('inbox')}My requests</button>`
+        : !c ? ''
+        : c.paid ? `<span class="top-pill" title="Mentor feedback coupons left">${icon('ticket')}<span><span class="only-l">Coupons </span>${c.remaining}/${c.total}</span></span>`
+        : `<span class="top-note only-l">Paid: 4 mentor coupons a month</span><button type="button" class="ui-btn primary small" id="nav-subscribe">Subscribe</button>`;
+      el.innerHTML = lead + account;
+      on('nav-dash-btn', 'click', () => showApp('leader'));
+      // The plan screen (Figma 04) and PayPal come next.
+      on('nav-subscribe', 'click', () => showToast('Subscriptions open soon.'));
+      on('nav-account', 'click', showAccountView);
+    }
+  }
+  function renderLandingNav(el) {
     if (!currentProfile) {
       el.innerHTML = `<button class="btn-sm" id="nav-login-btn">Log in</button>`;
-      document.getElementById('nav-login-btn').addEventListener('click', showAuth);
+      on('nav-login-btn', 'click', () => showAuth());
     } else if (isPendingDeletion()) {
       el.innerHTML = `<button class="btn-sm" id="nav-restore-btn">Restore account</button><button class="btn-sm" id="nav-logout-btn">Log out</button>`;
-      document.getElementById('nav-restore-btn').addEventListener('click', showRestoreModal);
-      document.getElementById('nav-logout-btn').addEventListener('click', () => sb.auth.signOut());
-    } else if (currentProfile.role === 'leader') {
-      el.innerHTML = `<button class="btn-sm" id="nav-dash-btn">My requests</button>${accountMenuHtml()}`;
-      document.getElementById('nav-dash-btn').addEventListener('click', () => showApp('leader'));
-      bindAccountMenu();
+      on('nav-restore-btn', 'click', showRestoreModal);
+      on('nav-logout-btn', 'click', () => sb.auth.signOut());
     } else {
-      el.innerHTML = `<button class="btn-sm" id="nav-dash-btn">📔 My Diary</button>${accountMenuHtml()}`;
-      document.getElementById('nav-dash-btn').addEventListener('click', () => showApp('member'));
+      const isLeader = currentProfile.role === 'leader';
+      el.innerHTML = `<button class="btn-sm" id="nav-dash-btn">${isLeader ? 'My requests' : 'My journal'}</button>${accountMenuHtml()}`;
+      on('nav-dash-btn', 'click', () => showApp(isLeader ? 'leader' : 'member'));
       bindAccountMenu();
     }
   }
@@ -1554,141 +1374,199 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('.nav-avatar-wrap')) closeAccountMenu(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAccountMenu(); });
 
-  function renderAuth() {
+  // ---- log in, sign up, reset password ----
+  // The version of terms.html and privacy.html members agree to. Change it when
+  // those pages change: everyone is then asked to agree again at their next visit.
+  const LEGAL_VERSION = '2026-10-23';
+  const SIGNUP_MIN_AGE = 14; // the database checks it too (app_settings signup_min_age)
+  const PASSWORD_MIN = 8;
+
+  const authField = (id, label, input) => `<div class="auth-field"><label for="${id}">${label}</label>${input}</div>`;
+  const authInput = (id, label, attrs) => authField(id, label, `<input id="${id}" ${attrs}>`);
+  const emailInput = () => authInput('auth-email', 'Email', 'type="email" autocomplete="email" placeholder="you@example.com"');
+  const birthInput = () => authInput('auth-birth', 'Birthdate', 'type="text" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="MM / DD / YYYY"');
+  const agreeCheck = () => `<label class="auth-check"><input type="checkbox" id="auth-agree"><span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>`;
+  const authSubmit = (label) => `<p class="auth-msg error" id="auth-error" role="alert"></p><button type="submit" class="ui-btn primary big" id="auth-submit">${label}</button>`;
+  const AUTH_SCREENS = {
+    login: () => `<h1>Log in</h1>
+      <form id="auth-form" novalidate>${emailInput()}
+        ${authInput('auth-password', 'Password', 'type="password" autocomplete="current-password" placeholder="••••••••"')}
+        ${authSubmit('Log in')}</form>
+      <div class="auth-links"><button type="button" class="ui-link quiet" data-auth="reset">Forgot password?</button><button type="button" class="ui-link" data-auth="signup">Sign up</button></div>`,
+    signup: () => `<h1>Create your account</h1>
+      <form id="auth-form" novalidate>
+        ${authInput('auth-name', 'Name', 'type="text" autocomplete="name" maxlength="80" placeholder="Your name"')}
+        ${emailInput()}
+        ${authInput('auth-password', 'Password', `type="password" autocomplete="new-password" placeholder="At least ${PASSWORD_MIN} characters"`)}
+        ${birthInput()}
+        ${authField('auth-tz', 'Time zone', zoneSelectHtml(Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul'))}
+        ${agreeCheck()}
+        ${authSubmit('Create account')}</form>
+      <p class="auth-foot">Already have an account? <button type="button" class="ui-link" data-auth="login">Log in</button></p>`,
+    reset: () => `<h1>Reset your password</h1>
+      <p class="sub">Enter your email and we'll send you a reset link.</p>
+      <form id="auth-form" novalidate>${emailInput()}${authSubmit('Send reset link')}</form>
+      <p class="auth-foot"><button type="button" class="ui-link" data-auth="login">Back to log in</button></p>`,
+    'update-password': () => `<h1>Set a new password</h1>
+      <form id="auth-form" novalidate>
+        ${authInput('auth-password', 'New password', `type="password" autocomplete="new-password" placeholder="At least ${PASSWORD_MIN} characters"`)}
+        ${authSubmit('Save new password')}</form>`,
+    // Members who haven't agreed to the current terms, or have no birthdate yet.
+    consent: () => `<h1>Before you start</h1>
+      <p class="sub">Please check these once to keep using EngKor.</p>
+      <form id="auth-form" novalidate>${currentProfile.birthdate ? '' : birthInput()}${agreeCheck()}${authSubmit('Continue')}</form>
+      <p class="auth-foot"><button type="button" class="ui-link quiet" id="auth-logout">Log out</button></p>`,
+  };
+
+  // "New York (GMT-5)", sorted by city. The value stays the IANA name.
+  function zoneSelectHtml(current) {
+    const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [];
+    if (!zones.includes(current)) zones.push(current);
+    const now = new Date();
+    const offset = (z) => {
+      try { return new Intl.DateTimeFormat('en-US', { timeZone: z, timeZoneName: 'shortOffset' }).formatToParts(now).find(p => p.type === 'timeZoneName').value; }
+      catch (e) { return ''; }
+    };
+    const list = zones.map(z => ({ z, city: z.split('/').pop().replace(/_/g, ' ') })).sort((a, b) => a.city.localeCompare(b.city));
+    return `<select id="auth-tz">${list.map(({ z, city }) => { const o = offset(z); return `<option value="${escapeHtml(z)}"${z === current ? ' selected' : ''}>${escapeHtml(city)}${o ? ` (${o})` : ''}</option>`; }).join('')}</select>`;
+  }
+
+  // Adds the slashes while typing. Nothing moves when deleting.
+  function formatBirthInput(e) {
+    if (!(e.inputType || '').startsWith('insert') || e.target.selectionStart !== e.target.value.length) return;
+    const padded = e.target.value.replace(/(^|\D)(\d)(?=\s*[/.-])/g, (m, before, digit) => `${before}0${digit}`);
+    const n = padded.replace(/\D/g, '').slice(0, 8);
+    e.target.value = n.slice(0, 2) + (n.length >= 2 ? ' / ' : '') + n.slice(2, 4) + (n.length >= 4 ? ' / ' : '') + n.slice(4);
+  }
+  // "MM / DD / YYYY" -> "YYYY-MM-DD", or null when it isn't a real past date.
+  function parseBirth(text) {
+    const m = text.trim().match(/^(\d{1,2})\s*\/\s*(\d{1,2})\s*\/\s*(\d{4})$/);
+    if (!m) return null;
+    const iso = `${m[3]}-${pad2(m[1])}-${pad2(m[2])}`;
+    const date = new Date(+m[3], +m[1] - 1, +m[2]);
+    return +m[3] >= 1900 && localDateStr(date) === iso && iso <= todayStr() ? iso : null;
+  }
+  function ageOn(birth, today) {
+    const [by, bm, bd] = birth.split('-').map(Number), [y, m, d] = today.split('-').map(Number);
+    return y - by - (m < bm || (m === bm && d < bd) ? 1 : 0);
+  }
+
+  let authMode = 'login'; // a key of AUTH_SCREENS
+  let authBusy = false;
+  function renderAuth(message = '') {
+    authBusy = false;
     const card = document.getElementById('auth-card');
-
-    if (authMode === 'reset') {
-      card.innerHTML = `
-        <h2>Reset your password</h2>
-        <p class="sub">Enter your email and we'll send you a link to set a new password.</p>
-        <form id="auth-form">
-          <div class="auth-field"><label>Email</label><input type="email" id="auth-email" required /></div>
-          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; display:flex;" ${authLoading ? 'disabled' : ''}>${authLoading ? '...' : 'Send reset link'}</button>
-          ${authError ? `<p class="auth-error">${escapeHtml(authError)}</p>` : ''}
-          ${authMessage ? `<p class="auth-success">${escapeHtml(authMessage)}</p>` : ''}
-        </form>
-        <div class="auth-switch">
-          <button type="button" id="auth-toggle">Back to log in</button>
-        </div>
-      `;
-      document.getElementById('auth-toggle').addEventListener('click', () => {
-        authMode = 'login'; authError = null; authMessage = null; renderAuth();
-      });
-      document.getElementById('auth-form').addEventListener('submit', handleAuthSubmit);
-      return;
-    }
-
-    if (authMode === 'update-password') {
-      card.innerHTML = `
-        <h2>Set a new password</h2>
-        <p class="sub">Choose a new password for your account.</p>
-        <form id="auth-form">
-          <div class="auth-field"><label>New password</label><input type="password" id="auth-password" minlength="6" required /></div>
-          <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; display:flex;" ${authLoading ? 'disabled' : ''}>${authLoading ? '...' : 'Save new password'}</button>
-          ${authError ? `<p class="auth-error">${escapeHtml(authError)}</p>` : ''}
-          ${authMessage ? `<p class="auth-success">${escapeHtml(authMessage)}</p>` : ''}
-        </form>
-      `;
-      document.getElementById('auth-form').addEventListener('submit', handleAuthSubmit);
-      return;
-    }
-
-    const isSignup = authMode === 'signup';
-    card.innerHTML = `
-      <h2>${isSignup ? 'Create your account' : 'Welcome back'}</h2>
-      <p class="sub">${isSignup ? 'Sign up to start your EngKor challenge.' : 'Log in to see your dashboard.'}</p>
-      <form id="auth-form">
-        ${isSignup ? `<div class="auth-field"><label>Name</label><input type="text" id="auth-name" required /></div>` : ''}
-        <div class="auth-field"><label>Email</label><input type="email" id="auth-email" required /></div>
-        <div class="auth-field"><label>Password</label><input type="password" id="auth-password" minlength="6" required /></div>
-        <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center; display:flex;" ${authLoading ? 'disabled' : ''}>${authLoading ? '...' : (isSignup ? 'Sign up' : 'Log in')}</button>
-        ${authError ? `<p class="auth-error">${escapeHtml(authError)}</p>` : ''}
-        ${authMessage ? `<p class="auth-success">${escapeHtml(authMessage)}</p>` : ''}
-      </form>
-      ${!isSignup ? `<div class="auth-switch"><button type="button" id="auth-forgot">Forgot password?</button></div>` : ''}
-      <div class="auth-switch">
-        ${isSignup ? `Already have an account? <button type="button" id="auth-toggle">Log in</button>` : `No account yet? <button type="button" id="auth-toggle">Sign up</button>`}
-      </div>
-    `;
-    document.getElementById('auth-toggle').addEventListener('click', () => {
-      authMode = isSignup ? 'login' : 'signup'; authError = null; authMessage = null; renderAuth();
-    });
-    const forgotBtn = document.getElementById('auth-forgot');
-    if (forgotBtn) forgotBtn.addEventListener('click', () => {
-      authMode = 'reset'; authError = null; authMessage = null; renderAuth();
-    });
-    document.getElementById('auth-form').addEventListener('submit', handleAuthSubmit);
+    card.innerHTML = (message ? `<p class="auth-msg ok" role="status">${escapeHtml(message)}</p>` : '') + AUTH_SCREENS[authMode]();
+    card.querySelectorAll('[data-auth]').forEach(btn => btn.addEventListener('click', () => showAuth(btn.dataset.auth)));
+    card.querySelector('#auth-form').addEventListener('submit', handleAuthSubmit);
+    on('auth-birth', 'input', formatBirthInput);
+    on('auth-logout', 'click', () => sb.auth.signOut());
+  }
+  function authFail(text, fieldId) {
+    document.getElementById('auth-error').textContent = text;
+    document.querySelectorAll('#auth-form [aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+    const field = fieldId && document.getElementById(fieldId);
+    if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+  }
+  function setAuthBusy(busy) {
+    authBusy = busy;
+    const btn = document.getElementById('auth-submit');
+    if (btn) btn.disabled = busy;
   }
 
   async function handleAuthSubmit(e) {
     e.preventDefault();
-    // Read every field BEFORE the loading-state renderAuth() call below -- it
-    // replaces card.innerHTML wholesale, which wipes whatever the user typed.
-    const emailField = document.getElementById('auth-email');
-    const passwordField = document.getElementById('auth-password');
-    const nameField = document.getElementById('auth-name');
-    const email = emailField ? emailField.value.trim() : '';
-    const password = passwordField ? passwordField.value : '';
-    const name = nameField ? nameField.value.trim() : '';
+    if (authBusy) return;
+    const mode = authMode;
+    const el = (id) => document.getElementById(id);
+    const value = (id) => (el(id) ? el(id).value : '');
+    const name = value('auth-name').trim(), email = value('auth-email').trim(), password = value('auth-password');
+    const birthdate = parseBirth(value('auth-birth'));
 
-    authError = null; authMessage = null; authLoading = true; renderAuth();
+    if (el('auth-name') && !name) return authFail('Enter your name.', 'auth-name');
+    if (el('auth-email') && !/^\S+@\S+\.\S+$/.test(email)) return authFail('Enter a valid email address.', 'auth-email');
+    if (mode === 'login' && !password) return authFail('Enter your password.', 'auth-password');
+    if ((mode === 'signup' || mode === 'update-password') && password.length < PASSWORD_MIN) return authFail(`Use at least ${PASSWORD_MIN} characters for your password.`, 'auth-password');
+    if (el('auth-birth') && !birthdate) return authFail('Enter your birthdate as MM / DD / YYYY.', 'auth-birth');
+    if (birthdate && ageOn(birthdate, todayStr()) < SIGNUP_MIN_AGE) return authFail(`You need to be ${SIGNUP_MIN_AGE} or older to use EngKor.`, 'auth-birth');
+    if (el('auth-agree') && !el('auth-agree').checked) return authFail('Please agree to the Terms and Privacy Policy to continue.', 'auth-agree');
 
-    if (authMode === 'reset') {
-      try {
+    authFail(''); setAuthBusy(true);
+    try {
+      if (mode === 'login') {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error; // on success handleSession() opens the calendar
+      } else if (mode === 'signup') {
+        // The birthdate and agreement wait on the account until the first log-in, then handleSession() records them.
+        const { data, error } = await sb.auth.signUp({ email, password, options: {
+          data: { name, timezone: value('auth-tz'), birthdate, terms_version: LEGAL_VERSION, privacy_version: LEGAL_VERSION },
+          emailRedirectTo: 'https://engkorkorean.com/',
+        } });
+        if (error) throw error;
+        if (!data.session) { showAuth('login', 'Check your email to confirm your account, then log in.'); return; }
+      } else if (mode === 'reset') {
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: 'https://engkorkorean.com/' });
         if (error) throw error;
-        authMode = 'login';
-        authMessage = 'Check your email for a link to reset your password.';
-      } catch (err) {
-        authError = err.message || 'Something went wrong. Please try again.';
-      }
-      authLoading = false; renderAuth();
-      return;
-    }
-
-    if (authMode === 'update-password') {
-      try {
+        showAuth('login', 'Check your email for a link to reset your password.');
+        return;
+      } else if (mode === 'update-password') {
         const { error } = await sb.auth.updateUser({ password });
         if (error) throw error;
-        authMessage = 'Password updated! Redirecting...';
-        renderAuth();
-        setTimeout(() => { authMode = 'login'; showLanding(); }, 1200);
+        isRecoveryLink = false; // the link has done its job: carry on like a normal log-in
+        authMode = 'login';
+        showToast('Password updated.');
+        const { data: { session } } = await sb.auth.getSession();
+        await handleSession(session);
         return;
-      } catch (err) {
-        authError = err.message || 'Something went wrong. Please try again.';
-      }
-      authLoading = false; renderAuth();
-      return;
-    }
-
-    try {
-      if (authMode === 'signup') {
-        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Seoul';
-        const { data, error } = await sb.auth.signUp({ email, password, options: { data: { name, timezone }, emailRedirectTo: 'https://engkorkorean.com/' } });
-        if (error) throw error;
-        if (!data.session) {
-          authMessage = 'Check your email to confirm your account, then log in.';
-          authMode = 'login';
-        } else {
-          justSignedUp = true;
-        }
-      } else {
-        const { error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) throw error;
+      } else if (mode === 'consent') {
+        await recordConsent(birthdate);
+        showApp('member');
+        return;
       }
     } catch (err) {
-      authError = err.message || 'Something went wrong. Please try again.';
+      console.error(err);
+      if (authMode === mode) authFail(authErrorMessage(err));
     }
-    authLoading = false; renderAuth();
+    setAuthBusy(false);
+  }
+  function authErrorMessage(err) {
+    const msg = (err && err.message) || '';
+    if (msg.includes('UNDER_AGE')) return `You need to be ${SIGNUP_MIN_AGE} or older to use EngKor.`;
+    return !msg || /^[A-Z_]+$/.test(msg) ? 'Something went wrong. Please try again.' : msg;
   }
 
-  function showAuth() {
-    state.view = 'auth';
-    landingView.style.display = 'none'; appView.style.display = 'none'; authView.style.display = 'block'; accountView.style.display = 'none';
+  function needsConsent() {
+    const p = currentProfile;
+    return !!p && p.role !== 'leader' && (!p.birthdate || p.terms_version !== LEGAL_VERSION || p.privacy_version !== LEGAL_VERSION);
+  }
+  async function recordConsent(birthdate) {
+    const { error } = await sb.rpc('record_my_consent', { p_terms_version: LEGAL_VERSION, p_privacy_version: LEGAL_VERSION, p_birthdate: birthdate });
+    if (error) throw error;
+    Object.assign(currentProfile, { birthdate: currentProfile.birthdate || birthdate, terms_version: LEGAL_VERSION, privacy_version: LEGAL_VERSION });
+  }
+  // First log-in after signing up: save what the member agreed to on the sign-up form.
+  async function recordSignupConsent() {
+    const meta = currentUser.user_metadata || {};
+    if (!needsConsent() || !meta.birthdate || meta.terms_version !== LEGAL_VERSION || meta.privacy_version !== LEGAL_VERSION) return;
+    try { await recordConsent(meta.birthdate); justSignedUp = true; } catch (err) { console.error(err); } // the consent screen asks again
+  }
+
+  // Shows one of the five screens and its top bar.
+  function setView(view) {
+    state.view = view;
+    document.body.dataset.view = view;
+    landingView.style.display = view === 'landing' ? 'block' : 'none';
+    authView.style.display = view === 'auth' ? 'block' : 'none';
+    accountView.style.display = view === 'account' ? 'block' : 'none';
+    appView.style.display = view === 'member' || view === 'leader' ? 'block' : 'none';
+    renderNav();
+  }
+  function showAuth(mode = 'login', message = '') {
+    authMode = mode;
+    setView('auth');
     window.scrollTo(0, 0);
-    authMode = 'login'; authError = null; authMessage = null;
-    renderAuth();
-    setRouteHash('#/login');
+    renderAuth(message);
+    if (mode !== 'consent') setRouteHash(mode === 'signup' ? '#/signup' : '#/login');
   }
 
   // Supabase re-announces the session whenever the tab comes back into focus
@@ -1701,10 +1579,8 @@
     const routeFromHome = state.view === 'auth' || (state.view === 'landing' && !sessionRoutedOnce && !landingSection(initialUrlHash));
     if (session && session.user) {
       currentUser = session.user;
-      const profileCols = 'id,name,role,timezone,birthdate,deletion_requested_at';
-      let { data: profile, error } = await sb.from('profiles').select(profileCols + ',nickname').eq('id', currentUser.id).single();
-      // Before the nickname column exists, load the profile without it.
-      if (error && /nickname/.test(error.message || '')) ({ data: profile, error } = await sb.from('profiles').select(profileCols).eq('id', currentUser.id).single());
+      const profileCols = 'id,name,nickname,role,timezone,birthdate,deletion_requested_at,terms_version,privacy_version';
+      const { data: profile, error } = await sb.from('profiles').select(profileCols).eq('id', currentUser.id).single();
       if (error || !profile) { console.error(error); currentProfile = null; renderNav(); return; }
       currentProfile = profile;
 
@@ -1724,6 +1600,8 @@
         return;
       }
 
+      await recordSignupConsent();
+      if (!currentProfile) return; // logged out meanwhile
       renderNav();
       updateStartButtonLabel();
 
@@ -1732,105 +1610,87 @@
       } else if (routeFromHome) {
         // Signing up is enough: straight into the diary.
         showApp('member');
-        maybeShowWelcomePopup();
+        if (state.view === 'member') maybeShowWelcomePopup();
       }
       sessionRoutedOnce = true;
     } else {
       currentUser = null; currentProfile = null;
-      state.entries = {}; state.diaryDrafts = {}; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
+      state.entries = {}; state.coupons = null; state.diaryDrafts = {}; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
       renderNav();
       updateStartButtonLabel();
-      if (state.view === 'member' || state.view === 'leader' || state.view === 'account') showLanding();
+      if (state.view !== 'landing' && (state.view !== 'auth' || authMode === 'consent')) showLanding();
     }
   }
 
-  // One-time nudge right after a fresh signup (not on every login), set by
-  // handleAuthSubmit's signup branch, consumed and cleared here the first time
-  // we land back on the landing view with no application yet.
+  // Set by recordSignupConsent() at the first log-in after signing up, shown once.
   let justSignedUp = false;
   function maybeShowWelcomePopup() {
     if (!justSignedUp) return;
     justSignedUp = false;
     showModal(`
       <h2 style="font-size:19px;">Welcome to EngKor! 🎉</h2>
-      <p class="dz-muted" style="margin:10px 0 20px;">Your Korean diary is ready. Write a few lines about your day, in Korean.</p>
-      <button class="btn btn-primary" id="welcome-start-btn" style="width:100%; justify-content:center; display:flex;">Write my first diary</button>
+      <p class="dz-muted" style="margin:10px 0 20px;">Your Korean journal is ready. Write a few lines about your day, in Korean.</p>
+      <button class="btn btn-primary" id="welcome-start-btn" style="width:100%; justify-content:center; display:flex;">Write my first entry</button>
     `);
-    document.getElementById('welcome-start-btn').addEventListener('click', closeModal);
+    document.getElementById('welcome-start-btn').addEventListener('click', () => { closeModal(); goTo('entry', todayStr()); });
   }
 
-  // ---- calendar ----
-  function fmtDate(y, m, d) { return y + '-' + pad2(m + 1) + '-' + pad2(d); }
-  function renderCalendar(memberId) {
-    const y = state.calYear, m = state.calMonth;
-    const firstWeekday = new Date(y, m, 1).getDay();
-    const totalDays = daysInMonth(y, m);
-    const todayD = todayStr();
-    const cells = [];
-    for (let i = 0; i < firstWeekday; i++) cells.push('<div class="dz-cal-cell dz-cal-empty"></div>');
-    for (let d = 1; d <= totalDays; d++) {
-      const dateStr = fmtDate(y, m, d);
-      const isFuture = dateStr > todayD;
-      const day = getDay(memberId, dateStr);
-      const hasFeedback = !!(day && day.feedback);
-      const fbIsNew = !!(state.newFbKeys && state.newFbKeys.has(dateStr));
-      const selected = dateStr === state.selectedDate ? 'selected' : '';
-      cells.push(`<div class="dz-cal-cell"><button class="dz-cal-btn ${selected} ${dateStr === todayD ? 'today' : ''} ${isFuture ? 'future' : ''} ${day ? 'written' : ''} ${hasFeedback ? (fbIsNew ? 'has-fb fb-new' : 'has-fb') : ''}" data-date="${dateStr}" ${isFuture ? 'disabled' : ''} aria-label="${dateStr}: ${day ? 'diary written' : 'no diary'}"><span>${d}</span></button></div>`);
-    }
-    const monthLabel = new Date(y, m, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
-    return `
-      <div class="dz-cal-nav"><button class="dz-btn ghost" id="cal-prev">‹ Prev</button><b>${monthLabel}</b><button class="dz-btn ghost" id="cal-next">Next ›</button></div>
-      <div class="dz-cal-grid">
-        ${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d => `<div class="dz-cal-dow">${d}</div>`).join('')}
-        ${cells.join('')}
-      </div>`;
-  }
-  // ---- member dashboard: "new feedback" ----
-  // Worked out once per visit, so the NEW tags stay up while the member reads.
-  function computeNewFeedback(memberId) {
-    return new Set(datesOf(memberId).filter(d => { const e = getDay(memberId, d); return e.feedback && !e.seenAt; }));
-  }
-  const feedbackSeenDone = new Set();
   async function markFeedbackSeen(date) {
     const entry = currentProfile && getDay(currentProfile.id, date);
-    if (!entry || !entry.feedback || entry.seenAt || feedbackSeenDone.has(entry.id)) return;
-    feedbackSeenDone.add(entry.id);
-    const { error } = await sb.rpc('mark_feedback_seen', { p_request: entry.requestId });
-    if (error) { console.error('marking feedback as seen failed', error); feedbackSeenDone.delete(entry.id); }
+    if (!entry || !entry.feedback || entry.seenAt) return;
+    entry.seenAt = new Date().toISOString();
+    const { error } = await sb.rpc('mark_feedback_seen', { p_request: entry.request.id });
+    if (error) { console.error('marking feedback as seen failed', error); entry.seenAt = null; }
   }
 
   // opts.keepHash: leave the address bar alone (used when a #how / #pricing
   // link brings someone back to the home page from another screen).
   function showLanding(opts = {}) {
-    state.view = 'landing';
-    landingView.style.display = 'block'; appView.style.display = 'none'; authView.style.display = 'none'; accountView.style.display = 'none';
+    setView('landing');
     window.scrollTo(0,0);
     if (!opts.keepHash) setRouteHash('#/');
   }
-  function showApp(view) {
+  // #/dashboard, #/newsletter and #/entry/2026-12-28 are all the member's journal.
+  function parseAppRoute(hash) {
+    if (hash === '#/dashboard') return { screen: 'home' };
+    if (hash === '#/newsletter') return { screen: 'newsletter' };
+    const m = hash.match(/^#\/entry\/(\d{4})-(\d{2})-(\d{2})$/);
+    const date = m && localDateStr(new Date(+m[1], +m[2] - 1, +m[3]));
+    return date && hash.endsWith(date) && date <= todayStr() ? { screen: 'entry', selectedDate: date } : null;
+  }
+  const appHash = () => state.view === 'leader' || state.screen === 'home' ? '#/dashboard' : state.screen === 'entry' ? '#/entry/' + state.selectedDate : '#/newsletter';
+  function goTo(screen, date) {
+    state.screen = screen; state.editing = false;
+    if (date) {
+      state.selectedDate = date;
+      const [y, m] = date.split('-').map(Number);
+      state.calYear = y; state.calMonth = m - 1;
+    }
+    setRouteHash(appHash());
+    renderApp();
+    window.scrollTo(0, 0);
+    if (screen === 'entry') markFeedbackSeen(state.selectedDate);
+  }
+  function showApp(view, route) {
     if (isPendingDeletion()) { showLanding(); showRestoreModal(); return; }
-    state.view = view;
-    state.newFbKeys = null;
-    landingView.style.display = 'none'; appView.style.display = 'block'; authView.style.display = 'none'; accountView.style.display = 'none';
-    window.scrollTo(0,0);
-    state.loaded = false;
+    if (needsConsent()) { if (state.view !== 'auth' || authMode !== 'consent') showAuth('consent'); return; }
+    Object.assign(state, { editing: false, loaded: false }, route || parseAppRoute(location.hash) || { screen: 'home' });
+    setView(view);
+    window.scrollTo(0, 0);
     renderApp();
     loadAll();
-    setRouteHash('#/dashboard');
+    setRouteHash(appHash());
   }
 
   // ---- start writing ----
   function updateStartButtonLabel() {
     const heroBtn = document.getElementById('apply-btn-hero');
-    if (heroBtn) heroBtn.textContent = currentUser ? 'Open My Diary →' : 'Start Your Diary →';
+    if (heroBtn) heroBtn.textContent = currentUser ? 'Open My Journal →' : 'Start Your Journal →';
   }
   // Every "start" button on the home page: sign up first, then straight to the diary.
   function openStart() {
     if (!currentUser) {
-      showAuth();
-      authMode = 'signup';
-      authMessage = null;
-      renderAuth();
+      showAuth('signup');
       return;
     }
     if (isPendingDeletion()) { showRestoreModal(); return; }
@@ -1870,8 +1730,7 @@
   function showAccountView() {
     if (!currentUser) { showAuth(); return; }
     if (isPendingDeletion()) { showLanding(); showRestoreModal(); return; }
-    state.view = 'account';
-    landingView.style.display = 'none'; appView.style.display = 'none'; authView.style.display = 'none'; accountView.style.display = 'block';
+    setView('account');
     window.scrollTo(0, 0);
     renderAccountView();
     setRouteHash('#/account');
@@ -1910,12 +1769,15 @@
       </section>
 
       <div class="account-danger">
+        <button type="button" class="ui-btn small" id="account-logout">Log out</button>
         ${isLeader
           ? "Mentor accounts can't be deleted here."
           : '<button type="button" class="link-danger" id="open-delete-account">Delete account</button>'}
       </div>
     `;
 
+    document.getElementById('account-back-link').textContent = isLeader ? '← My requests' : '← Calendar';
+    on('account-logout', 'click', () => sb.auth.signOut());
     const goDash = document.getElementById('account-go-dashboard');
     if (goDash) goDash.addEventListener('click', () => showApp(isLeader ? 'leader' : 'member'));
     const del = document.getElementById('open-delete-account');
@@ -2083,22 +1945,6 @@
     await handleSession(session);
   }
 
-  // The shell is as tall as the space under the nav and back link, so its panels fill the window.
-  function fitDashboardHeight() {
-    if (!dzRoot.classList.contains('dz-shell')) return;
-    const rect = dzRoot.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    // whatever sits under the dashboard (page padding) is kept free too, so the page itself never scrolls
-    const holder = dzRoot.parentElement;
-    const below = holder ? Math.max(0, holder.getBoundingClientRect().bottom - rect.bottom) : 0;
-    dzRoot.style.setProperty('--dz-top', Math.round(top) + 'px');
-    dzRoot.style.setProperty('--dz-below', Math.round(below) + 6 + 'px');
-  }
-  window.addEventListener('resize', fitDashboardHeight);
-
-  // ---- dashboard ----
-  const bodyHtml = (text) => `<div class="dz-diary-text">${escapeHtml(text)}</div>`;
-
   // ---- mentor: my requests ----
   const kstDue = (iso) => new Date(iso).toLocaleString('en-US', { timeZone: 'Asia/Seoul', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }) + ' KST';
   function timeLeft(iso) {
@@ -2208,9 +2054,9 @@
     const { error: mailError } = await sb.functions.invoke('notify-feedback', { body: { requestId: r.request_id } });
     if (mailError) console.error('feedback email failed', mailError);
   }
-  // A half-written reply is only kept in this tab.
+  // Half-written entries and replies are only kept in this tab.
   window.addEventListener('beforeunload', (e) => {
-    const started = Object.values(state.replyDrafts).some(d => d.answer || d.overall || d.items.some(it => it.status));
+    const started = Object.keys(state.diaryDrafts).length || Object.values(state.replyDrafts).some(d => d.answer || d.overall || d.items.some(it => it.status));
     if (started) e.preventDefault();
   });
 
@@ -2252,169 +2098,140 @@
     </section>`;
   }
 
-  function memberBody() {
-    const me = currentProfile.id;
-    const today = todayStr();
-    const date = state.selectedDate > today ? today : state.selectedDate;
-    const entry = getDay(me, date);
-    const text = state.diaryDrafts[date] ?? (entry ? entry.body : '');
-    const dates = datesOf(me);
-    if (!state.newFbKeys) state.newFbKeys = computeNewFeedback(me);
-    const newKeys = state.newFbKeys;
-
-    const [wy, wm, wd] = weekKeyOf(today).split('-').map(Number);
-    let weekDone = 0;
-    for (let i = 0; i < 7; i++) if (getDay(me, localDateStr(new Date(wy, wm - 1, wd + i)))) weekDone++;
-    const monthCount = dates.filter(d => d.startsWith(today.slice(0, 8))).length;
-
-    const fbTile = newKeys.size
-      ? `<button type="button" class="dz-stat dz-stat-fb has-new" id="jump-new-fb"><div class="num">${newKeys.size}</div><div class="label">New feedback · tap to read</div></button>`
-      : `<div class="dz-stat"><div class="num">0</div><div class="label">New feedback</div></div>`;
-
-    const editor = `
-      <h2 class="dz-section" style="margin-top:0;">${date === today ? "Today's Diary" : 'Diary'} <span class="dz-pass-day">${longDate(date)}</span></h2>
-      <div class="dz-task-card dz-diary-card">
-        <textarea class="dz-ta" id="diary-text" lang="ko" maxlength="${DIARY_MAX_CHARS}" aria-label="Diary for ${longDate(date)}" placeholder="Write about your day in Korean...">${escapeHtml(text)}</textarea>
-        <div class="dz-diary-actions">
-          <span class="dz-muted" id="diary-count">${text.length} / ${DIARY_MAX_CHARS}</span>
-          <span style="display:flex; gap:6px;">
-            ${date !== today ? '<button class="dz-btn ghost" id="diary-today">Back to today</button>' : ''}
-            <button class="dz-btn" id="diary-save" ${state.diarySaving ? 'disabled' : ''}>${state.diarySaving ? 'Saving...' : entry ? 'Save changes' : 'Save diary'}</button>
-          </span>
-        </div>
-      </div>`;
-
-    const history = groupByWeek(dates).map(([wk, days]) => {
-      const items = days.map(d => {
-        const e = getDay(me, d);
-        const isNew = newKeys.has(d);
-        const open = d in state.memberDayOpen ? state.memberDayOpen[d] : d === dates[0];
-        const chip = isNew ? '<span class="dz-day-chip todo">NEW feedback</span>' : e.feedback ? '<span class="dz-day-chip fb">Feedback ✓</span>' : '';
-        return `<details class="dz-day ${isNew ? 'has-new' : ''}" data-day-key="${d}" ${open ? 'open' : ''}>
-          <summary><span class="dl">${longDate(d)}</span><span class="dz-day-chips">${chip}</span></summary>
-          <div class="dz-day-body">
-            ${bodyHtml(e.body)}
-            ${e.feedback ? feedbackHtml(e.feedback) : ''}
-            <div class="dz-diary-actions"><span></span><span style="display:flex; gap:6px;">
-              <button class="dz-btn ghost" data-edit="${d}">Edit</button>
-              <button class="dz-btn ghost" data-delete="${d}">Delete</button>
-            </span></div>
-          </div>
-        </details>`;
-      }).join('');
-      return `<div class="dz-week-header"><span>${weekKeyToLabel(wk)}</span><span class="wk-count">${days.length} diar${days.length === 1 ? 'y' : 'ies'}</span></div>${items}`;
-    }).join('');
-
-    return `
-      <div class="dz-member-stats">
-        <div class="dz-stat"><div class="num">${currentStreak(me)}</div><div class="label">Day streak</div></div>
-        <div class="dz-stat"><div class="num">${monthCount}</div><div class="label">Diaries this month</div></div>
-        <div class="dz-stat dz-stat-ring">${ringHtml(weekDone, 7)}<div class="dz-ring-meta"><div class="who">This week</div><div class="sub">Days with a diary</div></div></div>
-        ${fbTile}
-      </div>
-      <div class="dz-member">
-        <section class="dz-m-left">
-          <div class="dz-m-checkin">${editor}</div>
-          <div class="dz-m-history">
-            <div class="dz-hist-head"><h2 class="dz-section" style="margin:0;">Your diaries</h2>
-              ${history ? '<div class="dz-lead-daytools" style="margin:0;"><button id="mem-open-all">Expand all</button><button id="mem-close-all">Collapse all</button></div>' : ''}
-            </div>
-            ${history || '<p class="dz-muted" style="margin-top:14px;">Your diaries will show up here.</p>'}
-          </div>
-        </section>
-        <aside class="dz-member-side">
-          <section class="dz-side-card">
-            <h2 class="dz-section" style="margin-top:0;">Calendar</h2>
-            ${renderCalendar(me)}
-            <div class="dz-cal-legend">
-              <span><i class="dz-fb-swatch written"></i>Written</span>
-              <span><i class="dz-fb-swatch"></i>Feedback</span>
-              <span><i class="dz-fb-swatch new"></i>New</span>
-            </div>
-            <p class="dz-cal-caption">Tap a day to read or write that day's diary.</p>
-          </section>
-          <section class="dz-side-card dz-qa-card">
-            <p class="dz-qa-title">Got a question?</p>
-            <p class="dz-qa-text">Ask in our Discord Q&amp;A. Mentors and other members answer there.</p>
-            <a class="btn btn-primary dz-qa-btn" href="${DISCORD_QA_URL}" ${discordLinkAttrs}>Open Q&amp;A in Discord</a>
-            <p class="dz-qa-join">Not in our Discord yet? <a href="${DISCORD_INVITE_URL}" ${discordLinkAttrs}>Join first</a></p>
-          </section>
-        </aside>
-      </div>`;
+  // ---- member: calendar home ----
+  // Links to the member's own photos last an hour; ask again a little earlier.
+  const photoLinks = {}; // path -> { url, until }
+  async function loadPhotoLinks(paths) {
+    const need = paths.filter(p => !photoLinks[p] || photoLinks[p].until < Date.now());
+    if (!need.length) return;
+    need.forEach(p => { photoLinks[p] = { url: null, until: Date.now() + 60000 }; }); // no repeat while waiting or right after a failure
+    const { data, error } = await sb.functions.invoke('media', { body: { action: 'view', paths: need } });
+    if (error || !data) { console.error('loading photos failed', error); return; }
+    need.forEach(p => { if (data.urls[p]) photoLinks[p] = { url: data.urls[p], until: Date.now() + 50 * 60000 }; });
+    if (state.view === 'member' && state.screen === 'home') renderApp();
   }
+  const coverHtml = (e) => { const link = e && e.photos[0] && photoLinks[e.photos[0]]; return link && link.url ? `<img src="${escapeHtml(link.url)}" alt="">` : ''; };
+  const isWaiting = (e) => !!(e.request && e.request.status === 'waiting');
+  const isUnread = (e) => !!(e.feedback && !e.seenAt);
+
+  function tagHtml(e) {
+    if (isWaiting(e)) return `<span class="tag mentor">Mentor pending · due ${new Date(e.request.dueAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>`;
+    if (e.feedback) return `<span class="tag mentor">${isUnread(e) ? 'New mentor feedback' : 'Mentor feedback'}</span>`;
+    return e.ai ? '<span class="tag ai">AI feedback</span>' : '<span class="tag">No feedback</span>';
+  }
+  function calendarHtml(me) {
+    const y = state.calYear, m = state.calMonth, today = todayStr();
+    const cells = Array.from({ length: new Date(y, m, 1).getDay() }, () => '<div></div>');
+    for (let d = 1; d <= daysInMonth(y, m); d++) {
+      const date = `${y}-${pad2(m + 1)}-${pad2(d)}`, e = getDay(me, date);
+      const marks = !e ? '' : (e.ai ? '<span class="mark ai">AI</span>' : '') + (isWaiting(e) ? '<span class="mark">M…</span>' : e.feedback ? '<span class="mark">M</span>' : '');
+      const label = [longDate(date), e ? 'written' : date > today ? '' : 'not written', e && e.ai ? 'AI feedback' : '', e && isWaiting(e) ? 'mentor pending' : e && e.feedback ? 'mentor feedback' : ''].filter(Boolean).join(', ');
+      cells.push(`<button type="button" class="home-day ${e ? 'written' : ''} ${date === today ? 'today' : ''}" data-date="${date}" aria-label="${label}" ${date > today ? 'disabled' : ''}>${coverHtml(e)}<span class="d">${d}</span>${marks ? `<span class="marks">${marks}</span>` : ''}</button>`);
+    }
+    return `<section class="home-cal">
+      <div class="home-month"><h2>${new Date(y, m, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</h2>
+        <span><button type="button" id="cal-prev" aria-label="Previous month">${icon('left')}</button><button type="button" id="cal-next" aria-label="Next month">${icon('right')}</button></span></div>
+      <div>
+        <div class="home-grid" aria-hidden="true">${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="home-dow">${d}</div>`).join('')}</div>
+        <div class="home-grid">${cells.join('')}</div>
+      </div>
+      <div class="home-legend"><span><i class="mark ai" style="font-style:normal;">AI</i>AI feedback</span><span><i class="mark" style="font-style:normal;">M</i>Mentor feedback</span><span><i class="mark" style="font-style:normal;">M…</i>Mentor pending</span></div>
+    </section>`;
+  }
+  function homeHtml() {
+    const me = currentProfile.id, today = todayStr(), dates = datesOf(me), c = state.coupons;
+    const now = new Date();
+    const month = dates.filter(d => d.startsWith(today.slice(0, 8))).length;
+    const answered = dates.filter(d => getDay(me, d).feedback);
+    const unread = answered.filter(d => isUnread(getDay(me, d)));
+    const stat = (name, value, label, open) => `<${open ? `button type="button" data-date="${open}"` : 'div'} class="home-stat"><span class="box">${icon(name)}</span><span><b>${value}</b><small>${label}</small></span></${open ? 'button' : 'div'}>`;
+    const size = (long, short) => `<span class="only-l">${long}</span><span class="only-s">${short}</span>`;
+    const recent = dates.slice(0, 3).map(d => {
+      const e = getDay(me, d);
+      return `<button type="button" class="home-row" data-date="${d}"><span class="pic">${coverHtml(e) || icon('pen')}</span>
+        <span class="txt"><span><small>${shortDate(d)}</small><span class="one" lang="ko">${escapeHtml(e.body.trim().split('\n')[0])}</span></span>${tagHtml(e)}</span></button>`;
+    }).join('');
+    return `
+      <div class="home-hello"><div><h1>Welcome back, ${escapeHtml(displayNameOf(currentProfile))}</h1>
+        <p>${now.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</p></div>
+        <button type="button" class="ui-btn primary" data-date="${today}">${getDay(me, today) ? "Open today's entry" : "Write today's entry"}</button></div>
+      <div class="home-stats">
+        ${stat('flame', currentStreak(me), 'Day streak')}
+        ${stat('pen', `${month} / ${daysInMonth(now.getFullYear(), now.getMonth())}`, size('Entries this month', 'This month'))}
+        ${stat('msg', answered.length + (unread.length ? ` <span class="new">${unread.length} new</span>` : ''), size('Mentor feedback', 'Feedback'), unread[0])}
+        ${c && c.paid ? stat('ticket', `${c.remaining} / ${c.total}`, 'Coupons left') : stat('ticket', c ? 'Free' : '…', 'Your plan')}
+      </div>
+      ${calendarHtml(me)}
+      <section class="home-recent"><h2>Recent entries</h2>${recent || '<p class="muted">Your entries will show up here.</p>'}</section>`;
+  }
+
+  // ---- member: one entry (simple version until Figma 07 and 08 are built) ----
+  function entryHtml() {
+    const date = state.selectedDate, entry = getDay(currentProfile.id, date);
+    const text = state.diaryDrafts[date] ?? (entry ? entry.body : '');
+    const writing = !entry || state.editing;
+    return `
+      <div><button type="button" class="ui-link quiet" id="entry-back">← Calendar</button>
+        <h1 style="margin-top:8px;">${new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</h1></div>
+      <section class="home-card">${writing ? `
+        <textarea id="diary-text" lang="ko" maxlength="${DIARY_MAX_CHARS}" aria-label="Entry for ${longDate(date)}" placeholder="Write about your day in Korean...">${escapeHtml(text)}</textarea>
+        ${entry && entry.request ? '<p class="muted">Your mentor sees this entry as it was when you asked for feedback.</p>' : ''}
+        <div class="home-actions"><span id="diary-count">${text.length} / ${DIARY_MAX_CHARS}</span><span>
+          ${entry ? '<button type="button" class="ui-btn" id="diary-cancel">Cancel</button>' : ''}
+          <button type="button" class="ui-btn primary" id="diary-save" ${state.diarySaving ? 'disabled' : ''}>${state.diarySaving ? 'Saving...' : 'Save'}</button></span></div>` : `
+        <p class="home-text" lang="ko">${escapeHtml(entry.body)}</p>
+        <div class="home-actions"><span>${tagHtml(entry)}</span><span>
+          <button type="button" class="ui-btn" id="diary-delete">Delete</button>
+          <button type="button" class="ui-btn" id="diary-edit">Edit</button></span></div>
+        ${entry.feedback ? feedbackHtml(entry.feedback) : ''}`}
+      </section>
+      <p class="muted">Your journal is private. A mentor sees an entry's text only when you ask for feedback on it, and never your photos.</p>`;
+  }
+  // Placeholder until the newsletter screens (Figma 11) are built.
+  const newsletterHtml = () => `<h1>Newsletter</h1><section class="home-card"><h2>Coming soon</h2><p class="muted">Your weekly Korean newsletter will show up here.</p></section>`;
 
   function renderApp() {
     if (state.view !== 'member' && state.view !== 'leader') return;
     const isLeader = state.view === 'leader';
-    // Set the width before the loading state too, so the box doesn't jump when data arrives.
-    dzRoot.classList.add('wide');
-    document.getElementById('back-link').classList.add('wide');
-    if (!state.loaded) { dzRoot.innerHTML = '<div class="dz-muted" style="padding:40px; text-align:center;">Loading...</div>'; return; }
-    const body = state.loadError
-      ? '<div class="dz-detail-panel" style="text-align:center;"><p class="dz-muted" style="margin-bottom:12px;">We couldn\'t load your data.</p><button class="dz-btn" id="retry-load">Try again</button></div>'
-      : isLeader ? leaderBody() : memberBody();
-    const todayLabel = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
-    dzRoot.innerHTML = isLeader ? body : `
-      <div class="dz-header">
-        <div>
-          <h1>Welcome back, <span class="dz-name">${escapeHtml(displayNameOf(currentProfile))}</span></h1>
-          <p>${todayLabel}</p>
-        </div>
-      </div>
-      <div class="dz-body">
-        ${body}
-        <div class="dz-shared-note">Your journal is private. A mentor sees an entry's text only when you ask for feedback on it, and never your photos.</div>
-      </div>`;
-    const useShell = !isLeader && !state.loadError;
-    dzRoot.classList.toggle('dz-shell', useShell);
-    appView.classList.toggle('dz-shell-view', useShell);
-    fitDashboardHeight();
-    const retry = document.getElementById('retry-load');
-    if (retry) { retry.addEventListener('click', () => { state.loaded = false; renderApp(); loadAll(); }); return; }
-    if (isLeader) bindLeader(); else bindMember();
+    if (!state.loaded) { dzRoot.innerHTML = '<p class="home-load">Loading...</p>'; return; }
+    if (state.loadError) {
+      dzRoot.innerHTML = '<div class="home-load"><p style="margin-bottom:12px;">We couldn\'t load your data.</p><button type="button" class="ui-btn" id="retry-load">Try again</button></div>';
+      on('retry-load', 'click', () => { state.loaded = false; renderApp(); loadAll(); });
+      return;
+    }
+    if (isLeader) { dzRoot.innerHTML = `<div class="home">${leaderBody()}</div>`; bindLeader(); return; }
+    const tab = (screen, name, label) => `<button type="button" data-tab="${screen}" ${state.screen === screen ? 'aria-current="page"' : ''}>${icon(name)}${label}</button>`;
+    dzRoot.innerHTML = `<div class="home">${state.screen === 'entry' ? entryHtml() : state.screen === 'newsletter' ? newsletterHtml() : homeHtml()}</div>
+      ${state.screen === 'entry' ? '' : `<div class="tabs" role="navigation" aria-label="Journal and newsletter">${tab('home', 'book', 'Journal')}${tab('newsletter', 'news', 'Newsletter')}</div>`}`;
+    bindMember();
   }
 
-  const on = (id, type, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(type, fn); };
-  function selectDate(date) {
-    state.selectedDate = date;
-    const [y, m] = date.split('-').map(Number);
-    state.calYear = y; state.calMonth = m - 1;
-    renderApp();
-    const box = document.getElementById('diary-text');
-    if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); box.focus({ preventScroll: true }); }
-  }
   function bindMember() {
-    document.querySelectorAll('.dz-ring .bar').forEach(bar => { void bar.getBoundingClientRect(); bar.style.strokeDashoffset = bar.dataset.offset; });
-    const date = state.selectedDate > todayStr() ? todayStr() : state.selectedDate;
+    dzRoot.querySelectorAll('[data-date]').forEach(btn => btn.addEventListener('click', () => goTo('entry', btn.dataset.date)));
+    dzRoot.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => goTo(btn.dataset.tab)));
+    if (state.screen === 'home') {
+      const turn = (n, id) => { const d = new Date(state.calYear, state.calMonth + n, 1); state.calYear = d.getFullYear(); state.calMonth = d.getMonth(); renderApp(); document.getElementById(id).focus(); };
+      on('cal-prev', 'click', () => turn(-1, 'cal-prev'));
+      on('cal-next', 'click', () => turn(1, 'cal-next'));
+      const month = `${state.calYear}-${pad2(state.calMonth + 1)}-`, dates = datesOf(currentProfile.id);
+      const shown = dates.filter((d, i) => i < 3 || d.startsWith(month)).map(d => getDay(currentProfile.id, d).photos[0]).filter(Boolean);
+      loadPhotoLinks(shown);
+      return;
+    }
+    if (state.screen !== 'entry') return;
+    const date = state.selectedDate;
+    on('entry-back', 'click', () => goTo('home'));
     on('diary-text', 'input', (e) => {
       state.diaryDrafts[date] = e.target.value;
       document.getElementById('diary-count').textContent = `${e.target.value.length} / ${DIARY_MAX_CHARS}`;
     });
     on('diary-save', 'click', () => saveDiary(date));
-    on('diary-today', 'click', () => selectDate(todayStr()));
-    on('cal-prev', 'click', () => { state.calMonth--; if (state.calMonth < 0) { state.calMonth = 11; state.calYear--; } renderApp(); });
-    on('cal-next', 'click', () => { state.calMonth++; if (state.calMonth > 11) { state.calMonth = 0; state.calYear++; } renderApp(); });
-    document.querySelectorAll('.dz-cal-btn').forEach(btn => { if (!btn.disabled) btn.addEventListener('click', () => {
-      const d = btn.getAttribute('data-date');
-      if (getDay(currentProfile.id, d)) { state.memberDayOpen[d] = true; markFeedbackSeen(d); }
-      selectDate(d);
-    }); });
-    document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => selectDate(btn.dataset.edit)));
-    document.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => confirmDeleteDiary(btn.dataset.delete)));
-    document.querySelectorAll('.dz-member details.dz-day').forEach(el => {
-      el.addEventListener('toggle', () => { state.memberDayOpen[el.dataset.dayKey] = el.open; });
-      // Opening a card by hand counts as reading it (the toggle event also fires on first draw, so only clicks count).
-      const sum = el.querySelector('summary');
-      if (sum) sum.addEventListener('click', () => setTimeout(() => { if (el.open) markFeedbackSeen(el.dataset.dayKey); }, 0));
-    });
-    const setAll = (open) => document.querySelectorAll('.dz-member details.dz-day').forEach(el => { el.open = open; state.memberDayOpen[el.dataset.dayKey] = open; if (open) markFeedbackSeen(el.dataset.dayKey); });
-    on('mem-open-all', 'click', () => setAll(true));
-    on('mem-close-all', 'click', () => setAll(false));
-    on('jump-new-fb', 'click', () => {
-      const card = document.querySelector('.dz-m-history details.has-new');
-      if (card) { card.open = true; markFeedbackSeen(card.dataset.dayKey); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-    });
+    on('diary-cancel', 'click', () => { delete state.diaryDrafts[date]; state.editing = false; renderApp(); });
+    on('diary-edit', 'click', () => { state.editing = true; renderApp(); document.getElementById('diary-text').focus(); });
+    on('diary-delete', 'click', () => confirmDeleteDiary(date));
   }
+
+  const on = (id, type, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(type, fn); };
   function bindLeader() {
     document.querySelectorAll('[data-open-request]').forEach(btn => btn.addEventListener('click', () => {
       state.openRequestId = btn.dataset.openRequest;
@@ -2446,9 +2263,7 @@
   }
 
 
-  document.getElementById('back-link').addEventListener('click', showLanding);
-  document.getElementById('auth-back-link').addEventListener('click', showLanding);
-  document.getElementById('account-back-link').addEventListener('click', showLanding);
+  document.getElementById('account-back-link').addEventListener('click', () => showApp(currentProfile.role === 'leader' ? 'leader' : 'member', { screen: 'home' }));
   document.getElementById('cookie-accept').addEventListener('click', () => window.EngKorConsent.accept());
   document.getElementById('cookie-decline').addEventListener('click', () => window.EngKorConsent.decline());
   document.getElementById('cookie-settings-link').addEventListener('click', (e) => { e.preventDefault(); window.EngKorConsent.openSettings(); });
@@ -2458,7 +2273,7 @@
   document.addEventListener('click', (e) => { if (e.target.id === 'ek-modal') closeModal(); });
   updateStartButtonLabel();
   const navLogo = document.getElementById('nav-logo');
-  navLogo.addEventListener('click', showLanding);
+  navLogo.addEventListener('click', () => showLanding());
   navLogo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showLanding(); } });
 
   // ---- image lightbox (click a submitted writing screenshot to zoom in) ----
@@ -2569,7 +2384,7 @@
   // stacks on top of hover lifts and the scroll-reveal transitions instead of
   // fighting their `transform` and `transition` rules.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PRESSABLE = '.btn, button, .dz-cal-btn, .dz-member-chip, .compare-card, .step-card, .trust-card, .price-card, .dz-task-card, .footer-social .icon';
+  const PRESSABLE = '.btn, button, .compare-card, .step-card, .trust-card, .price-card, .footer-social .icon';
   let pressedEl = null, pressAnim = null;
   document.addEventListener('pointerdown', (e) => {
     if (prefersReducedMotion || e.button !== 0) return;
@@ -2628,12 +2443,13 @@
     // routeToUpdatePassword). By the time that queued event lands the hash is
     // empty, which would otherwise match the landing-page branch below and
     // bounce the member off the "set new password" form the instant it renders.
-    if (state.view === 'auth' && (authMode === 'update-password' || authMode === 'reset')) return;
+    if (state.view === 'auth' && ['update-password', 'reset', 'consent'].includes(authMode)) return;
     const hash = window.location.hash;
-    if (hash === '#/login') {
+    if (hash === '#/login' || hash === '#/signup') {
       // Already signed in (Back from the dashboard): the login form has nothing to offer.
       if (currentUser && state.view !== 'auth') { showLanding(); return; }
-      if (state.view !== 'auth') showAuth();
+      const mode = hash === '#/signup' ? 'signup' : 'login';
+      if (state.view !== 'auth' || authMode !== mode) showAuth(mode);
       return;
     }
     // "Getting Started" / "Pricing" from the dashboard or another screen:
@@ -2651,12 +2467,17 @@
       // else: handleSession() opens it once the profile has loaded.
       return;
     }
-    if (hash === '#/dashboard') {
-      if (state.view === 'member' || state.view === 'leader') return;
-      if (currentProfile) showApp(currentProfile.role === 'leader' ? 'leader' : 'member');
+    const route = parseAppRoute(hash);
+    if (route) {
+      if (state.view === 'member' || state.view === 'leader') {
+        if (hash === appHash()) return;
+        if (state.view === 'leader') setRouteHash('#/dashboard');
+        else goTo(route.screen, route.selectedDate);
+      }
+      else if (currentProfile) showApp(currentProfile.role === 'leader' ? 'leader' : 'member', route);
       else if (!currentUser) showAuth();
       // else: session confirmed but the profile row hasn't loaded yet --
-      // handleSession() will route to the dashboard itself once it has.
+      // handleSession() will route there itself once it has.
       return;
     }
     if (hash === '' || hash === '#/') { if (state.view !== 'landing') showLanding(); }
@@ -2680,7 +2501,7 @@
   // so those are left to handleSession()'s own routing once the session check
   // resolves (see routeFromHash's '#/dashboard' and '#/apply' branches, which
   // do run once that happens via a manual hashchange-less path if needed).
-  if (window.location.hash === '#/login') routeFromHash();
+  if (['#/login', '#/signup'].includes(window.location.hash)) routeFromHash();
 
   // Clicking the password-reset email link redirects back here with
   // `type=recovery` in the URL hash and logs the browser into a temporary
@@ -2690,7 +2511,7 @@
   // and cleared the live hash, so checking it here would always find it
   // empty and this recovery link would silently log the member in normally
   // (landing/dashboard) instead of showing the "set new password" form.
-  const isRecoveryLink = initialUrlHash.includes('type=recovery');
+  let isRecoveryLink = initialUrlHash.includes('type=recovery');
   // Recovery links are single-use and can expire (or get silently consumed by
   // an email provider's link-safety prescan before the member ever clicks
   // them) -- Supabase then redirects here with an error in the hash instead
@@ -2703,21 +2524,20 @@
   // the same handful of properties showAuth() would have set, directly, means
   // there's no hash write for anything to race against.
   function routeToUpdatePassword() {
-    state.view = 'auth';
-    landingView.style.display = 'none'; appView.style.display = 'none'; authView.style.display = 'block'; accountView.style.display = 'none';
+    setView('auth');
     window.scrollTo(0, 0);
-    authMode = 'update-password'; authError = null; authMessage = null;
+    authMode = 'update-password';
     renderAuth();
     // Clean the token out of the address bar so a refresh/share doesn't leak it
     // or re-trigger this branch after the password's already been changed.
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
   function routeToExpiredRecoveryLink() {
-    state.view = 'auth';
-    landingView.style.display = 'none'; appView.style.display = 'none'; authView.style.display = 'block'; accountView.style.display = 'none';
+    setView('auth');
     window.scrollTo(0, 0);
-    authMode = 'reset'; authError = "That reset link has expired or was already used. Enter your email and we'll send a new one."; authMessage = null;
+    authMode = 'reset';
     renderAuth();
+    authFail("That reset link has expired or was already used. Enter your email and we'll send a new one.");
     history.replaceState(null, '', window.location.pathname + window.location.search);
   }
 
@@ -2746,7 +2566,7 @@
     handleSession(session);
   });
   sb.auth.onAuthStateChange((event, session) => {
-    if (recoveryError) { routeToExpiredRecoveryLink(); return; }
+    if (recoveryError && event === 'INITIAL_SESSION') { routeToExpiredRecoveryLink(); return; }
     if (event === 'PASSWORD_RECOVERY' || isRecoveryLink) { routeToUpdatePassword(); return; }
     handleSession(session);
   });
