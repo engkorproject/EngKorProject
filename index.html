@@ -119,9 +119,9 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EngKor - 30-day Korean Learning Challenge</title>
+<title>EngKor - Your Korean journal, with real mentor feedback</title>
 
-<meta name="description" content="Native Korean mentors correct your writing and speaking every week. Join EngKor's 30-day challenge and build a daily streak.">
+<meta name="description" content="Write a Korean journal, get a free AI grammar check, and ask a real Korean mentor for detailed feedback. Plus a weekly Korean newsletter.">
 <link rel="canonical" href="https://engkorkorean.com/">
 <link rel="icon" type="image/png" sizes="96x96" href="https://engkorkorean.com/images/favicon-96.png">
 <link rel="apple-touch-icon" href="https://engkorkorean.com/images/apple-touch-icon.png">
@@ -129,12 +129,12 @@
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://engkorkorean.com/">
-<meta property="og:title" content="EngKor - Challenge-based Korean Conversation Community">
-<meta property="og:description" content="Native Korean mentors correct your writing and speaking every week. Join EngKor's 30-day challenge and build a daily streak.">
+<meta property="og:title" content="EngKor - Your Korean journal, with real mentor feedback">
+<meta property="og:description" content="Write a Korean journal, get a free AI grammar check, and ask a real Korean mentor for detailed feedback. Plus a weekly Korean newsletter.">
 
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="EngKor - Challenge-based Korean Conversation Community">
-<meta name="twitter:description" content="Native Korean mentors correct your writing and speaking every week. Join EngKor's 30-day challenge and build a daily streak.">
+<meta name="twitter:title" content="EngKor - Your Korean journal, with real mentor feedback">
+<meta name="twitter:description" content="Write a Korean journal, get a free AI grammar check, and ask a real Korean mentor for detailed feedback. Plus a weekly Korean newsletter.">
 
 
 <script type="application/ld+json">
@@ -143,14 +143,13 @@
   "@type": "Organization",
   "name": "EngKor",
   "url": "https://engkorkorean.com/",
-  "description": "Challenge-based Korean conversation community with weekly correction from real Korean mentors."
+  "description": "Write a Korean journal, get a free AI grammar check, and ask a real Korean mentor for detailed feedback. Plus a weekly Korean newsletter."
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Geist:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700;800&family=Sour+Gummy:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.1/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sn-pro@5.3.0/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/sn-pro@5.3.0/700.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -170,244 +169,29 @@
     --ease-standard: cubic-bezier(0.4,0,0.2,1);
     --ease-enter: cubic-bezier(0.16,1,0.3,1);
     --font-display: "SN Pro", "Pretendard", -apple-system, sans-serif;
-    --font-accent: "Sour Gummy", "Pretendard", -apple-system, sans-serif;
-    --font-logo: "Wanted Sans", "Pretendard", -apple-system, sans-serif;
-    --font-list: "Nunito Sans", "Pretendard", -apple-system, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: "Geist", "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", sans-serif; background: var(--background); color: var(--foreground); line-height: 1.5; overflow-x: hidden; }
   a { text-decoration: none; color: inherit; }
   h1, h2, h3, h4 { font-family: var(--font-display); }
 
-  /* ===== NAV ===== */
-  nav { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; border-bottom: 1px solid var(--hairline); position: sticky; top: 0; background: rgba(255,255,255,0.9); backdrop-filter: blur(6px); z-index: 20; flex-wrap: wrap; gap: 10px; }
-  .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 19px; font-family: var(--font-logo); color: var(--btn-primary); }
-  .logo-icon { object-fit: contain; flex-shrink: 0; }
+  /* ===== top bar ===== */
+  nav { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; padding: 0 40px; border-bottom: 1px solid var(--m-line); background: #FFFFFF; }
+  .logo { display: flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--m-brand); }
+  .logo-icon { flex-shrink: 0; object-fit: contain; }
   #nav-logo { cursor: pointer; transition: opacity 150ms var(--ease-standard); border-radius: 8px; }
   #nav-logo:hover { opacity: 0.75; }
   #nav-logo:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-  .nav-links { display: flex; gap: 26px; font-size: 14px; font-weight: 500; font-family: "Geist", sans-serif; color: var(--muted); }
-  /* Above phone width: equal side columns put the menu at the true page center,
-     however wide the logo or the right-hand buttons are. */
-  @media (min-width: 561px) {
-    nav { display: grid; grid-template-columns: 1fr auto 1fr; }
-    nav > .logo { justify-self: start; }
-    nav > .nav-actions { justify-self: end; }
-  }
-  .nav-links a { position: relative; transition: color 150ms var(--ease-standard); }
-  .nav-links a:hover { color: var(--primary); }
-  .nav-actions { display: flex; gap: 8px; align-items: center; }
-  /* Keep short buttons on one line; only the long Apply label may wrap on phones */
-  .nav-actions .btn-sm { white-space: nowrap; }
-  .nav-actions #nav-apply-btn { white-space: normal; }
+  .nav-links { display: flex; gap: 36px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--m-muted); }
+  .nav-links a:hover { color: var(--m-brand-text); }
+  body:not([data-view="landing"]) .nav-links { display: none; }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
   button, .btn { font-family: inherit; cursor: pointer; border: none; border-radius: 9999px; font-weight: 700; transition: transform 150ms var(--ease-standard), background-color 150ms var(--ease-standard), border-color 150ms var(--ease-standard), color 150ms var(--ease-standard); }
   .btn-sm { padding: 9px 16px; font-size: 12.5px; background: var(--surface); border: 1.5px solid var(--hairline); color: var(--foreground); }
   .btn-sm:hover { border-color: var(--primary); color: var(--primary-hover); }
 
-  /* ===== reveal (the press effect is in the script: "press feedback") ===== */
-
-  .reveal { opacity: 0; transform: translateY(12px); transition: opacity 250ms var(--ease-enter), transform 250ms var(--ease-enter); }
-  .reveal.in-view { opacity: 1; transform: translateY(0); }
-  .compare-grid .reveal:nth-child(1) { transition-delay: 0ms; }
-  .compare-grid .reveal:nth-child(2) { transition-delay: 60ms; }
-  .compare-grid .reveal:nth-child(3) { transition-delay: 120ms; }
-  .compare-grid .reveal:nth-child(4) { transition-delay: 180ms; }
-  .compare-grid .reveal:nth-child(5) { transition-delay: 240ms; }
-  .compare-grid .reveal:nth-child(6) { transition-delay: 300ms; }
-  .steps .reveal:nth-child(1) { transition-delay: 0ms; }
-  .steps .reveal:nth-child(2) { transition-delay: 60ms; }
-  .steps .reveal:nth-child(3) { transition-delay: 120ms; }
-  .steps .reveal:nth-child(4) { transition-delay: 180ms; }
-  .trust-grid .reveal:nth-child(1) { transition-delay: 0ms; }
-  .trust-grid .reveal:nth-child(2) { transition-delay: 60ms; }
-  .trust-grid .reveal:nth-child(3) { transition-delay: 120ms; }
-  .mentor-grid .reveal:nth-child(1) { transition-delay: 0ms; }
-  .mentor-grid .reveal:nth-child(2) { transition-delay: 60ms; }
-  .mentor-grid .reveal:nth-child(3) { transition-delay: 120ms; }
-
-  @keyframes spring-scale { 0% { transform: scale(1); } 55% { transform: scale(1.05); } 100% { transform: scale(1); } }
-  .spring-badge { animation: spring-scale 400ms var(--ease-standard); animation-delay: 300ms; animation-fill-mode: backwards; }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { transition: opacity 150ms linear !important; transform: none !important; }
-    .spring-badge { animation: none !important; }
-  }
-
-  /* ===== LANDING SECTIONS ===== */
-  .hero { display: flex; align-items: center; justify-content: space-between; padding: 56px 40px 80px; max-width: 1280px; margin: 0 auto; gap: 40px; }
-  .hero-text { max-width: 540px; }
-  .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--primary-tint); color: var(--primary-hover); padding: 6px 14px; border-radius: 5px; font-family: "Geist", sans-serif; font-size: 12px; font-weight: 600; margin-bottom: 18px; }
-  .hero h1 { font-size: 41px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-  .hero h1 .accent { color: var(--primary); }
-  .hero p.sub, .hero ul.sub { margin-top: 16px; font-size: 18px; line-height: 1.6; color: var(--muted); max-width: 480px; font-family: "Geist", sans-serif; }
-  .hero ul.sub { padding-left: 20px; }
-  .hero-ctas { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
-  .hero-ctas .btn-primary, .hero-ctas .btn-secondary { font-family: var(--font-accent); font-weight: 600; font-size: 18px; text-transform: uppercase; border-radius: 15px; height: 59px; padding: 0 26px; }
-  .hero-ctas .btn-primary { background: var(--primary); box-shadow: inset 0 -6px 0 0 #CC5500; }
-  .hero-ctas .btn-secondary { background: var(--surface-alt); box-shadow: inset 0 -6px 0 0 rgba(0,0,0,0.25); }
   .btn-primary { background: var(--btn-primary); color: #fff; height: 48px; padding: 0 28px; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; }
   .btn-primary:hover { background: var(--btn-primary-hover); transform: scale(1.02); }
-  .btn-secondary { background: var(--surface-alt); border: none; color: var(--foreground); height: 48px; padding: 0 28px; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; }
-  .btn-secondary:hover { transform: scale(1.02); }
-  .hero-stats { container-type: inline-size; display: flex; flex-wrap: nowrap; gap: 2.2cqw; margin-top: 34px; }
-  .hero-stats .stat { flex: 1 1 0; min-width: 0; display: flex; align-items: flex-start; gap: clamp(5px, 1.5cqw, 10px); }
-  .hero-stats .stat .stat-check { font-family: var(--font-display); font-size: clamp(13px, 7cqw, 36px); line-height: 1.1; font-weight: 700; color: var(--foreground); flex-shrink: 0; }
-  .hero-stats .stat-body { min-width: 0; }
-  .hero-stats .stat b { font-family: var(--font-display); font-size: clamp(13px, 7cqw, 36px); line-height: 1.1; font-weight: 700; color: #CC5500; letter-spacing: -0.01em; display: block; white-space: nowrap; }
-  .hero-stats .stat span { font-size: clamp(9px, 3cqw, 18px); color: var(--muted); font-family: "Geist", sans-serif; display: block; }
-  .hero-visual { container-type: inline-size; width: clamp(320px, 42vw, 606px); flex-shrink: 0; background: var(--surface); border: clamp(2px, 0.66cqw, 4px) solid var(--border-accent); border-radius: clamp(10px, 3.3cqw, 20px); padding: clamp(14px, 3.3cqw, 20px) clamp(16px, 5.28cqw, 32px) clamp(16px, 4.95cqw, 30px); box-shadow: var(--shadow-raised); display: flex; flex-direction: column; gap: clamp(14px, 3.96cqw, 24px); }
-  .hero-visual .visual-head { display: flex; flex-direction: column; gap: clamp(2px, 0.66cqw, 4px); }
-  .hero-visual .visual-head h3 { font-family: var(--font-display); font-size: clamp(18px, 4.29cqw, 26px); font-weight: 700; }
-  .hero-visual .visual-head span { font-size: clamp(11px, 2.23cqw, 13.5px); color: var(--muted); font-family: var(--font-list); }
-  .checkin-label { font-size: clamp(12px, 2.48cqw, 15px); font-weight: 700; font-family: var(--font-list); }
-  .checkin-grid { display: flex; gap: clamp(10px, 2.64cqw, 16px); }
-  .checkin-box { flex: 1; min-width: 0; background: #fff; border: 1px solid var(--hairline); border-radius: clamp(10px, 2.31cqw, 14px); padding: clamp(10px, 2.97cqw, 18px); display: flex; flex-direction: column; gap: clamp(6px, 1.65cqw, 10px); }
-  .checkin-box .box-label { font-size: clamp(11px, 2.31cqw, 14px); font-weight: 700; font-family: "Geist", sans-serif; }
-  .checkin-box .box-placeholder { border: 1px dashed var(--hairline); border-radius: clamp(6px, 1.65cqw, 10px); height: clamp(56px, 14.85cqw, 90px); display: flex; align-items: center; justify-content: center; font-size: clamp(10.5px, 2.15cqw, 13px); color: var(--muted); text-align: center; padding: 0 6px; font-family: var(--font-list); }
-  .checkin-box .rec-btn { background: var(--btn-primary); color: #fff; font-size: clamp(10.5px, 2.15cqw, 13px); font-weight: 700; padding: clamp(7px, 1.65cqw, 10px) clamp(12px, 2.97cqw, 18px); border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-family: var(--font-list); }
-  .checkin-box .or-label { font-size: clamp(10px, 1.98cqw, 12px); color: var(--muted); font-family: "Geist", sans-serif; }
-  .checkin-box .box-placeholder.audio { height: clamp(28px, 7.26cqw, 44px); }
-  .stat-row { display: flex; gap: clamp(10px, 2.64cqw, 16px); }
-  .stat-box { flex: 1; min-width: 0; background: #fff; border-radius: clamp(10px, 2.31cqw, 14px); padding: clamp(10px, 2.97cqw, 18px); display: flex; flex-direction: column; gap: clamp(2px, 0.66cqw, 4px); }
-  .stat-box .big { font-family: "Space Grotesk", sans-serif; font-size: clamp(18px, 4.29cqw, 26px); font-weight: 700; color: var(--btn-primary); }
-  .stat-box .small { font-size: clamp(10px, 2.06cqw, 12.5px); color: var(--muted); font-family: var(--font-list); }
-
-  /* ===== APPLY PROMO BANNER (event-style strip below the hero) ===== */
-  /* Plain positive margins at every width on purpose -- an earlier version used a
-     negative bottom margin tuned to a specific banner height, which broke (hero
-     content overlapping the banner) whenever the banner's text wrapped to an
-     extra line at in-between viewport widths. This way the gap is always safe,
-     regardless of how many lines the banner text takes. */
-  .apply-banner { max-width: 1180px; margin: 30px auto 0; border-radius: 18px; background: linear-gradient(135deg, var(--btn-primary), var(--primary)); color: #fff; padding: 21px 36px; display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; box-shadow: 0 18px 44px -22px rgba(201,106,43,0.5); }
-  .apply-banner h2 { font-family: var(--font-accent); font-size: 22px; font-weight: 700; line-height: 1.3; }
-  .apply-banner p { font-size: 13.5px; margin-top: 6px; color: rgba(255,255,255,0.85); max-width: 460px; }
-  .apply-banner .btn-white { background: #fff; color: var(--btn-primary); height: 46px; padding: 0 26px; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; flex-shrink: 0; }
-  .apply-banner .btn-white:hover { background: #FFF6EF; transform: scale(1.02); }
-  @media (max-width: 900px) { .apply-banner { margin: 24px 24px 0; padding: 26px 24px; } }
-
-  section.block { padding: 88px 40px; max-width: 1180px; margin: 0 auto; }
-  .block.alt-bg { background: var(--surface-alt); box-shadow: 0 0 0 100vmax var(--surface-alt); clip-path: inset(0 -100vmax); }
-  .section-head { text-align: center; max-width: 600px; margin: 0 auto 44px; }
-  .section-head .kicker { display: none; }
-  .section-head h2 { font-size: 40px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
-  .section-head p { color: var(--muted); margin-top: 10px; font-size: 24px; line-height: 1.5; font-weight: 400; font-family: var(--font-display); }
-  .section-head p::before { content: "> "; color: var(--primary); }
-  /* copy line under the pricing subtitle: bolder, no ">" marker */
-  .section-head p.price-tagline { margin-top: 14px; font-size: 22px; font-weight: 700; color: var(--foreground); }
-  .section-head p.price-tagline::before { content: none; }
-  @media (max-width: 520px) { .section-head p.price-tagline { font-size: 17px; } }
-
-  /* .compare-grid stacks each bad/good .compare-pair with a generous gap, so
-     pairs read as clearly separate groups; .compare-pair itself uses a tighter
-     gap internally so its own bad+arrow+good trio reads as one connected unit.
-     This two-level gap is what keeps pairs visually distinct at every width,
-     including mobile where it collapses to a single column (see below). */
-  .compare-grid { display: flex; flex-direction: column; gap: 40px; }
-  .compare-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; }
-  .compare-arrow { width: 36px; height: 36px; border-radius: 50%; background: var(--surface); border: 1.5px solid var(--primary); color: var(--btn-primary); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
-  .compare-card { border-radius: 20px; padding: 24px; border: 1px solid var(--hairline); box-shadow: var(--shadow-soft); }
-  .compare-card.bad { background: var(--surface); box-shadow: inset 0 -8px 0 0 rgba(0,0,0,0.25); }
-  .compare-card.good { background: var(--gold); border-color: var(--hairline); box-shadow: inset 0 -8px 0 0 var(--gold-shadow); }
-  .compare-card h3 { font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.4; letter-spacing: -0.005em; margin-bottom: 14px; }
-  .compare-card.bad h3 { color: var(--foreground); }
-  .compare-card.good h3 { color: var(--foreground); }
-  .compare-item { display: flex; gap: 9px; padding: 8px 0; font-size: 14px; align-items: flex-start; font-family: var(--font-list); }
-  .compare-item .text { flex: 1; line-height: 1.4; }
-  .compare-item .dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
-  .compare-card.bad .dot { background: var(--muted); }
-  .compare-card.good .dot { background: var(--btn-primary-hover); }
-  .compare-item mark { background: none; color: var(--btn-primary); font-weight: 700; }
-  @media (max-width: 900px) { .compare-pair { grid-template-columns: 1fr; gap: 14px; } .compare-arrow { transform: rotate(90deg); margin: 0 auto; } }
-
-  .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
-  .step-card { background: var(--surface); border: 5px solid var(--border-accent); border-radius: 20px; padding: 22px; box-shadow: var(--shadow-subtle); }
-  .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--primary-tint); color: var(--primary-hover); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; margin-bottom: 14px; font-family: "Geist", sans-serif; }
-  .step-card h4 { font-family: var(--font-accent); font-size: 24px; font-weight: 700; margin-bottom: 6px; }
-  .step-card p { font-size: 15px; line-height: 1.55; color: var(--muted); font-family: "Geist", sans-serif; }
-
-  #pricing { position: relative; }
-  .price-card-wrap { position: relative; max-width: 1180px; margin: 0 auto; }
-  .pricing-mascot { position: absolute; left: -30px; bottom: 0; width: 440px; height: 340px; object-fit: cover; object-position: top; pointer-events: none; z-index: 0; }
-  .price-card { max-width: 420px; margin: 0 auto; background: #fff; border: 4px solid var(--border-accent); border-radius: 20px; padding: 32px; text-align: center; position: relative; z-index: 1; box-shadow: var(--shadow-raised); }
-  .price-card .badge { background: var(--primary-tint); color: var(--btn-primary); font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 9999px; font-family: "Geist", sans-serif; }
-  .price-card > div:not(.badge):not(.amount):not(.price-note) { font-family: var(--font-logo); font-size: 20px; font-weight: 600; }
-  .price-card .amount { font-family: var(--font-logo); font-size: 36px; font-weight: 800; margin: 16px 0 2px; }
-  .price-card .amount span { font-family: "Geist", sans-serif; font-size: 13px; font-weight: 400; color: var(--muted); }
-  .price-card .strike { font-family: "Geist", sans-serif; color: var(--muted); text-decoration: line-through; font-size: 13px; font-weight: 500; }
-  .price-card .price-note { font-size: 14px; color: var(--muted); margin-bottom: 4px; font-family: "Geist", sans-serif; }
-  .price-list { text-align: left; margin: 20px 0; }
-  .price-list .item { display: flex; gap: 9px; padding: 7px 0; font-size: 14px; font-family: "Geist", sans-serif; }
-  #checkout-btn { font-family: var(--font-accent); font-weight: 600; text-transform: uppercase; box-shadow: var(--shadow-subtle); }
-  .consent-note { font-size: 12px; line-height: 1.5; color: var(--muted); margin-top: 12px; text-align: center; font-family: "Geist", sans-serif; }
-  .consent-note a { color: var(--btn-primary); text-decoration: underline; }
-  /* "Try 1 day free" links: only shown to people who haven't joined before */
-  .trial-link { display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 700; color: var(--btn-primary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; }
-  .price-card .trial-link { display: block; width: 100%; text-align: center; margin-top: 12px; font-size: 14px; }
-  .trial-link[hidden], .price-card .trial-link[hidden] { display: none; }
-  /* Paid challenges are closed in the EU/UK for now (see PAYMENT_BLOCKED_REGIONS) */
-  .region-note { font-size: 12px; line-height: 1.5; color: var(--muted); margin: 12px 0 0; text-align: center; font-family: "Geist", sans-serif; }
-  .region-box { max-width: 420px; margin: 0 auto 18px; padding: 14px 16px; border-radius: 14px; background: var(--primary-tint); color: var(--foreground); font-size: 14px; line-height: 1.55; text-align: center; position: relative; z-index: 1; font-family: "Geist", sans-serif; }
-  .region-box[hidden] { display: none; }
-  .region-box a { color: var(--btn-primary); font-weight: 700; text-decoration: underline; }
-  .price-list .item::before { content: "✓"; color: var(--primary); font-weight: 800; }
-
-  .trust-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
-  .trust-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; padding: 22px; box-shadow: var(--shadow-soft); }
-  .trust-card .quote { font-size: 13.5px; line-height: 1.55; margin-bottom: 14px; }
-  .trust-person { display: flex; align-items: center; gap: 9px; }
-  .trust-person .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--surface-alt); border: 1px solid var(--hairline); }
-  .trust-person .name { font-size: 12.5px; font-weight: 700; }
-  .trust-person .role { font-size: 10.5px; color: var(--muted); }
-
-  /* a bit wider than the other sections so each mentor card has more room */
-  section.block#mentors { max-width: 1320px; }
-  /* the subtitle fits on one line on wide screens (the shared heading is capped at 600px) */
-  section.block#mentors .section-head { max-width: 960px; }
-  @media (min-width: 521px) and (max-width: 760px) { section.block#mentors .section-head p { font-size: min(24px, calc((100vw - 60px) / 25.8)); } }
-  .mentor-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
-  .mentor-card { background: var(--surface); border: 5px solid var(--border-accent); border-radius: 20px; padding: 24px; box-shadow: var(--shadow-subtle); }
-  .mentor-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-  .mentor-avatar { flex: 0 0 auto; width: 112px; height: auto; display: block; }
-  .mentor-card h3 { font-family: var(--font-accent); font-size: 26px; font-weight: 700; margin: 0; }
-  .mentor-card h3 span { color: var(--muted); font-size: 18px; font-weight: 600; margin-left: 4px; }
-  .mentor-card ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
-  .mentor-card li { display: flex; gap: 8px; font-size: 15px; line-height: 1.55; color: var(--muted); font-family: "Geist", sans-serif; }
-  .mentor-card li::before { content: "✓"; color: var(--primary); font-weight: 800; }
-  .mentor-card .mentor-strength { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--hairline); font-size: 16px; line-height: 1.55; font-weight: 600; color: var(--foreground); font-family: "Geist", sans-serif; }
-
-  .cta-band { background: var(--surface); box-shadow: 0 0 0 100vmax var(--surface); clip-path: inset(0 -100vmax); text-align: center; max-width: 1180px; margin: 0 auto; padding: 70px 40px; }
-  .cta-band h2 { font-family: var(--font-display); font-size: 40px; font-weight: 700; }
-  .cta-band p { color: var(--muted); margin-top: 10px; font-size: 18px; line-height: 1.6; font-family: "Geist", sans-serif; }
-  .cta-band .hero-ctas { justify-content: center; margin-top: 22px; }
-  /* A peek into the Discord: as wide as the heading above, fully visible, with a
-     soft shadow that pools under the bottom edge (like a card resting on the page).
-     Lifts on hover since it's a link. */
-  .discord-peek { position: relative; display: block; max-width: 650px; margin: 40px auto 0; aspect-ratio: 16 / 8.5; border-radius: 20px; overflow: hidden;
-    border: 1px solid rgba(46,46,46,0.06);
-    box-shadow: 0 22px 40px -26px rgba(87,58,40,0.30), 0 8px 18px -12px rgba(87,58,40,0.12);
-    transition: opacity 250ms var(--ease-enter), transform 220ms var(--ease-standard), box-shadow 220ms var(--ease-standard); }
-  .discord-peek img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform 400ms var(--ease-standard); }
-  .discord-peek-tag { position: absolute; top: 14px; right: 14px; z-index: 1; padding: 7px 13px; border-radius: 9999px; background: rgba(255,255,255,0.92);
-    color: var(--foreground); font-size: 13px; font-weight: 700; box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    opacity: 0; transform: translateY(-4px); transition: opacity 200ms var(--ease-standard), transform 200ms var(--ease-standard); }
-  .discord-peek.in-view:hover, .discord-peek.in-view:focus-visible { transform: translateY(-4px);
-    box-shadow: 0 30px 48px -28px rgba(87,58,40,0.34), 0 10px 22px -14px rgba(87,58,40,0.14); }
-  .discord-peek:hover img, .discord-peek:focus-visible img { transform: scale(1.02); }
-  .discord-peek:hover .discord-peek-tag, .discord-peek:focus-visible .discord-peek-tag { opacity: 1; transform: translateY(0); }
-  .discord-peek:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { .discord-peek img, .discord-peek-tag { transition: none; } .discord-peek:hover img { transform: none; } }
-
-  footer { padding: 0; border-top: 1px solid var(--hairline); }
-  .footer-inner { max-width: 1180px; margin: 0 auto; padding: 30px 40px; box-sizing: content-box; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
-  .footer-links { display: flex; gap: 22px; font-size: 12.5px; color: var(--muted); }
-  .footer-links a { transition: color 150ms var(--ease-standard); }
-  .footer-links a:hover { color: var(--primary); }
-  .footer-social { display: flex; gap: 12px; }
-  .footer-social .icon { width: 32px; height: 32px; border-radius: 50%; background: var(--surface); border: 1px solid var(--hairline); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted); }
-  .footer-social .icon:hover, .footer-social .icon:focus-visible { color: var(--primary); border-color: var(--primary); }
-  .footer-social .icon:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .footer-social svg { display: block; }
-  .footer-business { border-top: 1px solid var(--hairline); padding: 22px 40px 34px; }
 
   /* ===== cookie banner (EEA / UK / CH) ===== */
   .cookie-banner { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); width: calc(100% - 32px); max-width: 980px; z-index: 900;
@@ -448,103 +232,7 @@
     .cookie-btn { height: 42px; }
   }
   @media (prefers-reduced-motion: reduce) { .cookie-banner { animation: none; } }
-  .footer-business .footer-business-inner { max-width: 1180px; margin: 0 auto; }
-  .footer-business p { font-size: 12px; color: var(--muted); line-height: 1.7; font-family: "Geist", sans-serif; }
-  .footer-business .copyright { font-size: 11px; margin-top: 8px; }
-
-  @media (max-width: 900px) {
-    /* Leave room under the sticky nav when a Getting Started / Pricing link scrolls here. */
-    #how, #pricing { scroll-margin-top: 32px; }
-    .hero { flex-direction: column; padding: 56px 24px 48px; }
-    .hero-visual { width: 100%; max-width: none; }
-    .steps, .trust-grid, .mentor-grid { grid-template-columns: 1fr; }
-    section.block { padding: 56px 24px; }
-    .cta-band { padding: 44px 24px; }
-  }
-
-  /* ===== TABLET (bigger mascot, centered in the left gutter beside the card) ===== */
-  @media (min-width: 561px) and (max-width: 900px) {
-    .pricing-mascot { left: -50px; width: 300px; height: 232px; }
-  }
-
-  /* ===== MOBILE (phones) ===== */
-  @media (max-width: 560px) {
-    #pricing .section-head { margin-bottom: 12px; }
-    .pricing-mascot { position: static; display: block; width: 280px; height: 224px; margin: -50px auto -30px; }
-    nav { padding: 12px 20px; gap: 8px; }
-    .nav-links { display: none; }
-    .nav-actions .btn-sm { padding: 8px 12px; font-size: 11.5px; }
-    .apply-banner { margin: 20px 20px 0; padding: 18px; flex-direction: column; align-items: flex-start; text-align: left; }
-    .apply-banner h2 { font-size: 19px; }
-    .apply-banner .btn-white { width: 100%; justify-content: center; }
-    .hero { padding: 44px 20px 36px; gap: 28px; }
-    .hero-tag { font-size: 11px; padding: 5px 12px; }
-    .hero h1 { font-size: 25px; }
-    .hero p.sub, .hero ul.sub { font-size: 15px; line-height: 1.55; }
-    .hero-ctas .btn { width: 100%; }
-    .hero-ctas { flex-direction: column; }
-
-    /* dashboard preview card: fixed, comfortably small sizing instead of
-       scaling to fill the column: keeps visible side margin on phones */
-    .hero-visual { padding: 18px 20px 22px; gap: 16px; }
-    .hero-visual .visual-head h3 { font-size: 19px; }
-    .hero-visual .visual-head span { font-size: 11.5px; }
-    .checkin-label { font-size: 12.5px; }
-    .checkin-grid { gap: 10px; }
-    .checkin-box { padding: 12px; gap: 7px; }
-    .checkin-box .box-label { font-size: 11.5px; }
-    .checkin-box .box-placeholder { height: 52px; font-size: 10.5px; }
-    .checkin-box .rec-btn { font-size: 10.5px; padding: 7px 12px; }
-    .checkin-box .or-label { font-size: 10px; }
-    .checkin-box .box-placeholder.audio { height: 30px; }
-    .stat-row { gap: 10px; }
-    .stat-box { padding: 12px; gap: 3px; }
-    .stat-box .big { font-size: 19px; }
-    .stat-box .small { font-size: 10.5px; }
-
-    .hero-stats { gap: 14px; margin-top: 22px; }
-    .hero-stats .stat b { font-size: 19px; }
-    .hero-stats .stat .stat-check { font-size: 19px; }
-    .hero-stats .stat span { font-size: 11px; }
-
-    section.block { padding: 44px 20px; }
-    .section-head h2 { font-size: 24px; }
-    .section-head p { font-size: 14px; }
-    .compare-grid { gap: 32px; }
-    .compare-pair { gap: 10px; position: relative; }
-    .compare-pair:not(:first-child)::before { content: ""; position: absolute; top: -16px; left: 10%; right: 10%; height: 1px; background: var(--hairline); }
-    .compare-card { padding: 16px; }
-    .compare-card h3 { font-size: 17px; }
-    .compare-item { font-size: 13px; }
-    .steps { gap: 14px; }
-    .step-card { padding: 16px; border-width: 3px; }
-    .step-card h4 { font-size: 19px; }
-    .step-card p { font-size: 13.5px; }
-    .price-card { padding: 22px 18px; max-width: 100%; }
-    .cta-band { padding: 36px 20px; }
-    .cta-band h2 { font-size: 23px; }
-    /* Phones: show the conversation side, where the Korean expression is. */
-    .discord-peek { margin-top: 30px; aspect-ratio: 1 / 1; border-radius: 16px; }
-    .discord-peek img { object-position: 64% top; }
-    .cta-band p { font-size: 15px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; text-align: left; padding: 26px 20px; }
-    .footer-links { gap: 14px; flex-wrap: wrap; }
-    .footer-business { padding: 20px 20px 28px; }
-  }
-
   /* ===== AUTH (login / signup) ===== */
-  /* ===== account menu (avatar in nav) ===== */
-  .nav-avatar-wrap { position: relative; }
-  .nav-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--primary-tint); color: var(--btn-primary); border: 1.5px solid var(--hairline); font-family: var(--font-display); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; padding: 0; }
-  .nav-avatar:hover, .nav-avatar[aria-expanded="true"] { border-color: var(--border-accent); }
-  .nav-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 230px; max-width: 280px; background: var(--canvas); border: 1px solid var(--hairline); border-radius: 14px; box-shadow: var(--shadow-raised); padding: 6px; z-index: 30; text-align: left; }
-  .nav-menu[hidden] { display: none; }
-  .nav-menu-head { padding: 10px 12px 12px; border-bottom: 1px solid var(--hairline); margin-bottom: 4px; }
-  .nav-menu-head b { display: block; font-family: var(--font-display); font-size: 15px; }
-  .nav-menu-head span { display: block; font-size: 12.5px; color: var(--muted); word-break: break-all; }
-  .nav-menu button { display: block; width: 100%; text-align: left; background: none; border-radius: 8px; padding: 9px 12px; font-size: 13.5px; font-weight: 600; color: var(--foreground); }
-  .nav-menu button:hover { background: var(--surface); }
-
   /* ===== MY ACCOUNT VIEW ===== */
   #account-view { display: none; padding: 48px 20px 80px; }
   .account-page { max-width: 640px; margin: 0 auto; }
@@ -554,7 +242,7 @@
   .account-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
   .account-rows > div { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; padding: 10px 0; border-top: 1px solid var(--hairline); }
   .account-rows > div:first-child { border-top: none; padding-top: 0; }
-  .account-rows dt { color: var(--muted); font-family: var(--font-list); }
+  .account-rows dt { color: var(--muted); }
   .account-rows dd { font-weight: 600; text-align: right; word-break: break-all; }
   .account-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
   .account-status b { font-family: var(--font-display); font-size: 15px; }
@@ -690,9 +378,9 @@
     .mr textarea { font-size: 16px; }
     .mr-send .mr-btn { width: 100%; }
   }
-  /* ===== new design (Figma "UI Design v1"): every screen except the home page ===== */
+  /* ===== new design (Figma "UI Design v1") ===== */
   :root { --m-brand: #B85A1F; --m-brand-text: #A34C14; --m-tint: #FDF3EA; --m-tint-strong: #FBE3D0; --m-ink: #1F1D1A; --m-muted: #5F594F; --m-faint: #757066; --m-line: #EBE6DF; --m-canvas: #FAF8F5; --m-green: #2F7A57; --m-green-tint: #EAF4EE; --m-danger: #C0392B; }
-  body:not([data-view="landing"]) { background: var(--m-canvas); color: var(--m-ink); font-family: "Geist", "Noto Sans KR", "Pretendard", -apple-system, sans-serif; font-size: 14px; line-height: 22px; }
+  body { background: var(--m-canvas); color: var(--m-ink); font-family: "Geist", "Noto Sans KR", "Pretendard", -apple-system, sans-serif; font-size: 14px; line-height: 22px; }
   .ic { flex: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .ui-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-ink); font-size: 14px; line-height: 20px; font-weight: 500; }
   .ui-btn:hover { background: var(--m-canvas); }
@@ -707,11 +395,6 @@
   .ui-btn:focus-visible, .ui-link:focus-visible, .top-link:focus-visible, .home button:focus-visible, .tabs button:focus-visible { outline: 2px solid var(--m-brand); outline-offset: 2px; }
 
   /* top bar */
-  body:not([data-view="landing"]) nav { display: flex; flex-wrap: nowrap; height: 68px; padding: 0 40px; background: #FFFFFF; border-color: var(--m-line); backdrop-filter: none; }
-  body:not([data-view="landing"]) .nav-links { display: none; }
-  body:not([data-view="landing"]) .logo { gap: 6px; font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 700; color: var(--m-brand); }
-  body:not([data-view="landing"]) .logo-icon { width: 32px; height: 32px; }
-  body:not([data-view="landing"]) .nav-actions { gap: 12px; }
   .top-link { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 8px; border-radius: 10px; background: none; color: var(--m-muted); font-size: 13px; line-height: 18px; font-weight: 500; white-space: nowrap; }
   .top-link:hover { background: var(--m-canvas); }
   .top-link .ic, .top-pill .ic { font-size: 16px; }
@@ -874,11 +557,11 @@
   .tabs button .ic { font-size: 20px; }
   .tabs button[aria-current="page"] { background: rgba(255,255,255,0.92); color: var(--m-brand-text); box-shadow: 0 2px 8px rgba(77,41,15,0.10); }
   .tabs button[aria-current="page"] .ic { color: var(--m-brand); }
-  body:has(.tabs) .dz-toast { bottom: 104px; }
+  body:not([data-view="landing"]):has(.tabs) .dz-toast { bottom: 104px; }
   .only-s { display: none; }
   @media (max-width: 640px) {
-    body:not([data-view="landing"]) nav { height: 60px; padding: 0 12px 0 20px; }
-    body:not([data-view="landing"]) .nav-actions { gap: 4px; }
+    nav { height: 60px; padding: 0 12px 0 20px; }
+    .nav-actions { gap: 4px; }
     .only-l { display: none; }
     .only-s { display: inline; }
     .top-link { min-width: 40px; min-height: 40px; justify-content: center; }
@@ -919,6 +602,170 @@
     .ask-part textarea { font-size: 16px; }
   }
 
+  /* ===== home page (Figma 01) ===== */
+  body[data-view="landing"] { background: #FFFFFF; }
+  body[data-view="landing"] nav { height: 76px; }
+  body[data-view="landing"] nav, .ld, footer { padding-left: max(40px, calc((100% - 1200px) / 2)); padding-right: max(40px, calc((100% - 1200px) / 2)); }
+  .ld { padding-top: 104px; padding-bottom: 104px; scroll-margin-top: 40px; font-size: 14px; line-height: 22px; }
+  .ld.tinted { background: var(--m-canvas); }
+  .ld h2:not(.shot *) { font-size: 36px; line-height: 44px; font-weight: 700; }
+  .ld h3:not(.shot *) { font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .ld a.ui-btn { text-align: center; }
+  .ld .ui-btn.big { width: auto; padding: 0 24px; }
+  .ld ul, .ld ol { list-style: none; }
+  .ld hr { border: 0; border-top: 1px solid var(--m-line); }
+  .lead, .ld-head p { font-size: 16px; line-height: 26px; color: var(--m-muted); }
+  .ld-head h2 + p { margin-top: 12px; }
+  .ld-row { display: flex; align-items: center; justify-content: space-between; gap: 64px; }
+  .ld-row > * { min-width: 0; }
+  .ld-copy { flex: 1 1 576px; display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
+  .checks { display: flex; flex-direction: column; gap: 10px; }
+  .checks li { position: relative; padding-left: 26px; }
+  .checks li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B85A1F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+  .checks li.no { color: var(--m-muted); }
+  .checks li.no::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23757066' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E"); }
+
+  .ld.hero { padding-top: 72px; display: flex; flex-direction: column; gap: 56px; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .hero-copy h1 { font-size: 52px; line-height: 60px; font-weight: 700; }
+  .hero-ctas { display: flex; gap: 12px; margin-top: 8px; }
+  .panel, .preview { background: linear-gradient(135deg, #FDF1E7, #F9CAA3); border-radius: 28px; }
+  /* The preview is laid out at 1200px and shrunk to the space there is (fitPreview) */
+  .preview-fit { overflow: hidden; border-radius: 28px; }
+  .preview { position: relative; width: 1200px; height: 914px; padding: 36px; display: flex; gap: 20px; text-align: left; pointer-events: none; user-select: none; }
+  .preview-side { display: flex; flex-direction: column; gap: 20px; }
+  .shot { position: relative; overflow: hidden; border-radius: 12px; background: var(--m-canvas); box-shadow: 0 10px 30px rgba(77,41,15,0.12); }
+  .shot > div { width: 1000px; }
+  .shot.cal { width: 657px; height: 842px; }
+  .shot.cal > div { zoom: 0.657; }
+  .shot.write { width: 451px; height: 419px; }
+  .shot.write > div { zoom: 0.451; }
+  .shot.reply { width: 451px; height: 403px; background: #FFFFFF; }
+  .shot.reply > div { width: 920px; zoom: 0.49; }
+  .shot .shot-bar { display: flex; align-items: center; justify-content: space-between; height: 68px; padding: 0 40px; border-bottom: 1px solid var(--m-line); background: #FFFFFF; }
+  .shot .shot-bar > span { display: flex; align-items: center; gap: 12px; }
+  .shot .tabs { position: absolute; }
+  .shot .home-card.state { border: 0; border-radius: 0; }
+
+  .panel { flex: 0 1 560px; display: flex; align-items: center; justify-content: center; align-self: stretch; min-height: 480px; padding: 20px; }
+  .float-card { background: #FFFFFF; border-radius: 20px; box-shadow: 0 12px 32px rgba(77,41,15,0.10); }
+  .sample { width: 440px; max-width: 100%; display: flex; flex-direction: column; gap: 18px; padding: 28px; }
+  .sample-who { display: flex; align-items: center; gap: 12px; }
+  .sample-who img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background: var(--m-tint); }
+  .sample-who b { display: block; line-height: 20px; font-weight: 500; }
+  .sample-who span:not([lang]), .sample .why { font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .sample .ko { font-size: 16px; line-height: 24px; }
+  .sample .why { margin-top: 4px; }
+  .sample del { color: var(--m-faint); }
+  .sample ins { font-weight: 700; color: var(--m-brand-text); text-underline-offset: 3px; }
+  .two-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+  .info-card { padding: 22px; border: 1px solid var(--m-line); border-radius: 16px; background: #FFFFFF; }
+  .info-card h3, .plan h3 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .ld .info-card h3 { margin-bottom: 16px; }
+  .info-card.paid, .plan.paid { border-color: var(--m-brand); }
+  .ld .tag { font-weight: 500; }
+  .issue { width: 420px; max-width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 20px; }
+  .issue-cover { height: 180px; display: grid; place-items: center; border-radius: 14px; background: var(--m-tint-strong); color: var(--m-brand); font-size: 64px; line-height: 1; font-weight: 700; }
+  .issue small { font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-brand-text); }
+  .ld .issue h3:not(.shot *), .ld .mentor-card h3:not(.shot *) { font-family: var(--font-display); font-size: 20px; line-height: 28px; font-weight: 700; }
+  .issue p { color: var(--m-muted); }
+
+  .ld.how { padding-top: 96px; padding-bottom: 96px; }
+  .steps { flex: 0 1 836px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps li { position: relative; padding: 24px; border: 1px solid var(--m-line); border-radius: 16px; background: #FFFFFF; }
+  .steps .no { width: 36px; height: 36px; display: grid; place-items: center; margin-bottom: 16px; border-radius: 10px; background: var(--m-tint-strong); color: var(--m-brand-text); font-weight: 500; }
+  .steps .tag { position: absolute; top: 30px; right: 24px; }
+  .steps p { margin-top: 6px; color: var(--m-muted); }
+  .mentors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; }
+  .mentor-card { display: flex; flex-direction: column; gap: 18px; padding: 20px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; }
+  .mentor-card img { width: 100%; height: 180px; padding-top: 12px; object-fit: contain; object-position: bottom; border-radius: 12px; background: var(--m-tint); }
+  .mentor-card .strength { margin-top: auto; padding: 14px 16px; border-radius: 12px; background: var(--m-tint); color: var(--m-brand-text); line-height: 20px; font-weight: 500; }
+
+  #pricing .ld-copy, #faq .ld-copy { flex: 0 1 320px; gap: 20px; }
+  #pricing .ld-row { align-items: stretch; }
+  .plans { flex: 0 1 816px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .plan { display: flex; flex-direction: column; gap: 20px; padding: 28px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; }
+  .plan.paid { box-shadow: 0 12px 32px rgba(77,41,15,0.10); }
+  .plan .ui-btn { margin-top: auto; }
+  .price { color: var(--m-muted); }
+  .price b { margin-right: 2px; font-family: var(--font-display); font-size: 36px; line-height: 44px; color: var(--m-ink); }
+  .go-paid { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 48px; text-align: center; color: var(--m-muted); }
+  .ld .go-paid .ui-btn { width: 360px; max-width: 100%; }
+  #faq .ld-row { align-items: flex-start; }
+  .faqs { flex: 0 1 816px; display: flex; flex-direction: column; gap: 12px; }
+  .faqs details { border: 1px solid var(--m-line); border-radius: 16px; background: #FFFFFF; }
+  .faqs summary { position: relative; padding: 20px 58px 20px 24px; border-radius: 16px; font-size: 16px; line-height: 24px; font-weight: 600; cursor: pointer; list-style: none; }
+  .faqs summary::-webkit-details-marker { display: none; }
+  .faqs summary::before, .faqs summary::after { content: ""; position: absolute; right: 26px; top: 31px; width: 14px; height: 2px; border-radius: 1px; background: var(--m-muted); }
+  .faqs details:not([open]) summary::after { transform: rotate(90deg); }
+  .faqs details p { margin-top: -10px; padding: 0 24px 20px; color: var(--m-muted); }
+  .faqs summary:focus-visible, .nav-links a:focus-visible, footer a:focus-visible { outline: 2px solid var(--m-brand); outline-offset: 2px; }
+
+  .ld.final { padding-top: 88px; padding-bottom: 88px; background: var(--m-tint-strong); }
+  .final-copy { display: flex; align-items: center; gap: 28px; }
+  .final-copy img { flex: none; object-fit: contain; }
+  .final-copy .lead { margin: 20px 0; }
+  .discord { flex: 0 0 420px; display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+  .discord h3 + p { margin-top: 4px; color: var(--m-muted); }
+  .discord img { width: 100%; height: 200px; object-fit: cover; object-position: right; border-radius: 12px; }
+
+  footer { padding-top: 48px; padding-bottom: 48px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--m-muted); }
+  .footer-links a:hover { color: var(--m-brand-text); }
+  .footer-business { display: flex; flex-direction: column; gap: 4px; margin-top: 28px; font-size: 13px; line-height: 19px; color: var(--m-faint); overflow-wrap: anywhere; }
+
+  /* The menu folds into a button before the links run out of room */
+  #nav-menu { display: none; width: 44px; height: 44px; place-items: center; border-radius: 10px; background: none; color: var(--m-ink); font-size: 20px; }
+  .nav-links button { display: none; }
+  @media (max-width: 860px) {
+    #nav-menu { display: grid; }
+    body[data-view="landing"] .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; padding: 8px 20px 16px; border-bottom: 1px solid var(--m-line); background: #FFFFFF; box-shadow: 0 12px 24px rgba(77,41,15,0.08); }
+    body[data-view="landing"] nav.open .nav-links { display: flex; }
+    .nav-links a { padding: 12px 0; font-size: 16px; line-height: 24px; }
+  }
+  @media (max-width: 1060px) {
+    .ld-row { flex-direction: column; align-items: stretch; gap: 32px; }
+    .ld-copy, #pricing .ld-copy, #faq .ld-copy, .panel, .steps, .plans, .faqs, .discord { flex: none; }
+    .ld-row:not(.copy-first) > .panel { order: 1; }
+    .panel { min-height: 0; padding: 40px 20px; }
+    .mentors { grid-template-columns: 1fr; }
+    .discord { width: 100%; max-width: 480px; }
+  }
+  @media (max-width: 640px) {
+    body[data-view="landing"] nav { height: 60px; padding: 0 12px 0 20px; }
+    .nav-links button { display: block; padding: 12px 0; border-radius: 0; background: none; color: var(--m-brand-text); font-size: 16px; line-height: 24px; font-weight: 500; text-align: left; }
+    .ld, .ld.how, .ld.final { padding: 56px 20px; }
+    footer { padding: 56px 20px; }
+    .ld h2:not(.shot *) { font-size: 28px; line-height: 36px; }
+    .ld.hero { padding-top: 40px; gap: 28px; }
+    .hero-copy { align-items: stretch; text-align: left; }
+    .hero-copy h1 { font-size: 36px; line-height: 42px; }
+    .hero-ctas { flex-direction: column; gap: 10px; }
+    .ld .ui-btn.big, .ld .go-paid .ui-btn { width: 100%; }
+    .two-cards, .steps, .plans { grid-template-columns: 1fr; gap: 12px; }
+    .mentors { gap: 12px; }
+    .panel { padding: 20px; }
+    .sample { padding: 20px; }
+    .steps li { padding: 24px 20px; }
+    .plan { padding: 20px; }
+    .price b { font-size: 28px; line-height: 36px; }
+    .faqs summary { padding-left: 20px; }
+    .faqs details p { padding: 0 20px 20px; }
+    .final-copy { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .final-copy img { width: 132px; height: 132px; }
+    .final-copy .lead { margin: 16px 0; }
+    .footer-top { flex-direction: column; align-items: flex-start; }
+    .footer-links { gap: 12px 20px; }
+    /* Phones: the first two screens side by side, running off the edge */
+    .preview-fit { border-radius: 24px; }
+    .preview { width: 100%; height: 600px; padding: 24px 0 0 20px; gap: 14px; }
+    .shot.cal, .shot.write { flex: none; width: 272px; height: 576px; border-radius: 16px 16px 0 0; }
+    .shot.cal > div, .shot.write > div { width: 390px; zoom: 0.697; }
+    .shot .shot-bar { height: 60px; padding: 0 12px 0 20px; }
+    .preview-side { display: contents; }
+    .shot.reply { display: none; }
+  }
 </style>
 </head>
 <body data-view="landing">
@@ -926,243 +773,182 @@
 <!-- ============ NAV ============ -->
 <nav>
   <div class="logo" id="nav-logo" role="link" tabindex="0" aria-label="EngKor home">
-    <img class="logo-icon" src="images/mascot.png" alt="" width="28" height="28">
+    <img class="logo-icon" src="images/icon-192.png" alt="" width="32" height="32">
     EngKor
   </div>
-  <div class="nav-links">
-    <a href="#how">Getting Started</a>
+  <div class="nav-links" id="nav-links">
+    <a href="#how">How to use</a>
+    <a href="#mentors">Mentors</a>
     <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://discord.gg/bj9w884Epk" target="_blank" rel="noopener noreferrer">Discord</a>
   </div>
   <div class="nav-actions" id="nav-actions" data-clarity-mask="true"></div>
 </nav>
 
-<!-- ============ LANDING VIEW ============ -->
+<!-- ============ LANDING VIEW (Figma 01) ============ -->
 <div id="landing-view">
 
-  <div class="apply-banner">
-    <div>
-      <h2>✍️ Apply for Your <span id="apply-banner-month">1-Month</span> Challenge!</h2>
-      <p>Native Korean mentors review your Speaking + Writing every week.</p>
-    </div>
-    <a class="btn btn-white" href="#" id="apply-btn-banner">Apply Now →</a>
-  </div>
-
-  <section class="hero">
-    <div class="hero-text">
-      <div class="hero-tag">🔥 30-Day Korean Learning Challenge Platform</div>
-      <h1>Want to level up your Korean? Tired of studying with <span class="accent">AI</span>?</h1>
-      <ul class="sub">
-        <li>30-day Korean challenge (writing + speaking) with REAL feedback from native Korean mentors!</li>
-        <li>Access to a free Discord community with channels featuring Q&amp;A, conversations, daily expressions, and much more!</li>
-      </ul>
+  <section class="ld hero">
+    <div class="hero-copy">
+      <h1>Your next Korean journal, <br class="only-l">the one you'll actually keep</h1>
+      <p class="lead">AI grammar check + Real Korean mentor notes + Weekly Korean newsletter</p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#" id="apply-btn-hero">Start Challenge →</a>
-        <a class="btn btn-secondary" href="https://discord.gg/bj9w884Epk" target="_blank" rel="noopener noreferrer">Join for Free</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-check" aria-hidden="true">✔</span><div class="stat-body"><b>Weekly</b><span>guaranteed correction</span></div></div>
-        <div class="stat"><span class="stat-check" aria-hidden="true">✔</span><div class="stat-body"><b>100%</b><span>real human feedback</span></div></div>
-        <div class="stat"><span class="stat-check" aria-hidden="true">✔</span><div class="stat-body"><b>Small</b><span>1:1 feedback for you</span></div></div>
+        <button type="button" class="ui-btn primary big" data-start="Start for free">Start for free</button>
+        <a class="ui-btn big" href="#how">See how it works</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="visual-head"><h3>Welcome back, Jacob!</h3><span>Saturday, September 12</span></div>
-      <div class="checkin-label">Today's Check-in</div>
-      <div class="checkin-grid">
-        <div class="checkin-box">
-          <div class="box-label">Writing</div>
-          <div class="box-placeholder">Click to select a screenshot</div>
-        </div>
-        <div class="checkin-box">
-          <div class="box-label">Speaking</div>
-          <div class="rec-btn">Start recording</div>
-          <div class="or-label">or</div>
-          <div class="box-placeholder audio">Select an audio file (10MB max)</div>
-        </div>
-      </div>
-      <div class="stat-row">
-        <div class="stat-box"><div class="big">25</div><div class="small">Day streak</div></div>
-        <div class="stat-box"><div class="big">98%</div><div class="small">Completion rate</div></div>
-      </div>
-    </div>
+    <!-- Filled by drawPreview() with the app's own screens and sample entries -->
+    <div class="preview-fit"><div class="preview" id="preview" role="img" aria-label="Preview of EngKor: the journal calendar, writing an entry, and mentor feedback"></div></div>
   </section>
 
-  <section class="block alt-bg">
-    <div class="section-head">
-      <div class="kicker">Why EngKor</div>
-      <h2>Why Choose EngKor?</h2>
-      <p>See how EngKor fills the gap that other options cannot!</p>
-    </div>
-    <div class="compare-grid">
-      <div class="compare-pair">
-        <div class="compare-card bad reveal">
-          <h3>① Large free Korean-learning communities</h3>
-          <div class="compare-item"><span class="dot"></span><span class="text">Tens of thousands of members</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">No individual feedback</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">Some reviewers say the "community" is a ghost town</span></div>
-        </div>
-        <div class="compare-arrow">→</div>
-        <div class="compare-card good reveal">
-          <h3>A small platform means more personal feedback</h3>
-          <div class="compare-item"><span class="dot"></span><span class="text"><mark>A small, friendly community</mark>: you actually get to know each other</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">Mentors can give <mark>real, detailed attention</mark> and <mark>personalized feedback</mark></span></div>
+  <section class="ld tinted">
+    <div class="ld-row">
+      <div class="panel">
+        <div class="float-card sample">
+          <div class="sample-who"><img src="images/mentor-jisoo.webp" alt="" width="400" height="316" loading="lazy" decoding="async"><p><b><span lang="ko">지수</span> Jisoo</b><span>Korean mentor</span></p></div>
+          <hr>
+          <div><p class="ko" lang="ko">우리는 <del>맛있은</del> <ins>맛있는</ins> 떡볶이를 먹었어요.</p><p class="why">Words ending in 있다/없다 take -는 before a noun.</p></div>
+          <div><p class="ko" lang="ko">날씨가 너무 <del>추웠어서</del> <ins>추워서</ins> 카페에 들어갔어요.</p><p class="why">-아서/어서 never takes the past tense.</p></div>
+          <hr>
+          <p>Clear and easy to follow. <span lang="ko">잘했어요!</span></p>
         </div>
       </div>
-
-      <div class="compare-pair">
-        <div class="compare-card bad reveal">
-          <h3>② Private tutoring</h3>
-          <div class="compare-item"><span class="dot"></span><span class="text">Booking and scheduling is a hassle every time</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">Costs add up fast if you're consistent</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">Between lessons, you're on your own</span></div>
-        </div>
-        <div class="compare-arrow">→</div>
-        <div class="compare-card good reveal">
-          <h3>We make it simple and affordable</h3>
-          <div class="compare-item"><span class="dot"></span><span class="text">$5.5 per 30 days, check in whenever you like</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text"><mark>Daily check-ins build the habit automatically</mark></span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text"><mark>When we send feedback, you can also get it via e-mail</mark></span></div>
-        </div>
-      </div>
-
-      <div class="compare-pair">
-        <div class="compare-card bad reveal">
-          <h3>③ Correcting yourself with an AI chatbot</h3>
-          <div class="compare-item"><span class="dot"></span><span class="text">Great at grammar &amp; vocab, weak at context and nuance</span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">Can't build a real emotional connection</span></div>
-        </div>
-        <div class="compare-arrow">→</div>
-        <div class="compare-card good reveal">
-          <h3>We always have a real human check it</h3>
-          <div class="compare-item"><span class="dot"></span><span class="text">Always a <mark>REAL Korean</mark> giving you genuine feedback, <mark>without AI</mark></span></div>
-          <div class="compare-item"><span class="dot"></span><span class="text">Nuance, tone, and context is corrected <mark>like a native would</mark></span></div>
+      <div class="ld-copy">
+        <div class="ld-head"><h2>AI grammar check <br>vs. Korean mentor feedback</h2><p>AI is a quick check, human feedback is more detailed.</p></div>
+        <div class="two-cards">
+          <div class="info-card"><h3>AI grammar check<span class="tag">Free</span></h3>
+            <ul class="checks"><li>Short, simple grammar check</li><li>Instant result</li><li>1 per day</li><li class="no">Can miss tone and nuance</li></ul></div>
+          <div class="info-card paid"><h3>Mentor feedback<span class="tag mentor">Paid</span></h3>
+            <ul class="checks"><li>Explains detailed grammar, tone and nuance</li><li>Written by a real Korean mentor</li><li>Reply within 48 hours (Korean business days)</li><li>4 coupons a month</li><li>Paid plan · $7 a month</li></ul></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="how">
-    <div class="section-head">
-      <div class="kicker">How it works</div>
-      <h2>Getting Started Is Simple!</h2>
-      <p>From sign-up to your first streak, in four simple steps.</p>
-    </div>
-    <div class="steps">
-      <div class="step-card reveal"><div class="step-num">1</div><h4>Join for free</h4><p>Hop into the Discord community and start chatting freely.</p></div>
-      <div class="step-card reveal"><div class="step-num">2</div><h4>Apply for the challenge</h4><p>You can start anytime. Your 30 days begin the day you pay! Check in daily with Speaking + Writing.</p></div>
-      <div class="step-card reveal"><div class="step-num">3</div><h4>Weekly correction</h4><p>A real Korean mentor reviews your writing and pronunciation every week.</p></div>
-      <div class="step-card reveal"><div class="step-num">4</div><h4>Keep your streak</h4><p>Track your progress and see the community leaderboard on your dashboard.</p></div>
-    </div>
-  </section>
-
-  <section class="block alt-bg" id="mentors">
-    <div class="section-head">
-      <div class="kicker">Our mentors</div>
-      <h2>Meet Your Mentors</h2>
-      <p>Real Koreans review your Speaking + Writing every week.</p>
-    </div>
-    <div class="mentor-grid">
-      <div class="mentor-card reveal">
-        <div class="mentor-head"><img class="mentor-avatar" src="images/mentor-jisoo.webp" alt="Jisoo" width="400" height="316" loading="lazy" decoding="async"><h3>지수 <span>Jisoo</span></h3></div>
-        <ul>
-          <li>Majoring in English-Korean translation &amp; interpretation</li>
-          <li>Running a Korean-English language exchange community for 1 year</li>
-          <li>Completed Hansol Education (한솔교육)'s specialized English-teacher training and worked in the field for 1 year</li>
-        </ul>
-        <p class="mentor-strength">Excels at explaining Korean-language feedback clearly and accurately in English!</p>
-      </div>
-      <div class="mentor-card reveal">
-        <div class="mentor-head"><img class="mentor-avatar" src="images/mentor-hyunho.webp" alt="Hyunho" width="400" height="316" loading="lazy" decoding="async"><h3>현호 <span>Hyunho</span></h3></div>
-        <ul>
-          <li>Korean Language &amp; Culture Mentor at the Asian &amp; Pacific Islander Cultural Club, Central Connecticut State University (CCSU)</li>
-          <li>Exchange student at CCSU, USA (1 semester) &amp; University of Pennsylvania seminar participant</li>
-          <li>Running a Korean-English language exchange community for 1 year</li>
-          <li>OPIc Intermediate High (IH) in English Speaking</li>
-        </ul>
-        <p class="mentor-strength">Helps you learn natural, everyday Korean through personalized feedback and real cultural insights!</p>
-      </div>
-      <div class="mentor-card reveal">
-        <div class="mentor-head"><img class="mentor-avatar" src="images/mentor-dongeun.webp?v=2" alt="Dongeun" width="400" height="316" loading="lazy" decoding="async"><h3>동은 <span>Dongeun</span></h3></div>
-        <ul>
-          <li>Erasmus exchange student at Kaunas University of Technology (1 semester)</li>
-          <li>Running a Korean-English language exchange community for 1 year</li>
-          <li>OPIc Intermediate High (IH) in English Speaking</li>
-        </ul>
-        <p class="mentor-strength">Keeps you motivated and confident in learning Korean!</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="pricing">
-    <div class="section-head">
-      <div class="kicker">Pricing</div>
-      <h2>Start Without The Pressure!</h2>
-      <p>One transparent price. No hidden fees, no long-term contracts.</p>
-      <p class="price-tagline">Get valuable feedback for the price of a cup of coffee</p>
-    </div>
-    <img src="images/mascot-full.png" alt="" class="pricing-mascot">
-    <div class="price-card-wrap">
-      <div class="price-card reveal">
-        <div class="badge">Launch Special Price</div>
-        <div>30-Day Challenge</div>
-        <div class="amount"><span class="strike">$11</span> $5.5<span>/30 days</span></div>
-        <p class="price-note">30-day challenge, starting the day you pay.</p>
-        <div class="price-list">
-          <div class="item">Speaking + Writing challenge</div>
-          <div class="item">Weekly correction from a real Korean mentor</div>
-          <div class="item">Personal streak &amp; completion dashboard</div>
-          <div class="item">Private unlimited Q&amp;A channel for paid users</div>
+  <section class="ld" id="newsletter">
+    <div class="ld-row copy-first">
+      <div class="ld-copy">
+        <div class="ld-head"><h2>A weekly Korean newsletter, written by Koreans</h2><p>A service you won't find anywhere else. Your most powerful tool for writing your Korean journal.</p></div>
+        <div class="two-cards">
+          <div class="info-card"><h3>What's inside<span class="tag">Weekly</span></h3>
+            <ul class="checks"><li>Expressions Koreans actually use</li><li>Culture notes behind the words</li><li>A writing prompt for your journal</li></ul></div>
+          <div class="info-card paid"><h3>How you get it<span class="tag mentor">Paid</span></h3>
+            <ul class="checks"><li>One new issue every week</li><li>Read it in the app's Newsletter tab (no email)</li><li>Paid: every issue · Free: a sample issue</li><li>$7/month, with 4 mentor feedback coupons</li></ul></div>
         </div>
-        <a class="btn btn-primary" href="#" id="checkout-btn" style="width:100%; justify-content:center; display:flex;">Start My Streak</a>
-        <p class="region-note">Not available in the EU or UK yet: we're still setting up local tax requirements there.</p>
-        <p class="consent-note">By applying or paying, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a>, <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> and <a href="refund.html" target="_blank" rel="noopener">Refund Policy</a>. You can get a full refund for any reason within 7 days of payment.</p>
+      </div>
+      <div class="panel">
+        <!-- The cover picture and the "Read a sample issue" button come with the newsletter screens (Figma 11) -->
+        <div class="float-card issue">
+          <div class="issue-cover" lang="ko" aria-hidden="true">눈치</div>
+          <small>Sample issue</small>
+          <h3>What Koreans really mean by <span lang="ko">눈치</span></h3>
+          <p>You hear it at work, at dinner and in every drama. Here is what it really means…</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Testimonials section hidden 2026-09-12: the Sarah/Daniel/Yuki quotes below
-       were placeholder/fake copy. Beta tester feedback (1st round) didn't have
-       enough independent, quotable positive testimonials to replace them yet --
-       re-enable once we have real ones.
-  <section class="block">
-    <div class="section-head">
-      <div class="kicker">Real members</div>
-      <h2>Already growing together</h2>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-card reveal"><div class="quote">"Finally someone actually corrects my writing every single week."</div><div class="trust-person"><div class="avatar"></div><div><div class="name">Sarah</div><div class="role">Learning Korean · 3 months</div></div></div></div>
-      <div class="trust-card reveal"><div class="quote">"Speaking fixed my pronunciation, writing feedback fixed my grammar."</div><div class="trust-person"><div class="avatar"></div><div><div class="name">Daniel</div><div class="role">Learning Korean · 6 weeks</div></div></div></div>
-      <div class="trust-card reveal"><div class="quote">"My streak keeps me coming back, but the feedback is why I stay."</div><div class="trust-person"><div class="avatar"></div><div><div class="name">Yuki</div><div class="role">Learning Korean · 2 months</div></div></div></div>
+  <section class="ld tinted how" id="how">
+    <div class="ld-row">
+      <div class="ld-head"><h2>How to use</h2><p>Three simple steps.</p></div>
+      <ol class="steps">
+        <li><span class="no">1</span><h3>Write a journal entry</h3><p>Write your entry and add the photo you want to remember.</p></li>
+        <li><span class="no">2</span><h3>Get a free AI check</h3><p>Quick grammar notes.</p></li>
+        <li><span class="no">3</span><span class="tag mentor">Paid</span><h3>Ask a Korean mentor</h3><p>Pick any entry, use 1 of your 4 monthly coupons.</p></li>
+      </ol>
     </div>
   </section>
-  -->
 
-  <div class="cta-band">
-    <h2>For Intermediate Korean Learners...</h2>
-    <p>You're not alone! Join EngKor and improve your Korean skills everyday!</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="https://discord.gg/bj9w884Epk" target="_blank" rel="noopener noreferrer">Join the Discord →</a>
+  <section class="ld" id="mentors">
+    <div class="ld-head"><h2>Meet Your Mentors</h2><p>Real Koreans review the journal entries you choose.</p></div>
+    <div class="mentors">
+      <article class="mentor-card">
+        <img src="images/mentor-jisoo.webp" alt="" width="400" height="316" loading="lazy" decoding="async">
+        <h3><span lang="ko">지수</span> Jisoo</h3>
+        <ul class="checks"><li>Majoring in English-Korean translation &amp; interpretation</li><li>Running a Korean-English language exchange community for 1 year</li><li>Completed Hansol Education (한솔교육)'s specialized English-teacher training and worked in the field for 1 year</li></ul>
+        <p class="strength">Excels at explaining Korean-language feedback clearly and accurately in English!</p>
+      </article>
+      <article class="mentor-card">
+        <img src="images/mentor-hyunho.webp" alt="" width="400" height="316" loading="lazy" decoding="async">
+        <h3><span lang="ko">현호</span> Hyunho</h3>
+        <ul class="checks"><li>Korean Language &amp; Culture Mentor at the Asian &amp; Pacific Islander Cultural Club, Central Connecticut State University (CCSU)</li><li>Exchange student at CCSU, USA (1 semester) &amp; University of Pennsylvania seminar participant</li><li>Running a Korean-English language exchange community for 1 year</li><li>OPIc Intermediate High (IH) in English Speaking</li></ul>
+        <p class="strength">Helps you learn natural, everyday Korean through personalized feedback and real cultural insights!</p>
+      </article>
+      <article class="mentor-card">
+        <img src="images/mentor-dongeun.webp?v=2" alt="" width="400" height="316" loading="lazy" decoding="async">
+        <h3><span lang="ko">동은</span> Dongeun</h3>
+        <ul class="checks"><li>Erasmus exchange student at Kaunas University of Technology (1 semester)</li><li>Running a Korean-English language exchange community for 1 year</li><li>OPIc Intermediate High (IH) in English Speaking</li></ul>
+        <p class="strength">Keeps you motivated and confident in learning Korean!</p>
+      </article>
     </div>
-    <a class="discord-peek reveal" href="https://discord.gg/bj9w884Epk" target="_blank" rel="noopener noreferrer" aria-label="Join the EngKor Discord">
-      <span class="discord-peek-tag" aria-hidden="true">Open Discord ↗</span>
-      <img src="images/discord-preview.webp" width="1600" height="904" loading="lazy" decoding="async"
-        alt="EngKor Discord server with Q&amp;A, chat, and daily Korean expression channels" />
-    </a>
-  </div>
+  </section>
+
+  <!-- "What learners say" (Figma 01, User reviews) goes here once there are real reviews to quote. -->
+
+  <section class="ld tinted" id="pricing">
+    <div class="ld-row">
+      <div class="ld-copy">
+        <div class="ld-head"><h2>Pricing</h2><p>Journal and AI check are free. Paid adds the weekly newsletter and mentor feedback.</p></div>
+        <ul class="checks"><li>4 mentor coupons every month (renewed on your billing date, no rollover)</li><li>Cancel anytime · paid features stay until the period ends</li></ul>
+      </div>
+      <div class="plans">
+        <div class="plan"><h3>Free</h3><p class="price"><b>$0</b></p>
+          <ul class="checks"><li>Korean journal + photos</li><li>AI grammar check · 1 a day</li></ul>
+          <button type="button" class="ui-btn" data-start="Start for free">Start for free</button></div>
+        <div class="plan paid"><h3>Paid<span class="tag mentor">Newsletter + mentors</span></h3><p class="price"><b>$7</b> / month</p>
+          <ul class="checks"><li>Everything in Free</li><li>Weekly Korean newsletter</li><li>4 Korean mentor feedback coupons a month</li></ul></div>
+      </div>
+    </div>
+    <div class="go-paid">
+      <button type="button" class="ui-btn primary big" id="go-paid">Go Paid for $7/month →</button>
+      <p>Weekly newsletter + 4 Korean mentor feedback coupons every month · Cancel anytime</p>
+    </div>
+  </section>
+
+  <section class="ld" id="faq">
+    <div class="ld-row">
+      <div class="ld-copy">
+        <div class="ld-head"><h2>FAQ</h2><p>Still have questions? Ask us on Discord.</p></div>
+        <a class="ui-btn" href="https://discord.gg/bj9w884Epk" target="_blank" rel="noopener noreferrer">Ask on Discord</a>
+      </div>
+      <div class="faqs">
+        <details open><summary>When do my coupons reset? Do unused ones roll over?</summary><p>You get 4 new coupons on your monthly billing date. Unused coupons don't roll over.</p></details>
+        <details open><summary>How long does mentor feedback take?</summary><p>Within 48 hours, counted on Korean business days. Weekends and Korean public holidays don't count.</p></details>
+        <details open><summary>What if my mentor doesn't reply in time?</summary><p>Your coupon comes back automatically, so you can use it for another request.</p></details>
+        <details open><summary>How do I cancel, and can I get a refund?</summary><p>You can cancel anytime on your Account page. Paid features stay until the end of the period you paid for.<br>Your first payment is fully refundable within 7 days. Renewals are fully refundable within 7 days if you haven't used any paid features since the renewal.</p></details>
+        <details open><summary>What's in the weekly newsletter?</summary><p>Expressions Koreans actually use, culture notes behind the words, and a writing prompt for your journal. You read it in the app's Newsletter tab.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="ld final">
+    <div class="ld-row">
+      <div class="final-copy">
+        <img src="images/mascot-full.png" alt="" width="220" height="220" loading="lazy" decoding="async">
+        <div><h2>Start your new Korean journaling era</h2>
+          <p class="lead">Journal and AI check are free. Add the weekly newsletter and mentor feedback for $7/month.</p>
+          <button type="button" class="ui-btn primary big" data-start="Sign up for free">Sign up for free</button></div>
+      </div>
+      <div class="float-card discord">
+        <div><h3>Not sure yet? Join our Discord first!</h3><p>Chat with Korean speakers for free.</p></div>
+        <img src="images/discord-preview.webp" width="1600" height="904" loading="lazy" decoding="async" alt="EngKor Discord server with Q&amp;A, chat, and daily Korean expression channels">
+        <a class="ui-btn" href="https://discord.gg/bj9w884Epk" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <div class="footer-inner">
-      <div class="logo"><img class="logo-icon" src="images/mascot.png" alt="" width="28" height="28">EngKor</div>
-      <div class="footer-links"><a href="#how">Getting Started</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund</a><a href="#" id="cookie-settings-link">Cookie settings</a></div>
-      <div class="footer-social"><a class="icon" href="https://www.tiktok.com/@engkor.korean" target="_blank" rel="noopener noreferrer" aria-label="EngKor on TikTok" title="TikTok"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a class="icon" href="https://www.instagram.com/engkor.korean" target="_blank" rel="noopener noreferrer" aria-label="EngKor on Instagram" title="Instagram"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="icon" href="https://www.threads.com/@engkor.korean" target="_blank" rel="noopener noreferrer" aria-label="EngKor on Threads" title="Threads"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a></div>
+    <div class="footer-top">
+      <div class="logo"><img class="logo-icon" src="images/icon-192.png" alt="" width="32" height="32">EngKor</div>
+      <div class="footer-links"><a href="#how">How to use</a><a href="#pricing">Pricing</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund</a><a href="#" id="cookie-settings-link">Cookie settings</a></div>
+      <div class="footer-links"><a href="https://www.tiktok.com/@engkor.korean" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.instagram.com/engkor.korean" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.threads.com/@engkor.korean" target="_blank" rel="noopener noreferrer">Threads</a></div>
     </div>
     <div class="footer-business">
-      <div class="footer-business-inner">
-        <p>잉코(EngKor) | Representative: Jisoo Lee (이지수) | Business Registration No. 363-40-01473</p>
-        <p>Business Address: Unit 501, Building 101, 242-3 Seongbok 2-ro, Suji-gu, Yongin-si, Gyeonggi-do, Republic of Korea</p>
-        <p>Phone: +82 10-3438-1238 | Email: engkorproject@gmail.com | Hosting Provider: Cloudflare, Inc.</p>
-        <p class="copyright">© 2026 EngKor. All rights reserved.</p>
-      </div>
+      <p>잉코(EngKor) | Representative: Jisoo Lee (이지수) | Business Registration No. 363-40-01473</p>
+      <p>Business Address: Unit 501, Building 101, 242-3 Seongbok 2-ro, Suji-gu, Yongin-si, Gyeonggi-do, Republic of Korea</p>
+      <p>Phone: +82 10-3438-1238 | Email: engkorproject@gmail.com | Hosting Provider: Cloudflare, Inc.</p>
+      <p>© 2026 EngKor. All rights reserved.</p>
     </div>
   </footer>
 </div>
@@ -1238,7 +1024,9 @@
   // member's "today" matches their own clock instead of drifting a day near
   // midnight for anyone outside UTC.
   const localDateStr = (d) => d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
-  const todayStr = () => localDateStr(new Date());
+  let clock = null; // set only while drawing the home page preview
+  const today = () => new Date(clock || Date.now());
+  const todayStr = () => localDateStr(today());
   // Discord: the Q&A channel link only opens for people already in the server,
   // so every Q&A button sits next to the invite link for everyone else.
   const DISCORD_INVITE_URL = 'https://discord.gg/bj9w884Epk';
@@ -1449,7 +1237,7 @@
   function getDay(memberId, date) { return (state.entries[memberId] || {})[date] || null; }
   const datesOf = (memberId) => Object.keys(state.entries[memberId] || {}).sort().reverse();
   function currentStreak(memberId) {
-    let d = new Date();
+    const d = today();
     // Don't zero out the streak just because today isn't written yet.
     if (!getDay(memberId, localDateStr(d))) d.setDate(d.getDate() - 1);
     let streak = 0;
@@ -1475,6 +1263,7 @@
     x: '<path d="M18 6 6 18M6 6l12 12"/>',
     clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
     info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+    menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
     pen: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
     msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   };
@@ -1503,54 +1292,31 @@
     }
   }
   function renderLandingNav(el) {
-    if (!currentProfile) {
-      el.innerHTML = `<button class="btn-sm" id="nav-login-btn">Log in</button>`;
-      on('nav-login-btn', 'click', () => showAuth());
-    } else if (isPendingDeletion()) {
-      el.innerHTML = `<button class="btn-sm" id="nav-restore-btn">Restore account</button><button class="btn-sm" id="nav-logout-btn">Log out</button>`;
-      on('nav-restore-btn', 'click', showRestoreModal);
-      on('nav-logout-btn', 'click', () => sb.auth.signOut());
-    } else {
-      const isLeader = currentProfile.role === 'leader';
-      el.innerHTML = `<button class="btn-sm" id="nav-dash-btn">${isLeader ? 'My requests' : 'My journal'}</button>${accountMenuHtml()}`;
-      on('nav-dash-btn', 'click', () => showApp(isLeader ? 'leader' : 'member'));
-      bindAccountMenu();
-    }
+    const main = !currentUser ? 'Start for free' : isPendingDeletion() ? 'Restore account' : currentProfile && currentProfile.role === 'leader' ? 'My requests' : 'My journal';
+    const side = !currentUser ? ['nav-login-btn', 'Log in'] : isPendingDeletion() ? ['nav-logout-btn', 'Log out'] : ['nav-account', 'Account'];
+    el.innerHTML = `<button type="button" class="ui-btn text small only-l" id="${side[0]}">${side[1]}</button>
+      <button type="button" class="ui-btn primary small" id="nav-start">${main}</button>
+      <button type="button" id="nav-menu" aria-label="Menu" aria-controls="nav-links" aria-expanded="false">${icon('menu')}</button>`;
+    const act = { 'nav-login-btn': () => showAuth(), 'nav-logout-btn': () => sb.auth.signOut(), 'nav-account': () => { if (currentProfile) showAccountView(); } }[side[0]];
+    on(side[0], 'click', act);
+    on('nav-start', 'click', openStart);
+    // Phones have no room for the side button, so it moves into the menu.
+    document.querySelectorAll('#nav-links button').forEach(b => b.remove());
+    const inMenu = document.createElement('button');
+    inMenu.type = 'button'; inMenu.textContent = side[1];
+    inMenu.addEventListener('click', act);
+    document.getElementById('nav-links').append(inMenu);
+    on('nav-menu', 'click', () => toggleMenu());
+    toggleMenu(false);
   }
-
-  // Avatar button with a small menu: who's signed in, My Account, Log out.
-  function accountMenuHtml() {
-    const name = displayNameOf(currentProfile);
-    const initial = (name.trim()[0] || (currentUser.email || '?')[0]).toUpperCase();
-    return `
-      <div class="nav-avatar-wrap">
-        <button type="button" class="nav-avatar" id="nav-avatar-btn" aria-haspopup="menu" aria-expanded="false" aria-label="Account menu">${escapeHtml(initial)}</button>
-        <div class="nav-menu" id="nav-menu" role="menu" hidden>
-          <div class="nav-menu-head"><b>${escapeHtml(name)}</b><span>${escapeHtml(currentUser.email || '')}</span></div>
-          <button type="button" role="menuitem" id="nav-menu-account">My Account</button>
-          <button type="button" role="menuitem" id="nav-menu-logout">Log out</button>
-        </div>
-      </div>`;
+  const topBar = document.querySelector('nav');
+  function toggleMenu(open = !topBar.classList.contains('open')) {
+    topBar.classList.toggle('open', open);
+    const btn = document.getElementById('nav-menu');
+    if (btn) btn.setAttribute('aria-expanded', String(open));
   }
-  function closeAccountMenu() {
-    const menu = document.getElementById('nav-menu');
-    const btn = document.getElementById('nav-avatar-btn');
-    if (menu) menu.hidden = true;
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  }
-  function bindAccountMenu() {
-    const btn = document.getElementById('nav-avatar-btn');
-    const menu = document.getElementById('nav-menu');
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      menu.hidden = !menu.hidden;
-      btn.setAttribute('aria-expanded', String(!menu.hidden));
-    });
-    document.getElementById('nav-menu-account').addEventListener('click', () => { closeAccountMenu(); showAccountView(); });
-    document.getElementById('nav-menu-logout').addEventListener('click', () => { closeAccountMenu(); sb.auth.signOut(); });
-  }
-  document.addEventListener('click', (e) => { if (!e.target.closest('.nav-avatar-wrap')) closeAccountMenu(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAccountMenu(); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#nav-menu')) toggleMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(false); });
 
   // ---- log in, sign up, reset password ----
   // The version of terms.html and privacy.html members agree to. Change it when
@@ -1825,6 +1591,7 @@
   // link brings someone back to the home page from another screen).
   function showLanding(opts = {}) {
     setView('landing');
+    fitPreview(); // the window may have changed size while another screen was open
     window.scrollTo(0,0);
     if (!opts.keepHash) setRouteHash('#/');
   }
@@ -1864,8 +1631,7 @@
 
   // ---- start writing ----
   function updateStartButtonLabel() {
-    const heroBtn = document.getElementById('apply-btn-hero');
-    if (heroBtn) heroBtn.textContent = currentUser ? 'Open My Journal →' : 'Start Your Journal →';
+    document.querySelectorAll('[data-start]').forEach(btn => { btn.textContent = currentUser ? 'Open my journal' : btn.dataset.start; });
   }
   // Every "start" button on the home page: sign up first, then straight to the diary.
   function openStart() {
@@ -2321,7 +2087,7 @@
   }
   function homeHtml() {
     const me = currentProfile.id, today = todayStr(), dates = datesOf(me), c = state.coupons;
-    const now = new Date();
+    const now = clock || new Date();
     const month = dates.filter(d => d.startsWith(today.slice(0, 8))).length;
     const answered = dates.filter(d => getDay(me, d).feedback);
     const unread = answered.filter(d => isUnread(getDay(me, d)));
@@ -2616,9 +2382,9 @@
   document.getElementById('cookie-accept').addEventListener('click', () => window.EngKorConsent.accept());
   document.getElementById('cookie-decline').addEventListener('click', () => window.EngKorConsent.decline());
   document.getElementById('cookie-settings-link').addEventListener('click', (e) => { e.preventDefault(); window.EngKorConsent.openSettings(); });
-  document.getElementById('checkout-btn').addEventListener('click', (e) => { e.preventDefault(); openStart(); });
-  document.getElementById('apply-btn-hero').addEventListener('click', (e) => { e.preventDefault(); openStart(); });
-  document.getElementById('apply-btn-banner').addEventListener('click', (e) => { e.preventDefault(); openStart(); });
+  document.querySelectorAll('[data-start]').forEach(btn => btn.addEventListener('click', openStart));
+  // The plan screen (Figma 04) and PayPal come next.
+  on('go-paid', 'click', () => { if (currentUser) showToast('Subscriptions open soon.'); else openStart(); });
   document.addEventListener('click', (e) => { if (e.target.id === 'ek-modal') closeModal(); });
   updateStartButtonLabel();
   const navLogo = document.getElementById('nav-logo');
@@ -2730,10 +2496,9 @@
 
   // ---- press feedback: shrink to 95% while pressed, spring back on release ----
   // Animates the standalone `scale` property with the Web Animations API, so it
-  // stacks on top of hover lifts and the scroll-reveal transitions instead of
-  // fighting their `transform` and `transition` rules.
+  // stacks on top of hover effects instead of fighting their `transform` rules.
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const PRESSABLE = '.btn, button, .compare-card, .step-card, .trust-card, .price-card, .footer-social .icon';
+  const PRESSABLE = '.btn, .ui-btn, button';
   let pressedEl = null, pressAnim = null;
   document.addEventListener('pointerdown', (e) => {
     if (prefersReducedMotion || e.button !== 0) return;
@@ -2752,17 +2517,52 @@
   ['pointerup', 'pointercancel', 'dragstart'].forEach(t => document.addEventListener(t, releasePress, true));
   window.addEventListener('blur', releasePress);
 
-  // ---- scroll-reveal for landing cards (fade + rise 12px, staggered) ----
-  (function initScrollReveal() {
-    const targets = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window) || !targets.length) { targets.forEach(t => t.classList.add('in-view')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('in-view'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.15 });
-    targets.forEach(t => io.observe(t));
-  })();
+  // ---- home page preview: the app's own screens with sample entries ----
+  function drawPreview() {
+    const kept = { ...state }, keptProfile = currentProfile, now = new Date();
+    const day = (d) => `${now.getFullYear()}-${pad2(now.getMonth() + 1)}-${pad2(d)}`;
+    const entry = (body, extra) => ({ ...toEntry({ id: '', body }), ...extra });
+    const bodies = ['친구랑 영화를 봤어요.', '한강에서 자전거를 탔어요.', '김치찌개를 처음 만들었어요.'];
+    const mine = {};
+    [3, 4, 6, 9, 10, 12, 13].forEach((d, i) => { mine[day(d)] = entry(bodies[i % 3], { ai: i % 2 === 0, feedback: d === 10 ? {} : null, seenAt: 1 }); });
+    Object.assign(mine, {
+      [day(14)]: entry('라떼가 좋아요.'), [day(15)]: entry('오늘은 눈이 왔어요.', { ai: true }),
+      [day(16)]: entry('맛있는 떡볶이를 먹었어요.', { request: { status: 'waiting', dueAt: day(18) + 'T12:00:00' } }),
+    });
+    let home, write;
+    try {
+      clock = new Date(now.getFullYear(), now.getMonth(), 17, 12);
+      currentProfile = { id: 'sample', name: 'Mia' };
+      Object.assign(state, { entries: { sample: mine }, coupons: { paid: true, remaining: 3, total: 4 }, calYear: now.getFullYear(), calMonth: now.getMonth(),
+        diaryDrafts: {}, photoDrafts: {}, diarySaving: false, topicSkip: 0, topic: null,
+        topics: [['오늘 뭐가 제일 좋았어요?', 'What was the best part of your day?'], ['오늘 뭐 먹었어요?', 'What did you eat today?'], ['요즘 뭐에 빠져 있어요?', 'What are you into these days?']].map(([ko, en]) => ({ ko, en })) });
+      home = homeHtml(); write = writeHtml(day(17), null);
+    } finally { clock = null; currentProfile = keptProfile; Object.assign(state, kept); }
+    const reply = feedbackHtml({ mentor: 'Jisoo', sentAt: day(12) + 'T12:00:00', question: 'Does "어제 친구랑 놀았어요" sound natural? Which ending is more polite here?',
+      answer: 'Yes, "어제 친구랑 놀았어요" sounds natural. The -아요/어요 ending is polite enough for a journal. In a formal email, -습니다 sounds more formal.',
+      overall: 'Clear and easy to follow. Next time, watch -아서/어서 with the past tense. 잘했어요!',
+      sentences: [
+        { no: 1, status: 'natural', original: '어제 친구랑 놀았어요.', comment: '' },
+        { no: 2, status: 'fix', original: '우리는 맛있은 떡볶이를 먹었어요.', corrected: '우리는 맛있는 떡볶이를 먹었어요.', comment: 'Words ending in 있다/없다 take -는 before a noun: 맛있는, 재미있는.' },
+        { no: 3, status: 'fix', original: '날씨가 너무 추웠어서 카페에 들어갔어요.', corrected: '날씨가 너무 추워서 카페에 들어갔어요.', comment: '-아서/어서 never takes the past tense. 들어갔어요 already shows it is in the past.' },
+        { no: 4, status: 'fix', original: '저는 따뜻한 라떼를 좋아요.', corrected: '저는 따뜻한 라떼가 좋아요.', comment: '좋다 takes 이/가. To keep 를, use 좋아해요: 라떼를 좋아해요.' },
+      ] });
+    const bar = `<div class="shot-bar"><span class="logo"><img class="logo-icon" src="images/icon-192.png" alt="" width="32" height="32">EngKor</span><span><span class="top-pill">${icon('ticket')}<span><span class="only-l">Coupons </span>3/4</span></span><span class="top-link">${icon('user')}<span class="only-l">Account</span></span></span></div>`;
+    const tabs = `<div class="tabs"><button type="button" aria-current="page">${icon('book')}Journal</button><button type="button">${icon('news')}Newsletter</button></div>`;
+    const el = document.getElementById('preview');
+    // Same markup as the real screens, minus the ids they are looked up by. inert: nothing in it can be clicked or reached with Tab.
+    el.innerHTML = `<div class="shot cal" inert><div>${bar}<div class="home">${home}</div></div><div>${tabs}</div></div>
+      <div class="preview-side"><div class="shot write" inert><div>${bar}<div class="home entry">${write}</div></div></div>
+      <div class="shot reply" inert><div><div class="home-card state">${reply}</div></div></div></div>`.replace(/ id="[^"]*"/g, '');
+  }
+  // Wide screens show it at 1200px; anything narrower shrinks the whole picture. Phones have their own layout (CSS).
+  function fitPreview() {
+    const el = document.getElementById('preview'), room = el.parentElement.clientWidth;
+    if (room) el.style.zoom = window.innerWidth <= 640 ? '' : Math.min(1, room / 1200);
+  }
+  drawPreview();
+  fitPreview();
+  window.addEventListener('resize', fitPreview);
 
   renderNav();
   // ---- lightweight hash-based routing ----
@@ -2780,7 +2580,7 @@
     if (replacingRoute) history.replaceState(null, '', hash);
     else location.hash = hash;
   }
-  // Home page sections the nav and footer link to (#how, #pricing).
+  // Home page sections the nav and footer link to (#how, #mentors, #pricing, #faq).
   function landingSection(hash) {
     if (!/^#[A-Za-z][\w-]*$/.test(hash)) return null;
     const el = document.getElementById(hash.slice(1));
@@ -2801,7 +2601,7 @@
       if (state.view !== 'auth' || authMode !== mode) showAuth(mode);
       return;
     }
-    // "Getting Started" / "Pricing" from the dashboard or another screen:
+    // "How to use" / "Pricing" from the dashboard or another screen:
     // switch to the home page first, then scroll to that section.
     const section = landingSection(hash);
     if (section) {
