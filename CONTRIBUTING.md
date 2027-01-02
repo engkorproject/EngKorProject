@@ -149,7 +149,16 @@ bash tools/engkor-check.sh
 | AI 서버 함수만 | `start_ai_correction`(교정할 글과 모델을 받아요), `finish_ai_correction`(결과를 저장해요. 실패하면 결과를 `null`로 보내요) |
 
 - 요청한 뒤에는 `notify-submission`, 답변한 뒤에는 `notify-feedback`을 `{ requestId }`로 불러요. 요청과 답변마다 메일은 한 번만 가요.
-- 쿠폰은 결제할 때마다 새로 채워져요. PayPal 결제가 들어오면 `subscriptions`의 `current_period_start`와 `current_period_end`를 꼭 갱신해요.
+- 쿠폰은 결제할 때마다 새로 채워져요.
+- 구독 결제, 해지, 환불은 서버 함수 `paypal` 하나가 처리해요. `subscriptions`와 `subscription_payments`를 손으로 고치지 않아요.
+- 결제는 `app_settings`의 `payments_open`이 `on`일 때만 열려요. EU와 영국에서 접속했거나 국가를 알 수 없으면 결제할 수 없어요. 가격은 `price_usd`를 바꾸면 새로 구독하는 회원부터 적용돼요.
+- AI 교정 결과(`finish_ai_correction`)는 이 모양의 JSON으로 저장해요. 고칠 것이 없으면 `corrections`를 빈 목록으로 보내요. 이 모양이면 일기 상세 화면에 바로 나와요.
+
+  ```json
+  { "corrections": [{ "before": "맛있은 떡볶이를 먹었어요.", "after": "맛있는 떡볶이를 먹었어요.", "note": "맛있다 becomes 맛있는 before a noun." }] }
+  ```
+
+- 뉴스레터는 `newsletter_issues`에 넣으면 화면에 나와요. 본문은 일반 글이고, 빈 줄은 새 문단, `## `로 시작하는 줄은 소제목이에요. 표지는 `images/`에 올린 파일의 경로(`images/파일이름.webp`)를 `cover_path`에 적어요.
 - 일기는 서버 함수 `media`의 `delete-diary`로만 지워요. 사진 파일까지 함께 지워져요.
 - 멘토는 회원의 이름, 이메일, 일기 표를 볼 수 없어요. 요청받은 글만 `my_mentor_requests`로 받아요.
 - 유료 여부, 쿠폰 수, 하루 횟수는 DB 함수가 확인해요. 화면에서만 막지 않아요.

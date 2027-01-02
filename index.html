@@ -53,7 +53,7 @@
     }
 
     // Visitor's country code from Cloudflare, or null if the lookup fails.
-    // Fetched once and shared with the payment modal (see PAYMENT_BLOCKED_REGIONS).
+    // Fetched once and shared with the plan screen (see PAY_BLOCKED).
     var countryPromise = null;
     function country() {
       if (!countryPromise) {
@@ -233,43 +233,7 @@
   }
   @media (prefers-reduced-motion: reduce) { .cookie-banner { animation: none; } }
   /* ===== AUTH (login / signup) ===== */
-  /* ===== MY ACCOUNT VIEW ===== */
-  #account-view { display: none; padding: 48px 20px 80px; }
-  .account-page { max-width: 640px; margin: 0 auto; }
-  .account-back { display: block; max-width: 640px; width: 100%; margin: 0 auto 16px; text-align: left; }
-  .account-title { font-size: 32px; font-weight: 700; margin-bottom: 20px; }
-  .account-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 20px; padding: 24px 26px; box-shadow: var(--shadow-subtle); margin-bottom: 16px; }
-  .account-card h2 { font-size: 18px; font-weight: 700; margin-bottom: 14px; }
-  .account-rows > div { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; padding: 10px 0; border-top: 1px solid var(--hairline); }
-  .account-rows > div:first-child { border-top: none; padding-top: 0; }
-  .account-rows dt { color: var(--muted); }
-  .account-rows dd { font-weight: 600; text-align: right; word-break: break-all; }
-  .account-status { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
-  .account-status b { font-family: var(--font-display); font-size: 15px; }
-  .status-pill { display: inline-block; background: var(--primary-tint); color: var(--btn-primary); border-radius: 9999px; padding: 3px 10px; font-size: 12px; font-weight: 700; margin-left: 6px; }
-  .account-help p { font-size: 14px; margin-bottom: 6px; }
-  .account-help a { color: var(--btn-primary); font-weight: 600; }
-  .account-danger { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 6px 0; font-size: 12.5px; color: var(--muted); }
-  .account-note { font-size: 13.5px; color: var(--muted); margin: -6px 0 12px; line-height: 1.5; }
-  .nick-note { margin: -8px 4px 16px; }
-  .nick-form { display: flex; gap: 8px; justify-content: flex-end; }
-  .nick-form input { font: inherit; font-weight: 600; width: 160px; padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--canvas); color: var(--foreground); }
-  .nick-form input:focus { outline: 2px solid var(--primary); outline-offset: 1px; border-color: var(--primary); }
-  .account-rows dd select { font: inherit; font-weight: 600; padding: 6px 10px; border: 1px solid var(--hairline); border-radius: 10px; background: var(--canvas); color: var(--foreground); max-width: 220px; }
-  .account-rows dd select:disabled { opacity: 0.5; }
-  .account-rows > div.center { align-items: center; }
-  .rem-switch { position: relative; display: inline-block; width: 44px; height: 26px; flex-shrink: 0; }
-  .rem-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-  .rem-switch span { position: absolute; inset: 0; border-radius: 9999px; background: var(--hairline); transition: background 180ms var(--ease-standard); pointer-events: none; }
-  .rem-switch span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.2); transition: transform 180ms var(--ease-standard); }
-  .rem-switch input:checked + span { background: var(--primary); }
-  .rem-switch input:checked + span::after { transform: translateX(18px); }
-  .rem-switch input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
-  @media (max-width: 560px) {
-    #account-view { padding: 28px 16px 60px; }
-    .account-title { font-size: 26px; }
-    .account-card { padding: 20px 18px; }
-  }
+  #account-view { display: none; }
 
   /* ===== generic modal (welcome popup, cohort-full notice) ===== */
   /* The overlay scrolls when a popup is taller than the screen (e.g. PayPal's card form).
@@ -283,7 +247,6 @@
   .ek-modal-card.wide h3 { font-size: 13.5px; margin: 18px 0 6px; }
   .ek-modal-card.wide p, .ek-modal-card.wide li { font-size: 13px; line-height: 1.55; }
   .ek-modal-card.wide ul { margin: 0; padding-left: 18px; }
-  .link-danger { background: none; border: none; padding: 0; color: #B4443A; font-size: 12.5px; text-decoration: underline; cursor: pointer; font-family: inherit; }
   .btn-danger { background: #B4443A; color: #fff; height: 44px; padding: 0 20px; border: none; border-radius: 9999px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
   .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
@@ -558,8 +521,89 @@
   .tabs button[aria-current="page"] { background: rgba(255,255,255,0.92); color: var(--m-brand-text); box-shadow: 0 2px 8px rgba(77,41,15,0.10); }
   .tabs button[aria-current="page"] .ic { color: var(--m-brand); }
   body:not([data-view="landing"]):has(.tabs) .dz-toast { bottom: 104px; }
+  /* plan, account, newsletter */
+  .home.narrow { max-width: 1000px; padding-bottom: 60px; }
+  .plan-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .plan-head h1 { font-size: 36px; line-height: 44px; }
+  .plan-head p { font-size: 16px; line-height: 26px; color: var(--m-muted); }
+  .home .plans { flex: none; }
+  .home .checks { list-style: none; padding: 0; }
+  label.plan { cursor: pointer; }
+  label.plan:has(:checked) { border-color: var(--m-brand); }
+  label.plan:has(:focus-visible) { outline: 2px solid var(--m-brand); outline-offset: 2px; }
+  .plan-name { display: flex; align-items: center; justify-content: space-between; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .plan-name input { width: 20px; height: 20px; appearance: none; -webkit-appearance: none; outline: none; border: 1.5px solid var(--m-faint); border-radius: 50%; background: #FFFFFF; cursor: pointer; }
+  .plan-name input:checked { border: 6px solid var(--m-brand); }
+  .plan-pay { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .plan-pay .ui-btn.big { width: 360px; max-width: 100%; }
+  .home a:not(.ui-btn) { color: var(--m-brand-text); text-decoration: underline; text-underline-offset: 2px; }
+  .home-card.pad { gap: 18px; padding: 28px; }
+  .home-card.pad > .ui-btn { align-self: flex-start; }
+  .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .home .small-note, .auth-field small { font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .acct-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .acct-nick { display: flex; gap: 8px; }
+  .acct-nick .ui-btn { flex: none; min-height: 46px; }
+  .plan-line b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .plan-line { color: var(--m-muted); }
+  .plan-line b { color: var(--m-ink); }
+  .coupon-box { display: flex; align-items: center; gap: 18px; padding: 16px 18px; border-radius: 14px; background: var(--m-tint); font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .coupon-box .n { flex: none; padding: 10px 18px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-brand-text); font-family: var(--font-display); font-size: 28px; line-height: 36px; font-weight: 700; }
+  .coupon-box b { display: block; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--m-ink); }
+  .cancel-row { display: flex; align-items: center; justify-content: space-between; gap: 32px; font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .cancel-row .ui-link { flex: none; }
+  .warn-box { padding: 14px 18px; border-radius: 12px; background: #FBEDEB; color: #8E2A1F; }
+  .warn-box a { color: inherit !important; font-weight: 500; }
+  .news-latest { display: flex; align-items: center; gap: 32px; width: 100%; padding: 20px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; }
+  .news-pic { flex: none; display: grid; place-items: center; width: 380px; height: 240px; overflow: hidden; border-radius: 14px; background: var(--m-tint); color: var(--m-brand); font-size: 44px; }
+  .news-pic img { width: 100%; height: 100%; object-fit: cover; }
+  .news-text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding-right: 16px; color: var(--m-muted); }
+  .news-text h2 { font-size: 28px; line-height: 36px; color: var(--m-ink); }
+  .news-meta { display: flex; align-items: center; gap: 10px; font-size: 13px; line-height: 19px; }
+  .news-list { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .news-row { display: flex; gap: 20px; padding: 16px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; color: var(--m-muted); text-align: left; font-size: 13px; line-height: 19px; font-weight: 400; }
+  .news-row:hover { border-color: var(--m-brand); }
+  .news-row .news-pic { width: 132px; height: 116px; font-size: 28px; }
+  .news-row b { display: block; margin: 4px 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--m-ink); }
+  .news-sell { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; font-size: 16px; line-height: 26px; color: var(--m-muted); }
+  .news-sell h2 { font-size: 36px; line-height: 44px; color: var(--m-ink); }
+  .news-sell .ui-btn.big { width: 360px; max-width: 100%; margin-top: 10px; }
+  .news-stack { position: relative; display: flex; align-items: center; justify-content: center; width: 680px; max-width: 100%; height: 280px; }
+  .news-stack i { flex: none; display: grid; place-items: center; width: 224px; height: 204px; border: 12px solid #FFFFFF; border-radius: 18px; background: var(--m-tint); box-shadow: 0 0 0 1px var(--m-line); color: var(--m-brand); font-size: 36px; }
+  .news-stack i:nth-child(1) { margin-right: -48px; }
+  .news-stack i:nth-child(2) { z-index: 1; width: 308px; height: 236px; background: var(--m-tint-strong); font-size: 52px; }
+  .news-stack i:nth-child(3) { margin-left: -48px; }
+  .news-stack img { position: absolute; z-index: 2; right: 120px; bottom: 0; width: 112px; height: 112px; object-fit: contain; }
+  .news-body { max-width: 680px; display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 28px; overflow-wrap: anywhere; }
+  .news-body p { white-space: pre-wrap; }
+  .news-body .news-pic { width: 100%; height: auto; aspect-ratio: 19 / 10; }
+  .ai-fixes { display: flex; flex-direction: column; gap: 10px; list-style: none; padding-top: 18px; border-top: 1px solid var(--m-line); }
+  .ai-fixes li { display: grid; grid-template-columns: minmax(0, 290px) 1fr; gap: 12px; }
+  .ai-fixes del { color: var(--m-faint); }
+  .ai-fixes ins { font-weight: 700; color: var(--m-brand-text); text-underline-offset: 3px; }
+  .ai-fixes span { font-size: 13px; color: var(--m-muted); }
+  .mentor-prompt { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px; border-radius: 12px; background: var(--m-tint); }
+  .mentor-prompt .ui-btn { flex: none; }
+  .limit-ask { display: flex; align-items: center; gap: 14px; }
   .only-s { display: none; }
   @media (max-width: 640px) {
+    .home.narrow { padding-bottom: 40px; }
+    .plan-head h1, .news-sell h2 { font-size: 28px; line-height: 36px; }
+    .acct-fields, .news-list { grid-template-columns: 1fr; }
+    .home-card.pad { padding: 20px; }
+    .coupon-box { align-items: flex-start; padding: 16px; }
+    .cancel-row, .mentor-prompt, .limit-ask { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .news-latest { flex-direction: column; align-items: stretch; gap: 16px; padding: 16px; }
+    .news-latest .news-pic { width: 100%; height: 180px; }
+    .news-text { padding: 0; }
+    .news-text h2 { font-size: 20px; line-height: 28px; }
+    .news-row { gap: 14px; padding: 12px; }
+    .news-row .news-pic { width: 96px; height: 96px; }
+    .news-stack { height: 190px; }
+    .news-stack i { width: 130px; height: 120px; border-width: 8px; }
+    .news-stack i:nth-child(2) { width: 180px; height: 150px; }
+    .news-stack img { right: 50px; width: 80px; height: 80px; }
+    .ai-fixes li { grid-template-columns: 1fr; gap: 2px; }
     nav { height: 60px; padding: 0 12px 0 20px; }
     .nav-actions { gap: 4px; }
     .only-l { display: none; }
@@ -996,8 +1040,7 @@
 
 <!-- ============ MY ACCOUNT VIEW ============ -->
 <div id="account-view" data-clarity-mask="true">
-  <button type="button" class="ui-link quiet account-back" id="account-back-link"></button>
-  <div class="account-page" id="account-root"></div>
+  <div id="account-root"></div>
 </div>
 
 <script>
@@ -1008,6 +1051,10 @@
   // location.hash. The recovery checks near the bottom read this snapshot
   // rather than the live hash so they can't be affected by either.
   const initialUrlHash = window.location.hash;
+  // Back from PayPal: /?paypal=done&subscription_id=I-... or /?paypal=cancel. Kept here, then cleared from the address bar.
+  const pageQuery = new URLSearchParams(window.location.search);
+  let paypalReturn = pageQuery.has('paypal') ? { result: pageQuery.get('paypal'), id: pageQuery.get('subscription_id') } : null;
+  if (paypalReturn) history.replaceState(null, '', window.location.pathname + window.location.hash);
   const landingView = document.getElementById('landing-view');
   const appView = document.getElementById('app-view');
   const authView = document.getElementById('auth-view');
@@ -1047,16 +1094,25 @@
     loaded: false, loadError: false,
     screen: 'home', editing: false, // member: 'home' (calendar) | 'entry' | 'newsletter'; editing = a saved entry is open for changes
     coupons: null, // { paid, total, remaining, period_end, renews }
+    subscription: null, // newest one: { status, price, current_period_end }
+    paying: null, // plan screen: 'opening' PayPal | 'checking' | 'waiting' for PayPal to finish
+    issues: [], issue: null, // newsletter issues this member may read; issue = the number of the open one
+    aiUsedToday: false,
     diaryDrafts: {}, photoDrafts: {}, diarySaving: false, // text and photos not saved yet, per date
     topics: [], topicSkip: 0, topic: null, // writing ideas; topic = the one picked
-    settings: { price_usd: '7', monthly_coupons: '4', reply_hours: '48', question_max_chars: '300' }, // app_settings replaces these
+    settings: { price_usd: '7', monthly_coupons: '4', reply_hours: '48', question_max_chars: '300', payments_open: 'off' }, // app_settings replaces these
     requests: [], openRequestId: null, replySending: false, // mentor: feedback requests assigned to me
     replyDrafts: {}, // request id -> { answer, overall, items: [{ status, corrected, comment }] }
     calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDate: todayStr(),
   };
 
+  // The daily AI check counts days in the member's own time zone.
+  function zoneToday(timeZone) {
+    try { return new Date().toLocaleDateString('en-CA', { timeZone }); } catch (e) { return todayStr(); }
+  }
+
   // ---- diaries ----
-  const toEntry = (d) => ({ id: d.id, body: d.body, photos: [], ai: false, request: null, feedback: null, seenAt: null });
+  const toEntry = (d) => ({ id: d.id, body: d.body, photos: [], ai: false, missed: null, request: null, feedback: null, seenAt: null });
   async function loadAll() {
     if (currentProfile.role === 'leader') {
       // Mentors only get the text sent with a request. The database gives them no diaries, names or emails.
@@ -1069,37 +1125,43 @@
       return;
     }
     const me = currentProfile.id;
-    const [diaries, photos, ai, requests, replies, coupons, topics, settings] = await Promise.all([
+    const [diaries, photos, ai, requests, replies, coupons, plan, topics, settings, issues] = await Promise.all([
       sb.from('diaries').select('id,date,body').eq('member_id', me),
       sb.from('diary_photos').select('diary_id,path,position').order('position'),
-      sb.from('ai_corrections').select('diary_id').eq('member_id', me).eq('status', 'succeeded'),
-      sb.from('feedback_requests').select('id,diary_id,status,question,due_at').eq('member_id', me).in('status', ['waiting', 'answered']),
+      sb.from('ai_corrections').select('diary_id,status,used_on,result').eq('member_id', me).in('status', ['processing', 'succeeded']),
+      sb.from('feedback_requests').select('id,diary_id,status,question,due_at').eq('member_id', me).in('status', ['waiting', 'answered', 'missed']),
       sb.from('mentor_feedback').select('request_id,mentor_name,answer,sentences,overall,sent_at,seen_at'),
       sb.rpc('my_coupons'),
+      sb.from('subscriptions').select('status,price,current_period_end').eq('member_id', me).order('started_at', { ascending: false }).limit(1),
       sb.from('journal_topics').select('ko,en').order('created_at').order('ko'),
       sb.from('app_settings').select('key,value').in('key', Object.keys(state.settings)),
+      // The database only gives free members the sample issues.
+      sb.from('newsletter_issues').select('issue_no,title,preview,body,cover_path,published_at').order('issue_no', { ascending: false }),
     ]);
     if (!currentProfile || currentProfile.id !== me) return; // logged out meanwhile
-    const failed = [diaries, photos, ai, requests, replies, coupons].filter(r => r.error);
+    const failed = [diaries, photos, ai, requests, replies, coupons, plan].filter(r => r.error);
     failed.forEach(r => console.error(r.error));
-    [topics, settings].forEach(r => { if (r.error) console.error(r.error); }); // the journal works without these
-    state.topics = topics.data || [];
+    [topics, settings, issues].forEach(r => { if (r.error) console.error(r.error); }); // the journal works without these
+    state.topics = topics.data || []; state.issues = issues.data || [];
     (settings.data || []).forEach(x => { if (x.value) state.settings[x.key] = x.value; });
     const mine = {}, byId = {}, byRequest = {};
     (diaries.data || []).forEach(d => { byId[d.id] = mine[d.date] = toEntry(d); });
     (photos.data || []).forEach(p => { if (byId[p.diary_id]) byId[p.diary_id].photos.push({ path: p.path, position: p.position }); });
-    (ai.data || []).forEach(a => { if (byId[a.diary_id]) byId[a.diary_id].ai = true; });
-    (requests.data || []).forEach(r => { if (byId[r.diary_id]) { byRequest[r.id] = byId[r.diary_id]; byId[r.diary_id].request = { id: r.id, status: r.status, question: r.question, dueAt: r.due_at }; } });
+    (ai.data || []).forEach(a => { if (byId[a.diary_id] && a.status === 'succeeded') byId[a.diary_id].ai = a.result || true; });
+    state.aiUsedToday = (ai.data || []).some(a => a.used_on === zoneToday(currentProfile.timezone));
+    (requests.data || []).forEach(r => { if (!byId[r.diary_id]) return; if (r.status === 'missed') byId[r.diary_id].missed = r.id; else { byRequest[r.id] = byId[r.diary_id]; byId[r.diary_id].request = { id: r.id, status: r.status, question: r.question, dueAt: r.due_at }; } });
     (replies.data || []).forEach(f => {
       const e = byRequest[f.request_id];
       if (e) { e.seenAt = f.seen_at; e.feedback = { mentor: f.mentor_name, question: e.request.question, answer: f.answer, sentences: f.sentences || [], overall: f.overall, sentAt: f.sent_at }; }
     });
     state.entries = { [me]: mine };
     state.coupons = (coupons.data || [])[0] || null;
+    state.subscription = (plan.data || [])[0] || null;
     state.loadError = failed.length > 0; state.loaded = true;
     if (state.screen === 'entry' && getDay(me, state.selectedDate) && hasDraft(state.selectedDate)) state.editing = true;
     renderNav();
     renderApp();
+    renderPlanCard();
     if (state.view === 'member' && state.screen === 'entry' && !state.editing) markFeedbackSeen(state.selectedDate);
   }
   // Photos while an entry is being written: saved ones ({ path, position }) and new ones ({ blob, url }).
@@ -1286,8 +1348,7 @@
         : `<span class="top-note only-l">Paid: 4 mentor coupons a month</span><button type="button" class="ui-btn primary small" id="nav-subscribe">Subscribe</button>`;
       el.innerHTML = lead + account;
       on('nav-dash-btn', 'click', () => showApp('leader'));
-      // The plan screen (Figma 04) and PayPal come next.
-      on('nav-subscribe', 'click', () => showToast('Subscriptions open soon.'));
+      on('nav-subscribe', 'click', openPlan);
       on('nav-account', 'click', showAccountView);
     }
   }
@@ -1321,7 +1382,7 @@
   // ---- log in, sign up, reset password ----
   // The version of terms.html and privacy.html members agree to. Change it when
   // those pages change: everyone is then asked to agree again at their next visit.
-  const LEGAL_VERSION = '2026-10-23';
+  const LEGAL_VERSION = '2027-01-02';
   const SIGNUP_MIN_AGE = 14; // the database checks it too (app_settings signup_min_age)
   const PASSWORD_MIN = 8;
 
@@ -1363,7 +1424,7 @@
   };
 
   // "New York (GMT-5)", sorted by city. The value stays the IANA name.
-  function zoneSelectHtml(current) {
+  function zoneSelectHtml(current, id = 'auth-tz') {
     const zones = Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : [];
     if (!zones.includes(current)) zones.push(current);
     const now = new Date();
@@ -1372,7 +1433,7 @@
       catch (e) { return ''; }
     };
     const list = zones.map(z => ({ z, city: z.split('/').pop().replace(/_/g, ' ') })).sort((a, b) => a.city.localeCompare(b.city));
-    return `<select id="auth-tz">${list.map(({ z, city }) => { const o = offset(z); return `<option value="${escapeHtml(z)}"${z === current ? ' selected' : ''}>${escapeHtml(city)}${o ? ` (${o})` : ''}</option>`; }).join('')}</select>`;
+    return `<select id="${id}">${list.map(({ z, city }) => { const o = offset(z); return `<option value="${escapeHtml(z)}"${z === current ? ' selected' : ''}>${escapeHtml(city)}${o ? ` (${o})` : ''}</option>`; }).join('')}</select>`;
   }
 
   // Adds the slashes while typing. Nothing moves when deleting.
@@ -1502,6 +1563,7 @@
     landingView.style.display = view === 'landing' ? 'block' : 'none';
     authView.style.display = view === 'auth' ? 'block' : 'none';
     accountView.style.display = view === 'account' ? 'block' : 'none';
+    if (view !== 'account') document.getElementById('account-root').innerHTML = '';
     appView.style.display = view === 'member' || view === 'leader' ? 'block' : 'none';
     renderNav();
   }
@@ -1549,7 +1611,13 @@
       renderNav();
       updateStartButtonLabel();
 
-      if (state.view === 'account' || window.location.hash === '#/account') {
+      if (paypalReturn) {
+        const back = paypalReturn;
+        paypalReturn = null; sessionRoutedOnce = true;
+        showApp('member', { screen: 'plan' });
+        if (back.result === 'done' && back.id) confirmPayment(back.id);
+        else showToast('Payment canceled. You were not charged.');
+      } else if (state.view === 'account' || window.location.hash === '#/account') {
         showAccountView();
       } else if (routeFromHome) {
         // Signing up is enough: straight into the diary.
@@ -1559,10 +1627,11 @@
       sessionRoutedOnce = true;
     } else {
       currentUser = null; currentProfile = null;
-      state.entries = {}; state.coupons = null; state.diaryDrafts = {}; state.photoDrafts = {}; state.topic = null; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
+      state.entries = {}; state.coupons = null; state.subscription = null; state.paying = null; state.issues = []; state.issue = null; state.loaded = false; state.diaryDrafts = {}; state.photoDrafts = {}; state.topic = null; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
       renderNav();
       updateStartButtonLabel();
-      if (state.view !== 'landing' && (state.view !== 'auth' || authMode === 'consent')) showLanding();
+      if (paypalReturn) showAuth('login', 'Log in to finish setting up your paid plan.');
+      else if (state.view !== 'landing' && (state.view !== 'auth' || authMode === 'consent')) showLanding();
     }
   }
 
@@ -1595,17 +1664,20 @@
     window.scrollTo(0,0);
     if (!opts.keepHash) setRouteHash('#/');
   }
-  // #/dashboard, #/newsletter and #/entry/2026-12-28 are all the member's journal.
+  // #/dashboard, #/newsletter, #/newsletter/3, #/plan and #/entry/2026-12-28 are all the member's journal.
   function parseAppRoute(hash) {
     if (hash === '#/dashboard') return { screen: 'home' };
     if (hash === '#/newsletter') return { screen: 'newsletter' };
+    if (hash === '#/plan') return { screen: 'plan' };
+    const issue = hash.match(/^#\/newsletter\/(\d+)$/);
+    if (issue) return { screen: 'newsletter', issue: Number(issue[1]) };
     const m = hash.match(/^#\/entry\/(\d{4})-(\d{2})-(\d{2})$/);
     const date = m && localDateStr(new Date(+m[1], +m[2] - 1, +m[3]));
     return date && hash.endsWith(date) && date <= todayStr() ? { screen: 'entry', selectedDate: date } : null;
   }
-  const appHash = () => state.view === 'leader' || state.screen === 'home' ? '#/dashboard' : state.screen === 'entry' ? '#/entry/' + state.selectedDate : '#/newsletter';
-  function goTo(screen, date) {
-    state.screen = screen; state.topic = null;
+  const appHash = () => state.view === 'leader' || state.screen === 'home' ? '#/dashboard' : state.screen === 'entry' ? '#/entry/' + state.selectedDate : state.screen === 'plan' ? '#/plan' : '#/newsletter' + (state.issue ? '/' + state.issue : '');
+  function goTo(screen, date, issue = null) {
+    state.screen = screen; state.topic = null; state.issue = issue;
     if (date) {
       state.selectedDate = date;
       const [y, m] = date.split('-').map(Number);
@@ -1621,7 +1693,7 @@
   function showApp(view, route) {
     if (isPendingDeletion()) { showLanding(); showRestoreModal(); return; }
     if (needsConsent()) { if (state.view !== 'auth' || authMode !== 'consent') showAuth('consent'); return; }
-    Object.assign(state, { editing: false, loaded: false }, route || parseAppRoute(location.hash) || { screen: 'home' });
+    Object.assign(state, { editing: false, loaded: false, issue: null }, route || parseAppRoute(location.hash) || { screen: 'home' });
     setView(view);
     window.scrollTo(0, 0);
     renderApp();
@@ -1680,56 +1752,178 @@
     window.scrollTo(0, 0);
     renderAccountView();
     setRouteHash('#/account');
+    if (currentProfile.role !== 'leader' && !state.loaded) loadAll();
   }
 
   function renderAccountView() {
-    const p = currentProfile;
-    const isLeader = p.role === 'leader';
-    const birthLabel = p.birthdate
-      ? new Date(p.birthdate + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
-      : 'Not set';
-
-    document.getElementById('account-root').innerHTML = `
-      <h1 class="account-title">My Account</h1>
-
-      <section class="account-card">
-        <h2>Profile</h2>
-        <dl class="account-rows">
-          <div><dt>Real name</dt><dd>${escapeHtml(p.name || '')}</dd></div>
-          ${isLeader || !('nickname' in p) ? '' : `<div class="center nick-row"><dt>Nickname</dt><dd><form id="nick-form" class="nick-form"><input type="text" id="nick-input" maxlength="20" placeholder="Optional" value="${escapeHtml(p.nickname || '')}" aria-label="Nickname" /><button type="submit" class="btn-sm" id="nick-save">Save</button></form></dd></div>`}
-          <div><dt>Email</dt><dd>${escapeHtml(currentUser.email || '')}</dd></div>
-          <div class="center"><dt>Time zone</dt><dd>${timezoneSelectHtml(p.timezone)}</dd></div>
-          <div><dt>Date of birth</dt><dd>${birthLabel}</dd></div>
-        </dl>
-      </section>
-
-      ${isLeader || !('nickname' in p) ? '' : `<p class="account-note nick-note">If you set a nickname, your mentor will see it instead of your real name. Your real name is kept only for payments and account support.</p>`}
-
-      ${isLeader ? `<section class="account-card"><h2>Mentor</h2><div class="account-status"><span><b>Mentor account</b></span><button type="button" class="btn-sm" id="account-go-dashboard">Go to my requests</button></div></section>` : ''}
-
-      <section class="account-card account-help">
-        <h2>Help</h2>
-        <p>Questions? Ask in our <a href="${DISCORD_QA_URL}" ${discordLinkAttrs}>Discord Q&amp;A</a> (not in our Discord yet? <a href="${DISCORD_INVITE_URL}" ${discordLinkAttrs}>join here</a>).</p>
-        <p>Account or payment questions? Email us at <a href="mailto:engkorproject@gmail.com">engkorproject@gmail.com</a>.</p>
-        <p><a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="refund.html" target="_blank" rel="noopener">Refund Policy</a></p>
-      </section>
-
-      <div class="account-danger">
-        <button type="button" class="ui-btn small" id="account-logout">Log out</button>
-        ${isLeader
-          ? "Mentor accounts can't be deleted here."
-          : '<button type="button" class="link-danger" id="open-delete-account">Delete account</button>'}
-      </div>
-    `;
-
-    document.getElementById('account-back-link').textContent = isLeader ? '← My requests' : '← Calendar';
+    const p = currentProfile, isLeader = p.role === 'leader';
+    document.getElementById('account-root').innerHTML = `<div class="home">
+      <div class="card-head"><h1>Account</h1><button type="button" class="ui-btn small" id="account-logout">Log out</button></div>
+      <section class="home-card pad"><h2>Profile</h2>
+        <p class="muted">${[p.name, currentUser.email, p.birthdate && `Born ${fullDate(p.birthdate)}`].filter(Boolean).map(escapeHtml).join(' · ')}</p>
+        <div class="acct-fields">
+          ${isLeader ? '' : `<form id="nick-form" class="auth-field"><label for="nick-input">Nickname</label>
+            <span class="acct-nick"><input type="text" id="nick-input" maxlength="20" placeholder="Optional" value="${escapeHtml(p.nickname || '')}"><button type="submit" class="ui-btn" id="nick-save">Save</button></span>
+            <small>Your mentor sees this instead of your name.</small></form>`}
+          <div class="auth-field"><label for="account-tz">Time zone</label>${zoneSelectHtml(p.timezone || 'Asia/Seoul', 'account-tz')}
+            ${isLeader ? '' : '<small>Sets when your daily AI check resets.</small>'}</div>
+        </div></section>
+      ${isLeader ? '' : '<section class="home-card pad" id="plan-card"></section>'}
+      <section class="home-card pad"><h2>Help</h2>
+        <p>Ask in our <a href="${DISCORD_QA_URL}" ${discordLinkAttrs}>Discord Q&amp;A</a> (<a href="${DISCORD_INVITE_URL}" ${discordLinkAttrs}>join here</a> first). For account or payment questions, email <a href="mailto:engkorproject@gmail.com">engkorproject@gmail.com</a>.</p>
+        <p class="small-note"><a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a> · <a href="refund.html" target="_blank" rel="noopener">Refund Policy</a></p></section>
+      ${isLeader ? "<p class=\"muted\">Mentor accounts can't be deleted here.</p>" : `<section class="home-card pad"><h2>Delete account</h2>
+        <p class="muted">Your account is deleted after 7 days. Log in within 7 days to restore it. An active subscription is canceled too.</p>
+        <button type="button" class="ui-btn small" id="open-delete-account">Delete account</button></section>`}
+    </div>${isLeader ? '' : tabsHtml('')}`;
     on('account-logout', 'click', () => sb.auth.signOut());
-    const goDash = document.getElementById('account-go-dashboard');
-    if (goDash) goDash.addEventListener('click', () => showApp(isLeader ? 'leader' : 'member'));
-    const del = document.getElementById('open-delete-account');
-    if (del) del.addEventListener('click', openDeleteAccountModal);
+    on('open-delete-account', 'click', openDeleteAccountModal);
+    document.querySelectorAll('#account-root [data-tab]').forEach(btn => btn.addEventListener('click', () => showApp('member', { screen: btn.dataset.tab })));
     bindTimezoneSelect();
     bindNicknameForm();
+    renderPlanCard();
+  }
+
+  // ---- paid plan ----
+  const PAYPAL_AUTOPAY_URL = 'https://www.paypal.com/myaccount/autopay/';
+  const money = (n) => '$' + Number(n).toFixed(2).replace(/\.00$/, '');
+  const dayLabel = (iso) => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  // The subscription that still counts, or null once it's over.
+  function livePlan() {
+    const s = state.subscription;
+    return s && s.status !== 'expired' && (s.status !== 'cancel_scheduled' || new Date(s.current_period_end) > new Date()) ? s : null;
+  }
+  // Every "Subscribe" button ends up here.
+  function openPlan() {
+    if (state.view === 'member') goTo('plan'); else showApp('member', { screen: 'plan' });
+  }
+  async function callPayPal(body) {
+    const { data, error } = await sb.functions.invoke('paypal', { body });
+    if (error || !data) { console.error('paypal failed', error); return { error: 'SERVER_ERROR' }; }
+    return data;
+  }
+  const PAY_ERRORS = {
+    PAYMENTS_CLOSED: 'Subscriptions open soon.',
+    REGION_BLOCKED: "The paid plan isn't available in the EU or the UK yet.",
+    REGION_UNKNOWN: "We couldn't check your country, so you were not charged. Please turn off any VPN or ad blocker and try again.",
+    ALREADY_SUBSCRIBED: 'You already have a paid plan. You were not charged again.',
+    PERIOD_NOT_OVER: 'Your canceled plan is still running. You can subscribe again when it ends.',
+  };
+  // The same list as in the paypal function, which has the final say.
+  const PAY_BLOCKED = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE GB'.split(' ');
+  const payError = (code) => showToast(PAY_ERRORS[code] || 'Something went wrong. Please try again.', true);
+
+  // Account page card. Drawn on its own, so a nickname being typed isn't lost.
+  function renderPlanCard() {
+    const el = document.getElementById('plan-card');
+    if (!el) return;
+    const s = livePlan(), c = state.coupons;
+    const head = (tag) => `<div class="card-head"><h2>Subscription</h2>${tag}</div>`;
+    if (!state.loaded) { el.innerHTML = head('') + '<p class="muted">Loading...</p>'; return; }
+    if (state.loadError) { el.innerHTML = head('') + '<p class="muted">We couldn\'t load your plan. Please refresh the page.</p>'; return; }
+    if (!s) {
+      el.innerHTML = head('<span class="tag">Free</span>') + `<p class="plan-line"><b>Free plan</b>Korean journal + AI grammar check, 1 a day</p>
+        <button type="button" class="ui-btn primary" id="plan-open">See the paid plan</button>`;
+      on('plan-open', 'click', openPlan);
+      return;
+    }
+    const end = dayLabel(s.current_period_end), failed = s.status === 'payment_failed', ending = s.status === 'cancel_scheduled';
+    el.innerHTML = head(`<span class="tag mentor">${ending ? 'Canceled' : failed ? 'Payment failed' : 'Paid'}</span>`) + `
+      <p class="plan-line"><b>${money(s.price)}/month with PayPal</b>${ending ? `Paid features stay until ${end}. You won't be charged again.` : failed ? `Paid until ${end}` : `Next payment: ${end} · renews automatically`}</p>
+      ${failed ? `<p class="warn-box">Your last payment didn't go through. Please check your payment method in <a href="${PAYPAL_AUTOPAY_URL}" target="_blank" rel="noopener noreferrer">PayPal</a>. PayPal tries again a few days later. If it still fails, cancel here and subscribe again.</p>` : ''}
+      ${c && c.paid ? `<div class="coupon-box"><span class="n">${c.remaining}/${c.total}</span><span><b>Mentor feedback coupons</b>${ending ? `Use them by ${end}.` : `${escapeHtml(state.settings.monthly_coupons)} new coupons with your next payment.`} Unused coupons don't roll over.</span></div>` : ''}
+      ${ending ? '<p class="small-note">You can subscribe again after that date. Past mentor feedback stays visible.</p>'
+        : `<div class="cancel-row"><span>If you cancel, paid features and remaining coupons stay until ${end}. Past mentor feedback stays visible after that.</span><button type="button" class="ui-link quiet" id="plan-cancel">Cancel subscription</button></div>`}`;
+    on('plan-cancel', 'click', () => {
+      smallDialog('Cancel your subscription?', [`You keep paid features and your coupons until ${end}.`, "You won't be charged again."],
+        '<button type="button" class="ui-btn danger" id="plan-cancel-ok">Cancel subscription</button><button type="button" class="ui-btn text" id="ask-close">Keep it</button>');
+      on('plan-cancel-ok', 'click', async (e) => {
+        e.target.disabled = true; e.target.textContent = 'Canceling...';
+        const { error } = await callPayPal({ action: 'cancel' });
+        closeModal();
+        if (error) { showToast("Couldn't cancel it. Please try again, or cancel it in PayPal.", true); return; }
+        showToast('Subscription canceled.');
+        loadAll();
+      });
+    });
+  }
+
+  // Plan screen (#/plan). Paying happens on PayPal's own page.
+  function planHtml() {
+    const s = livePlan(), set = state.settings, price = money(set.price_usd), coupons = escapeHtml(set.monthly_coupons);
+    const message = (title, text, button = '') => `<section class="home-card pad"><h2>${title}</h2><p class="muted">${text}</p>${button}</section>`;
+    const home = '<button type="button" class="ui-btn primary" id="plan-free">Back to my journal</button>';
+    if (state.paying === 'checking') return message('Confirming your payment', 'This usually takes a few seconds. Please keep this page open.');
+    if (state.paying === 'waiting') return message('PayPal is still working on your payment', "Your paid plan opens as soon as it's done. You don't need to pay again.", home);
+    if (s) return message(s.status === 'cancel_scheduled' ? 'Your canceled plan is still running' : "You're on the paid plan", s.status === 'cancel_scheduled' ? `Paid features stay until ${dayLabel(s.current_period_end)}. You can subscribe again after that.` : 'See your next payment or cancel on your account page.', '<button type="button" class="ui-btn primary" id="plan-manage">Go to my account</button>');
+    const open = set.payments_open === 'on', busy = state.paying === 'opening';
+    const plan = (id, name, cost, items) => `<label class="plan"><span class="plan-name">${name}<input type="radio" name="plan" value="${id}" ${id === 'paid' ? 'checked' : ''}></span>
+      <span class="price">${cost}</span><ul class="checks">${items.map(i => `<li>${i}</li>`).join('')}</ul></label>`;
+    return `<button type="button" class="ui-link quiet home-back" id="plan-back">${icon('left')}Back</button>
+      <div class="plan-head"><h1>Go Paid: ${price} a month</h1><p>Weekly newsletter + ${coupons} Korean mentor feedback coupons every month. Cancel anytime.</p><span class="tag mentor">Web payment: PayPal</span></div>
+      <div class="plans" role="radiogroup" aria-label="Plan">
+        ${plan('free', 'Free', '<b>$0</b>', ['Korean journal + photos', `AI grammar check · 1 a day`])}
+        ${plan('paid', 'Paid', `<b>${price}</b> / month`, ['Everything in Free', 'Weekly Korean newsletter', `${coupons} Korean mentor feedback coupons a month`])}</div>
+      <div class="plan-pay">
+        <button type="button" class="ui-btn primary big" id="plan-pay" ${open && !busy ? '' : 'disabled'}>${busy ? 'Opening PayPal...' : open ? `Pay ${price}/month with PayPal →` : 'Subscriptions open soon'}</button>
+        <p id="plan-country" role="status"></p>
+        <p>Renews automatically every month at ${price} until you cancel · Cancel anytime · Full refund within 7 days of your first payment</p>
+        <p>Not available to residents of the EU or the UK yet. By paying, you confirm you don't live there and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refund.html" target="_blank" rel="noopener">Refund policy</a>.</p>
+        <button type="button" class="ui-btn text" id="plan-free">Continue with Free</button></div>`;
+  }
+  function bindPlan() {
+    on('plan-back', 'click', () => history.back());
+    on('plan-free', 'click', () => goTo('home'));
+    on('plan-manage', 'click', showAccountView);
+    on('plan-pay', 'click', () => { if (dzRoot.querySelector('input[name="plan"]:checked').value === 'paid') startPayment(); else goTo('home'); });
+    const pay = document.getElementById('plan-pay');
+    if (!pay || pay.disabled) return;
+    const label = pay.textContent;
+    let blocked = false;
+    dzRoot.querySelectorAll('input[name="plan"]').forEach(r => r.addEventListener('change', () => { pay.textContent = r.value === 'paid' ? label : 'Continue with Free'; pay.disabled = blocked && r.value === 'paid'; }));
+    window.EngKorConsent.country().then(code => {
+      const note = document.getElementById('plan-country');
+      if (!note) return; // left the screen meanwhile
+      blocked = PAY_BLOCKED.includes(code);
+      if (blocked) { note.textContent = PAY_ERRORS.REGION_BLOCKED; pay.disabled = dzRoot.querySelector('input[name="plan"]:checked').value === 'paid'; }
+      if (code === 'KR') note.textContent = "PayPal accounts and cards from Korea can't pay a Korean business. Please use one from another country.";
+    });
+  }
+  async function startPayment() {
+    state.paying = 'opening'; renderApp();
+    const country = await window.EngKorConsent.country();
+    const { url, error } = await callPayPal({ action: 'create', country });
+    if (/^https:\/\/www\.(sandbox\.)?paypal\.com\//.test(url || '')) { window.location.href = url; return; }
+    state.paying = null;
+    renderApp();
+    payError(error);
+    if (error === 'ALREADY_SUBSCRIBED' || error === 'PERIOD_NOT_OVER') loadAll();
+  }
+  // Coming back with the browser's Back button shows the page as it was left.
+  window.addEventListener('pageshow', (e) => { if (e.persisted && state.paying === 'opening') { state.paying = null; renderApp(); } });
+  // Approved on PayPal: our server starts the payment, then we wait until it has gone through.
+  async function confirmPayment(subscriptionId) {
+    const me = currentProfile.id;
+    state.paying = 'checking'; renderApp();
+    for (let i = 0; i < 10; i++) {
+      if (i) await new Promise(done => setTimeout(done, 3000));
+      if (!currentProfile || currentProfile.id !== me) return;
+      const { state: result, error } = await callPayPal({ action: 'confirm', subscriptionId });
+      if (error === 'SERVER_ERROR' || result === 'PROCESSING') continue;
+      state.paying = null;
+      if (result === 'active') {
+        state.screen = 'home'; setRouteHash(appHash());
+        await loadAll();
+        smallDialog('You\'re on the paid plan!', [`You have ${escapeHtml(state.settings.monthly_coupons)} mentor feedback coupons for this month.`, 'Write an entry and ask a Korean mentor about it.'], '<button type="button" class="ui-btn primary" id="ask-close">Start writing</button>');
+        return;
+      }
+      renderApp(); loadAll();
+      if (result === 'FIRST_PAYMENT_FAILED') showToast("The payment didn't go through, so you were not subscribed. Please try another payment method.", true, 8000);
+      else if (result === 'NOT_APPROVED') showToast('Payment canceled. You were not charged.');
+      else payError(error);
+      return;
+    }
+    state.paying = 'waiting'; renderApp(); loadAll();
   }
 
   // ---- nickname (My Account) ----
@@ -1763,19 +1957,6 @@
   }
 
   // ---- time zone (My Account) ----
-  // Every IANA zone the browser knows, with the member's current one kept even if missing.
-  // Used in My Account. Without the zone list (very old
-  // browsers) My Account just shows the value and the form falls back to a text box.
-  function timezoneSelectHtml(current, id = 'account-tz') {
-    const zones = (Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone') : []).slice();
-    if (current && !zones.includes(current)) zones.unshift(current);
-    if (!zones.length) {
-      return id === 'account-tz'
-        ? escapeHtml(current || 'Not set')
-        : `<input type="text" id="${id}" required value="${escapeHtml(current || '')}" />`;
-    }
-    return `<select id="${id}" aria-label="Time zone" required>${zones.map(z => `<option value="${escapeHtml(z)}"${z === current ? ' selected' : ''}>${escapeHtml(z.replace(/_/g, ' '))}</option>`).join('')}</select>`;
-  }
   function bindTimezoneSelect() {
     const sel = document.getElementById('account-tz');
     if (!sel) return;
@@ -1795,9 +1976,8 @@
       <h3>What will be deleted</h3>
       <ul>
         <li>Your profile: name, email, date of birth, and time zone</li>
-        <li>All your diaries, and any past Writing and Speaking check-ins with their screenshots and voice recordings</li>
-        <li>Feedback from your mentor and your streak</li>
-        <li>Past challenge applications</li>
+        <li>All your journal entries and photos, and any past check-ins with their screenshots and voice recordings</li>
+        <li>Feedback from AI and your mentor</li>
       </ul>
 
       <h3>What we keep</h3>
@@ -1807,7 +1987,7 @@
       </ul>
 
       <h3>Payments and refunds</h3>
-      <p>Deleting your account doesn't refund a payment. There's no subscription, so you won't be charged again. If you'd like a refund, please email us at <a href="mailto:engkorproject@gmail.com" style="color:var(--btn-primary); font-weight:600;">engkorproject@gmail.com</a> before deleting your account so we can check your eligibility under our <a href="refund.html" target="_blank" rel="noopener" style="color:var(--btn-primary); font-weight:600;">Refund Policy</a>.</p>
+      <p>An active subscription is canceled right away, so you won't be charged again. Restoring your account doesn't restart it. Deleting your account doesn't refund a payment. If you'd like a refund, please email us at <a href="mailto:engkorproject@gmail.com" style="color:var(--btn-primary); font-weight:600;">engkorproject@gmail.com</a> before deleting your account so we can check your eligibility under our <a href="refund.html" target="_blank" rel="noopener" style="color:var(--btn-primary); font-weight:600;">Refund Policy</a>.</p>
 
       <h3>Discord</h3>
       <p>Your account here isn't linked to our Discord server. If you'd like to leave the server too, you can do that in Discord.</p>
@@ -1838,6 +2018,14 @@
     const btn = document.getElementById('delete-account-btn');
     const errEl = document.getElementById('delete-account-error');
     errEl.hidden = true; btn.disabled = true; btn.textContent = '...';
+    // Stop PayPal first: a deleted account must never be charged.
+    const { data: plans, error: planError } = await sb.from('subscriptions').select('status').eq('member_id', currentProfile.id).in('status', ['active', 'payment_failed']);
+    if (planError || (plans.length && (await callPayPal({ action: 'cancel' })).error)) {
+      errEl.textContent = "We couldn't check your subscription, so nothing was deleted. Please try again, or email us at engkorproject@gmail.com.";
+      errEl.hidden = false;
+      btn.disabled = false; btn.textContent = 'Delete account';
+      return;
+    }
     const { error } = await sb.rpc('request_account_deletion', {
       p_confirm_email: document.getElementById('delete-confirm-email').value.trim()
     });
@@ -2064,6 +2252,7 @@
   function tagHtml(e) {
     if (isWaiting(e)) return `<span class="tag mentor">Mentor pending · due ${new Date(e.request.dueAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>`;
     if (e.feedback) return `<span class="tag mentor">${isUnread(e) ? 'New mentor feedback' : 'Mentor feedback'}</span>`;
+    if (isMissed(e)) return '<span class="tag mentor">No mentor reply · coupon returned</span>';
     return e.ai ? '<span class="tag ai">AI feedback</span>' : '<span class="tag">No feedback</span>';
   }
   function calendarHtml(me) {
@@ -2163,14 +2352,27 @@
         ? button('diary-cancel', '', 'Cancel') + button('diary-save', 'primary', state.diarySaving ? 'Saving...' : 'Save changes')
         : button('diary-save', 'text', state.diarySaving ? 'Saving...' : 'Save without correction') + button('diary-save-ai', '', 'Get AI grammar check') + button('diary-save-mentor', 'primary', 'Request Korean mentor feedback')}</div>`;
   }
+  // Missed-deadline notices the member has closed, kept in this browser.
+  const MISSED_KEY = 'engkor_missed_ok';
+  const closedMissed = () => { try { return JSON.parse(localStorage.getItem(MISSED_KEY)) || []; } catch (e) { return []; } };
+  const isMissed = (e) => !!(e.missed && !e.request && !closedMissed().includes(e.missed));
+  // result of an AI check: { corrections: [{ before, after, note }] }
+  function aiHtml(ai, prompt) {
+    const fixes = Array.isArray(ai.corrections) ? ai.corrections : null;
+    return `<section class="home-card state"><div class="mr-head"><h2>AI grammar check</h2><span class="tag ai">AI feedback</span></div>
+      ${!fixes ? '' : fixes.length ? `<ul class="ai-fixes">${fixes.map(f => `<li><p lang="ko">${correctionHtml(String(f.before), String(f.after))}</p><span>${escapeHtml(String(f.note || ''))}</span></li>`).join('')}</ul>` : '<p>No grammar mistakes found. 잘했어요!</p>'}
+      ${prompt ? `<div class="mentor-prompt"><span>Would you like more specific feedback on the tone and nuance? Ask a Korean mentor!</span><button type="button" class="ui-btn primary small" id="ask-mentor">Request Korean mentor feedback</button></div>` : ''}</section>`;
+  }
   function entryHtml() {
     const date = state.selectedDate, entry = getDay(currentProfile.id, date);
     if (!entry || state.editing) return writeHtml(date, entry);
     const c = state.coupons, r = entry.request;
-    const ask = [
-      entry.ai ? '' : '<div><button type="button" class="ui-btn big" id="ask-ai">AI grammar check</button><p>Free · 1 a day · opens soon</p></div>',
+    const cost = c && c.paid ? `Uses 1 coupon (${c.remaining}/${c.total} left)` : 'Paid plan';
+    const limited = !entry.ai && state.aiUsedToday, hours = escapeHtml(state.settings.reply_hours);
+    const ask = entry.ai || limited ? '' : [
+      '<div><button type="button" class="ui-btn big" id="ask-ai">AI grammar check</button><p>Free · 1 a day · opens soon</p></div>',
       r ? '' : `<div class="mentor"><button type="button" class="ui-btn primary big" id="ask-mentor">Korean mentor feedback ★</button>
-        <p>${c && c.paid ? `Uses 1 coupon (${c.remaining}/${c.total} left)` : 'Paid plan'} · reply within ${state.settings.reply_hours}h, Korean business days</p></div>`,
+        <p>${cost} · reply within ${hours}h, Korean business days</p></div>`,
     ].join('');
     return `${backHtml}
       <div class="entry-head"><h1>${fullDate(date)} · Journal</h1><span>
@@ -2179,12 +2381,18 @@
         <p class="home-text" lang="ko">${escapeHtml(entry.body)}</p>
         ${entry.photos.length ? `<div class="journal-photos">${entry.photos.map((p, i) => `<button type="button" data-zoom aria-label="Enlarge photo ${i + 1}">${photoImg(p, `Photo ${i + 1} of ${shortDate(date)}`)}</button>`).join('')}</div>` : ''}
       </section>
+      ${isMissed(entry) ? `<section class="home-card state"><div><h2>Sorry, your mentor couldn't reply in time</h2>
+        <p class="muted">There was no reply within ${hours}h (Korean business days). Your coupon was returned, so you can ask again${c && c.paid ? ` (${c.remaining}/${c.total} left)` : ''}.</p></div>
+        <button type="button" class="ui-btn small" id="missed-ok">OK</button></section>` : ''}
+      ${entry.ai ? aiHtml(entry.ai, !r) : ''}
       ${isWaiting(entry) ? `<section class="home-card state">
         <div class="mr-head"><h2>Mentor feedback requested</h2><span class="tag mentor">Due by ${kstDue(r.dueAt)}</span></div>
         ${r.question ? `<div class="mr-box"><b>Your question</b><p>${escapeHtml(r.question)}</p></div>` : ''}
         <p class="note">Edits you make after the request aren't sent to your mentor.</p>
         <button type="button" class="ui-btn small" id="request-cancel">Cancel request</button></section>` : ''}
       ${entry.feedback ? `<section class="home-card state">${feedbackHtml(entry.feedback)}</section>` : ''}
+      ${limited ? `<section class="home-card state"><div><h2>You've used today's AI check</h2><p class="muted">Resets at 00:00 your time. The same entry can't be checked again.</p></div>
+        ${r ? '' : `<div class="limit-ask"><button type="button" class="ui-btn primary small" id="ask-mentor">Korean mentor feedback ★</button><span class="small-note">${cost}</span></div>`}</section>` : ''}
       ${ask ? `<div class="entry-ask">${ask}</div>` : ''}`;
   }
 
@@ -2203,7 +2411,7 @@
         `$${escapeHtml(set.price_usd)}/month: weekly Korean newsletter + ${escapeHtml(set.monthly_coupons)} mentor coupons a month`,
         "If you're not satisfied, you can get a refund within one week."],
         `<button type="button" class="ui-btn primary" id="ask-subscribe">Subscribe ($${escapeHtml(set.price_usd)}/month)</button><button type="button" class="ui-btn text" id="ask-close">Cancel</button>`);
-      on('ask-subscribe', 'click', () => { closeModal(); showToast('Subscriptions open soon.'); });
+      on('ask-subscribe', 'click', () => { closeModal(); openPlan(); });
       return;
     }
     if (c.remaining < 1) {
@@ -2275,8 +2483,34 @@
       if (!error || closed) loadAll();
     });
   }
-  // Placeholder until the newsletter screens (Figma 11) are built.
-  const newsletterHtml = () => `<h1>Newsletter</h1><section class="home-card"><h2>Coming soon</h2><p class="muted">Your weekly Korean newsletter will show up here.</p></section>`;
+  // ---- member: weekly newsletter ----
+  const issueLine = (n) => `Issue #${n.issue_no} · ${new Date(n.published_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`;
+  // Covers are files in images/. Until an issue has one, its place stays empty with an icon.
+  const issuePic = (n) => `<span class="news-pic">${/^images\/[\w./-]+$/.test(n.cover_path || '') ? `<img src="${n.cover_path}" alt="">` : icon('news')}</span>`;
+  // Plain text: an empty line starts a new paragraph, a line starting with "## " is a heading.
+  const issueBody = (text) => text.trim().split(/\n\s*\n|\n(?=## )|(?<=^## .*)\n/m).filter(Boolean).map(b => b.startsWith('## ') ? `<h2>${escapeHtml(b.slice(3))}</h2>` : `<p>${escapeHtml(b)}</p>`).join('');
+  function newsletterHtml() {
+    const all = state.issues, paid = state.coupons && state.coupons.paid, one = state.issue && all.find(n => n.issue_no === state.issue);
+    if (one) return `<button type="button" class="ui-link quiet home-back" id="issue-back">${icon('left')}All issues</button>
+      <article class="news-body"><div><p class="small-note">${issueLine(one)}</p><h1>${escapeHtml(one.title)}</h1></div>${issuePic(one)}${issueBody(one.body)}</article>`;
+    const title = '<h1>Weekly newsletter</h1>';
+    if (!paid) return `${title}<section class="news-sell">
+      <div class="news-stack" aria-hidden="true"><i>${icon('news')}</i><i>${icon('news')}</i><i>${icon('news')}</i><img src="images/mascot-full.png" alt=""></div>
+      <h2>Subscribe to get a weekly newsletter<br>+ Korean mentor feedback</h2>
+      <p>A new issue every week in the app · ${escapeHtml(state.settings.monthly_coupons)} mentor feedback coupons every month</p>
+      <button type="button" class="ui-btn primary big" id="news-subscribe">Subscribe for ${money(state.settings.price_usd)}/month →</button>
+      <p class="small-note">Renews automatically every month · Cancel anytime</p>
+      ${all.length ? `<button type="button" class="ui-btn" data-issue="${all[0].issue_no}">Read a sample issue</button>` : ''}</section>`;
+    if (!all.length) return `${title}<section class="news-latest"><span class="news-pic">${icon('news')}</span><div class="news-text"><h2>The first issue is on its way</h2><p>New issues show up here every week.</p></div></section>`;
+    const [latest, ...past] = all, fresh = Date.now() - new Date(latest.published_at) < 7 * 86400000;
+    return `${title}<section class="news-latest">${issuePic(latest)}<div class="news-text">
+        <p class="news-meta">${fresh ? '<span class="tag mentor">New</span>' : ''}${issueLine(latest)}</p><h2>${escapeHtml(latest.title)}</h2><p>${escapeHtml(latest.preview)}</p>
+        <button type="button" class="ui-btn primary" data-issue="${latest.issue_no}">Read this issue</button></div></section>
+      ${past.length ? `<h2>Past issues</h2><div class="news-list">${past.map(n => `<button type="button" class="news-row" data-issue="${n.issue_no}">${issuePic(n)}<span>${issueLine(n)}<b>${escapeHtml(n.title)}</b>${escapeHtml(n.preview)}</span></button>`).join('')}</div>` : ''}`;
+  }
+
+  const tabsHtml = (current) => `<div class="tabs" role="navigation" aria-label="Journal and newsletter">${[['home', 'book', 'Journal'], ['newsletter', 'news', 'Newsletter']].map(([screen, name, label]) =>
+    `<button type="button" data-tab="${screen}" ${current === screen ? 'aria-current="page"' : ''}>${icon(name)}${label}</button>`).join('')}</div>`;
 
   function renderApp() {
     if (state.view !== 'member' && state.view !== 'leader') return;
@@ -2288,9 +2522,8 @@
       return;
     }
     if (isLeader) { dzRoot.innerHTML = `<div class="home">${leaderBody()}</div>`; bindLeader(); return; }
-    const tab = (screen, name, label) => `<button type="button" data-tab="${screen}" ${state.screen === screen ? 'aria-current="page"' : ''}>${icon(name)}${label}</button>`;
-    dzRoot.innerHTML = `<div class="home ${state.screen === 'entry' ? 'entry' : ''}">${state.screen === 'entry' ? entryHtml() : state.screen === 'newsletter' ? newsletterHtml() : homeHtml()}</div>
-      ${state.screen === 'entry' ? '' : `<div class="tabs" role="navigation" aria-label="Journal and newsletter">${tab('home', 'book', 'Journal')}${tab('newsletter', 'news', 'Newsletter')}</div>`}`;
+    const draw = { home: homeHtml, entry: entryHtml, newsletter: newsletterHtml, plan: planHtml }[state.screen];
+    dzRoot.innerHTML = `<div class="home ${state.screen === 'entry' ? 'entry' : state.screen === 'plan' ? 'narrow' : ''}">${draw()}</div>${state.screen === 'home' || state.screen === 'newsletter' ? tabsHtml(state.screen) : ''}`;
     bindMember();
   }
 
@@ -2306,7 +2539,13 @@
       loadPhotoLinks(shown);
       return;
     }
-    if (state.screen !== 'entry') return;
+    if (state.screen === 'plan') { bindPlan(); return; }
+    if (state.screen === 'newsletter') {
+      dzRoot.querySelectorAll('[data-issue]').forEach(btn => btn.addEventListener('click', () => goTo('newsletter', null, Number(btn.dataset.issue))));
+      on('issue-back', 'click', () => goTo('newsletter'));
+      on('news-subscribe', 'click', openPlan);
+      return;
+    }
     const date = state.selectedDate, entry = getDay(currentProfile.id, date);
     on('entry-back', 'click', () => goTo('home'));
     loadPhotoLinks(photosOf(date).map(p => p.path).filter(Boolean));
@@ -2316,6 +2555,7 @@
       on('ask-ai', 'click', () => showToast('The AI grammar check opens soon.'));
       on('ask-mentor', 'click', () => openMentorRequest(date));
       on('request-cancel', 'click', () => confirmCancelRequest(date));
+      on('missed-ok', 'click', () => { try { localStorage.setItem(MISSED_KEY, JSON.stringify([...closedMissed(), entry.missed].slice(-50))); } catch (e) {} entry.missed = null; renderApp(); });
       dzRoot.querySelectorAll('[data-zoom]').forEach(btn => btn.addEventListener('click', () => { const src = btn.firstElementChild.src; if (src) openLightbox(src); }));
       return;
     }
@@ -2378,13 +2618,12 @@
   }
 
 
-  document.getElementById('account-back-link').addEventListener('click', () => showApp(currentProfile.role === 'leader' ? 'leader' : 'member', { screen: 'home' }));
   document.getElementById('cookie-accept').addEventListener('click', () => window.EngKorConsent.accept());
   document.getElementById('cookie-decline').addEventListener('click', () => window.EngKorConsent.decline());
   document.getElementById('cookie-settings-link').addEventListener('click', (e) => { e.preventDefault(); window.EngKorConsent.openSettings(); });
   document.querySelectorAll('[data-start]').forEach(btn => btn.addEventListener('click', openStart));
   // The plan screen (Figma 04) and PayPal come next.
-  on('go-paid', 'click', () => { if (currentUser) showToast('Subscriptions open soon.'); else openStart(); });
+  on('go-paid', 'click', () => { if (currentProfile && currentProfile.role !== 'leader' && !isPendingDeletion()) openPlan(); else openStart(); });
   document.addEventListener('click', (e) => { if (e.target.id === 'ek-modal') closeModal(); });
   updateStartButtonLabel();
   const navLogo = document.getElementById('nav-logo');
@@ -2621,7 +2860,7 @@
       if (state.view === 'member' || state.view === 'leader') {
         if (hash === appHash()) return;
         if (state.view === 'leader') setRouteHash('#/dashboard');
-        else goTo(route.screen, route.selectedDate);
+        else goTo(route.screen, route.selectedDate, route.issue);
       }
       else if (currentProfile) showApp(currentProfile.role === 'leader' ? 'leader' : 'member', route);
       else if (!currentUser) showAuth();
