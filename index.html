@@ -796,19 +796,85 @@
   .tag.mentor { background: var(--m-tint-strong); color: var(--m-brand-text); }
   .tag.ai { background: var(--m-green-tint); color: var(--m-green); }
   .home-card { display: flex; flex-direction: column; gap: 16px; padding: 24px; border: 1px solid var(--m-line); border-radius: 20px; background: #FFFFFF; }
-  .home-card textarea { width: 100%; min-height: 240px; padding: 16px 18px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-ink); font-family: inherit; font-size: 16px; line-height: 26px; resize: vertical; }
+  .home-card textarea { width: 100%; min-height: 190px; padding: 0; border: none; outline: none; background: none; color: var(--m-ink); font-family: inherit; font-size: 16px; line-height: 26px; resize: none; overflow: hidden; }
   .home-card textarea::placeholder { color: var(--m-faint); }
-  .home-card textarea:focus { outline: 2px solid var(--m-brand); outline-offset: 0; border-color: transparent; }
   .home-text { font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .home-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 13px; color: var(--m-muted); }
-  .home-actions span:last-child { display: flex; gap: 10px; }
+  /* write an entry, one entry, ask a mentor */
+  .home-back { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; }
+  .home-back .ic { font-size: 16px; }
+  .home.entry { gap: 20px; padding: 28px 40px 56px; }
+  .entry-title p { color: var(--m-muted); }
+  .entry-title h1 { margin-top: 4px; font-size: 36px; line-height: 44px; }
+  .entry-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .entry-head > span { display: flex; gap: 8px; }
+  .topics-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .topics-head .ui-btn { flex: none; }
+  .home .topics-head h2 { font-family: inherit; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .topics-head p { margin-top: 2px; font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .topics button { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 12px; background: var(--m-tint); color: var(--m-ink); text-align: left; font-size: 16px; line-height: 24px; font-weight: 600; }
+  .topics button small { font-size: 13px; line-height: 19px; font-weight: 400; color: var(--m-muted); }
+  .topics button:hover { background: var(--m-tint-strong); }
+  .topics button[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--m-brand); }
+  .home-card.editor { gap: 18px; padding: 28px; }
+  .home-card.editor:focus-within:has(textarea:focus) { border-color: var(--m-brand); }
+  .photo-row { display: flex; align-items: center; gap: 12px; padding-top: 18px; border-top: 1px solid var(--m-line); font-size: 13px; line-height: 19px; }
+  .photo-list { display: flex; gap: 12px; }
+  .photo-list:empty { display: none; }
+  .photo-add, .photo-item { flex: none; width: 96px; height: 96px; border-radius: 12px; }
+  .photo-add { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px dashed var(--m-faint); background: none; color: var(--m-brand-text); font-size: 13px; line-height: 18px; font-weight: 500; }
+  .photo-add .ic { font-size: 22px; }
+  .photo-add:hover { background: var(--m-tint); }
+  .photo-item { position: relative; background: var(--m-tint); }
+  .photo-item img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .photo-item button { position: absolute; top: 0; right: 0; width: 34px; height: 34px; padding: 6px; background: none; color: #FFFFFF; font-size: 12px; }
+  .photo-item button span { width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--m-ink); }
+  .photo-row .note { flex: 1; color: var(--m-muted); }
+  .photo-row .count { color: var(--m-faint); white-space: nowrap; }
+  .entry-save { display: flex; justify-content: flex-end; gap: 12px; }
+  .ui-btn.text { border-color: transparent; background: none; color: var(--m-brand-text); }
+  .ui-btn.text:hover { background: var(--m-tint); }
+  .home-card.journal { gap: 24px; padding: 28px; }
+  .journal-photos { display: flex; gap: 16px; }
+  .journal-photos button { width: 280px; height: 180px; max-width: 50%; border-radius: 16px; overflow: hidden; background: var(--m-tint); cursor: zoom-in; }
+  .journal-photos img { width: 100%; height: 100%; object-fit: cover; }
+  img[data-photo]:not([src]) { visibility: hidden; }
+  .entry-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .entry-ask > div { display: flex; flex-direction: column; gap: 10px; }
+  .entry-ask p { font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .home-card.state { gap: 18px; padding: 28px; }
+  .state .home-back, .state > .ui-btn { align-self: flex-start; }
+  .state .mf { margin: 0; padding: 0; border: none; }
+  .state .note { font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .ek-modal-card.ask { max-width: 680px; padding: 32px; border-radius: 24px; background: #FFFFFF; text-align: left; display: flex; flex-direction: column; gap: 20px; }
+  .ek-modal-card.ask.small { max-width: 448px; padding: 28px; border-radius: 20px; gap: 16px; }
+  .ask h2 { font-size: 28px; line-height: 36px; font-weight: 700; }
+  .ask.small h2 { font-size: 20px; line-height: 28px; }
+  .ask-text { display: flex; flex-direction: column; gap: 6px; color: var(--m-muted); }
+  .ask-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .ask-head button { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--m-canvas); color: var(--m-ink); font-size: 18px; }
+  .ask-part { display: flex; flex-direction: column; gap: 8px; }
+  .ask-part b, .ask-part label { font-weight: 500; line-height: 20px; }
+  .ask-part small { font-size: 13px; line-height: 19px; color: var(--m-muted); }
+  .ask-part .count { text-align: right; color: var(--m-faint); }
+  .ask-entry { max-height: 142px; overflow-y: auto; padding: 16px 18px; border-radius: 12px; background: var(--m-canvas); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ask-part textarea { width: 100%; min-height: 92px; padding: 14px 16px; border: 1px solid var(--m-line); border-radius: 12px; background: #FFFFFF; color: var(--m-ink); font-family: inherit; font-size: 14px; line-height: 22px; resize: vertical; }
+  .ask-part textarea::placeholder { color: var(--m-faint); }
+  .ask-part textarea:focus { outline: 2px solid var(--m-brand); outline-offset: 0; border-color: transparent; }
+  .ask-info { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 12px; background: var(--m-tint); list-style: none; }
+  .ask-info li { display: flex; gap: 10px; }
+  .ask-info .ic { margin-top: 3px; font-size: 16px; color: var(--m-brand); }
+  .ask-actions { display: flex; justify-content: flex-end; gap: 12px; }
+  .ask.small .ask-actions { flex-direction: column; gap: 4px; padding-top: 4px; }
+  .ui-btn.danger { background: var(--m-danger); border-color: var(--m-danger); color: #FFFFFF; }
+  .ui-btn.danger:hover { background: #A93226; }
   .home-load { padding: 80px 20px; text-align: center; color: var(--m-muted); }
   .tabs { position: fixed; left: 50%; bottom: 24px; z-index: 15; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border: 1px solid rgba(255,255,255,0.8); border-radius: 40px; background: rgba(255,255,255,0.55); -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 8px 24px -2px rgba(77,41,15,0.14); }
   .tabs button { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 34px; background: none; color: var(--m-ink); font-size: 14px; line-height: 20px; font-weight: 500; }
   .tabs button .ic { font-size: 20px; }
   .tabs button[aria-current="page"] { background: rgba(255,255,255,0.92); color: var(--m-brand-text); box-shadow: 0 2px 8px rgba(77,41,15,0.10); }
   .tabs button[aria-current="page"] .ic { color: var(--m-brand); }
-  body[data-view="member"] .dz-toast { bottom: 104px; }
+  body:has(.tabs) .dz-toast { bottom: 104px; }
   .only-s { display: none; }
   @media (max-width: 640px) {
     body:not([data-view="landing"]) nav { height: 60px; padding: 0 12px 0 20px; }
@@ -834,6 +900,23 @@
     .home-row .txt { flex-direction: column; align-items: flex-start; }
     .home-row .txt > span:first-child { width: 100%; }
     .home-card { padding: 20px 16px; }
+    .home.entry { padding: 24px 20px 40px; }
+    .entry-title h1 { font-size: 28px; line-height: 36px; }
+    .entry-head { flex-direction: column; align-items: flex-start; }
+    .topics { grid-template-columns: 1fr; }
+    .home-card.editor, .home-card.journal, .home-card.state { padding: 20px; }
+    .photo-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .photo-row > div { display: flex; gap: 10px; max-width: 100%; }
+    .photo-list { gap: 10px; }
+    .photo-row .note { flex: none; }
+    .entry-save { flex-direction: column-reverse; gap: 10px; }
+    .journal-photos { gap: 10px; }
+    .journal-photos button { flex: 0 1 50%; height: 112px; }
+    .entry-ask { grid-template-columns: 1fr; }
+    .entry-ask .mentor { order: -1; }
+    .ek-modal-card.ask { padding: 24px 20px; }
+    .ask h2 { font-size: 20px; line-height: 28px; }
+    .ask-part textarea { font-size: 16px; }
   }
 
 </style>
@@ -1098,7 +1181,7 @@
     <button data-lb="in" aria-label="Zoom in">+</button>
     <button data-lb="fit">Fit</button>
   </div>
-  <img id="dz-lightbox-img" src="" alt="Submitted writing screenshot, enlarged">
+  <img id="dz-lightbox-img" src="" alt="Photo, enlarged">
 </div>
 <div class="dz-toast" id="dz-toast"></div>
 
@@ -1176,7 +1259,9 @@
     loaded: false, loadError: false,
     screen: 'home', editing: false, // member: 'home' (calendar) | 'entry' | 'newsletter'; editing = a saved entry is open for changes
     coupons: null, // { paid, total, remaining, period_end, renews }
-    diaryDrafts: {}, diarySaving: false, // text being typed, per date
+    diaryDrafts: {}, photoDrafts: {}, diarySaving: false, // text and photos not saved yet, per date
+    topics: [], topicSkip: 0, topic: null, // writing ideas; topic = the one picked
+    settings: { price_usd: '7', monthly_coupons: '4', reply_hours: '48', question_max_chars: '300' }, // app_settings replaces these
     requests: [], openRequestId: null, replySending: false, // mentor: feedback requests assigned to me
     replyDrafts: {}, // request id -> { answer, overall, items: [{ status, corrected, comment }] }
     calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), selectedDate: todayStr(),
@@ -1196,20 +1281,25 @@
       return;
     }
     const me = currentProfile.id;
-    const [diaries, photos, ai, requests, replies, coupons] = await Promise.all([
+    const [diaries, photos, ai, requests, replies, coupons, topics, settings] = await Promise.all([
       sb.from('diaries').select('id,date,body').eq('member_id', me),
-      sb.from('diary_photos').select('diary_id,path').order('position'),
+      sb.from('diary_photos').select('diary_id,path,position').order('position'),
       sb.from('ai_corrections').select('diary_id').eq('member_id', me).eq('status', 'succeeded'),
       sb.from('feedback_requests').select('id,diary_id,status,question,due_at').eq('member_id', me).in('status', ['waiting', 'answered']),
       sb.from('mentor_feedback').select('request_id,mentor_name,answer,sentences,overall,sent_at,seen_at'),
       sb.rpc('my_coupons'),
+      sb.from('journal_topics').select('ko,en').order('created_at').order('ko'),
+      sb.from('app_settings').select('key,value').in('key', Object.keys(state.settings)),
     ]);
     if (!currentProfile || currentProfile.id !== me) return; // logged out meanwhile
     const failed = [diaries, photos, ai, requests, replies, coupons].filter(r => r.error);
     failed.forEach(r => console.error(r.error));
+    [topics, settings].forEach(r => { if (r.error) console.error(r.error); }); // the journal works without these
+    state.topics = topics.data || [];
+    (settings.data || []).forEach(x => { if (x.value) state.settings[x.key] = x.value; });
     const mine = {}, byId = {}, byRequest = {};
     (diaries.data || []).forEach(d => { byId[d.id] = mine[d.date] = toEntry(d); });
-    (photos.data || []).forEach(p => { if (byId[p.diary_id]) byId[p.diary_id].photos.push(p.path); });
+    (photos.data || []).forEach(p => { if (byId[p.diary_id]) byId[p.diary_id].photos.push({ path: p.path, position: p.position }); });
     (ai.data || []).forEach(a => { if (byId[a.diary_id]) byId[a.diary_id].ai = true; });
     (requests.data || []).forEach(r => { if (byId[r.diary_id]) { byRequest[r.id] = byId[r.diary_id]; byId[r.diary_id].request = { id: r.id, status: r.status, question: r.question, dueAt: r.due_at }; } });
     (replies.data || []).forEach(f => {
@@ -1219,46 +1309,130 @@
     state.entries = { [me]: mine };
     state.coupons = (coupons.data || [])[0] || null;
     state.loadError = failed.length > 0; state.loaded = true;
+    if (state.screen === 'entry' && getDay(me, state.selectedDate) && hasDraft(state.selectedDate)) state.editing = true;
     renderNav();
     renderApp();
-    if (state.view === 'member' && state.screen === 'entry') markFeedbackSeen(state.selectedDate);
+    if (state.view === 'member' && state.screen === 'entry' && !state.editing) markFeedbackSeen(state.selectedDate);
   }
-  async function saveDiary(date) {
+  // Photos while an entry is being written: saved ones ({ path, position }) and new ones ({ blob, url }).
+  const PHOTO_MAX = 2;
+  const photosOf = (date) => state.photoDrafts[date] || (getDay(currentProfile.id, date) || { photos: [] }).photos;
+  // Unsaved changes; typing and undoing, or adding and removing a photo, doesn't count.
+  function hasDraft(date) {
+    const entry = getDay(currentProfile.id, date), text = state.diaryDrafts[date], photos = state.photoDrafts[date];
+    return (text !== undefined && text !== (entry ? entry.body : ''))
+      || (!!photos && (photos.some(p => p.blob) || photos.length !== (entry ? entry.photos.length : 0)));
+  }
+  function clearDraft(date) { delete state.diaryDrafts[date]; delete state.photoDrafts[date]; }
+
+  // Resizing also turns every picture into a JPEG and drops hidden data such as where it was taken.
+  function photoToJpeg(file) {
+    return new Promise((resolve, reject) => {
+      const src = URL.createObjectURL(file), img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale)); canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, canvas.width, canvas.height); // see-through PNGs would turn black
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(src);
+        canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error('could not convert the photo')), 'image/jpeg', 0.85);
+      };
+      img.onerror = () => { URL.revokeObjectURL(src); reject(new Error('could not read the photo')); };
+      img.src = src;
+    });
+  }
+  async function addPhotos(date, files) {
+    const me = currentProfile.id;
+    const free = PHOTO_MAX - photosOf(date).length;
+    if (files.length > free) showToast(`You can add up to ${PHOTO_MAX} photos.`, true);
+    for (const file of files.slice(0, free)) {
+      try {
+        const blob = await photoToJpeg(file);
+        if (!currentProfile || currentProfile.id !== me) return;
+        const now = photosOf(date), added = { blob, url: URL.createObjectURL(blob) };
+        // Taking the first photo's place keeps the same order after saving.
+        if (now.length < PHOTO_MAX) state.photoDrafts[date] = now[0] && now[0].position === 2 ? [added, ...now] : [...now, added];
+      } catch (err) { console.error(err); showToast("We couldn't open that photo. Please try a JPG or PNG.", true); }
+    }
+    renderApp();
+  }
+  async function callMedia(body) {
+    const { data, error } = await sb.functions.invoke('media', { body });
+    if (error || !data) throw error || new Error('no answer from media');
+    return data;
+  }
+  // Makes the saved photos match the draft. entry.photos and the draft follow each step, so trying again picks up where it stopped.
+  async function savePhotos(date, entry) {
+    const draft = state.photoDrafts[date];
+    if (!draft) return;
+    for (const old of entry.photos.filter(p => !draft.some(d => d.path === p.path))) {
+      await callMedia({ action: 'delete', path: old.path }); // file first, so none is left behind
+      const { error } = await sb.from('diary_photos').delete().eq('diary_id', entry.id).eq('path', old.path);
+      if (error) throw error;
+      entry.photos = entry.photos.filter(p => p !== old);
+    }
+    for (const item of draft.filter(p => p.blob)) {
+      const { path, uploadUrl } = await callMedia({ action: 'upload', date, contentType: 'image/jpeg', size: item.blob.size });
+      const put = { method: 'PUT', body: item.blob, headers: { 'Content-Type': 'image/jpeg' } };
+      if (window.AbortSignal && AbortSignal.timeout) put.signal = AbortSignal.timeout(90000);
+      const res = await fetch(uploadUrl, put);
+      if (!res.ok) throw new Error('photo upload failed with ' + res.status);
+      const position = entry.photos.some(p => p.position === 1) ? 2 : 1;
+      const { error } = await sb.from('diary_photos').insert({ diary_id: entry.id, path, position });
+      if (error) { callMedia({ action: 'delete', path }).catch(console.error); throw error; }
+      photoLinks[path] = { url: item.url, until: Infinity }; // already on this device
+      const saved = { path, position };
+      entry.photos = [...entry.photos, saved].sort((a, b) => a.position - b.position);
+      state.photoDrafts[date] = state.photoDrafts[date].map(p => p === item ? saved : p);
+    }
+  }
+  // next: what to open once it's saved ('ai' | 'mentor')
+  async function saveDiary(date, next) {
     if (state.diarySaving) return;
     const me = currentProfile.id;
     const existing = getDay(me, date);
     const body = (state.diaryDrafts[date] ?? (existing ? existing.body : '')).trim();
-    if (!body) { showToast('Write something before saving.', true); return; }
+    if (!body) { showToast('Write something before saving.', true); document.getElementById('diary-text').focus(); return; }
     state.diarySaving = true; renderApp();
     const { data, error } = await sb.from('diaries')
       .upsert({ member_id: me, date, body }, { onConflict: 'member_id,date' })
       .select('id,date,body').single();
-    state.diarySaving = false;
+    const here = () => currentProfile && currentProfile.id === me;
+    if (!here()) { state.diarySaving = false; return; }
     if (error || !data) {
       if (error) console.error(error);
+      state.diarySaving = false;
       showToast("Couldn't save your entry. Your text is still here, please try again.", true);
       renderApp();
       return;
     }
-    (state.entries[me] = state.entries[me] || {})[date] = { ...toEntry(data), ...existing, body: data.body };
+    const entry = (state.entries[me] = state.entries[me] || {})[date] = { ...toEntry(data), ...existing, body: data.body };
     delete state.diaryDrafts[date];
-    state.editing = false;
-    showToast('Saved.');
+    let photoError = null;
+    try { await savePhotos(date, entry); } catch (err) { console.error(err); photoError = err; }
+    state.diarySaving = false;
+    if (!here()) return;
+    const open = state.view === 'member' && state.screen === 'entry' && state.selectedDate === date;
+    if (photoError) {
+      if (open) state.editing = true;
+      showToast("Your text is saved, but the photos aren't yet. Please try again.", true, 6000);
+      renderApp();
+      return;
+    }
+    delete state.photoDrafts[date];
+    if (open) state.editing = false;
+    showToast(next === 'ai' ? 'Saved. The AI grammar check opens soon.' : 'Saved.');
     renderApp();
+    if (open) { window.scrollTo(0, 0); if (next === 'mentor') openMentorRequest(date); }
   }
   function confirmDeleteDiary(date) {
     const entry = getDay(currentProfile.id, date);
     if (!entry) return;
-    showModal(`
-      <h2>Delete this entry?</h2>
-      <p style="margin:10px 0 0;">Your entry for <b>${longDate(date)}</b> and its photos and feedback will be permanently deleted.</p>
-      <p style="margin:8px 0 0;">If a mentor hasn't replied yet, the request is canceled and your coupon comes back.</p>
-      <div class="modal-actions">
-        <button type="button" class="btn-sm" id="diary-del-cancel">Cancel</button>
-        <button type="button" class="btn-danger" id="diary-del-ok">Delete entry</button>
-      </div>
-    `);
-    document.getElementById('diary-del-cancel').addEventListener('click', closeModal);
+    smallDialog('Delete this entry?', [`Your entry for ${longDate(date)} and its photos and feedback will be permanently deleted.`,
+      ...(isWaiting(entry) ? ["Your mentor hasn't replied yet, so the request is canceled and your coupon comes back."] : [])],
+      '<button type="button" class="ui-btn danger" id="diary-del-ok">Delete entry</button><button type="button" class="ui-btn text" id="ask-close">Cancel</button>');
     document.getElementById('diary-del-ok').addEventListener('click', async (e) => {
       e.target.disabled = true;
       // The server removes the photo files too, so members can't delete the row directly.
@@ -1266,7 +1440,7 @@
       closeModal();
       if (error) { console.error(error); showToast("Couldn't delete it. Please try again.", true); return; }
       delete state.entries[currentProfile.id][date];
-      delete state.diaryDrafts[date];
+      clearDraft(date);
       showToast('Entry deleted.');
       goTo('home');
       loadAll(); // a canceled request gives its coupon back
@@ -1297,6 +1471,10 @@
     right: '<path d="m9 18 6-6-6-6"/>',
     inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
     flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    image: '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+    x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
     pen: '<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
     msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
   };
@@ -1615,7 +1793,7 @@
       sessionRoutedOnce = true;
     } else {
       currentUser = null; currentProfile = null;
-      state.entries = {}; state.coupons = null; state.diaryDrafts = {}; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
+      state.entries = {}; state.coupons = null; state.diaryDrafts = {}; state.photoDrafts = {}; state.topic = null; state.requests = []; state.openRequestId = null; state.replyDrafts = {};
       renderNav();
       updateStartButtonLabel();
       if (state.view !== 'landing' && (state.view !== 'auth' || authMode === 'consent')) showLanding();
@@ -1660,16 +1838,18 @@
   }
   const appHash = () => state.view === 'leader' || state.screen === 'home' ? '#/dashboard' : state.screen === 'entry' ? '#/entry/' + state.selectedDate : '#/newsletter';
   function goTo(screen, date) {
-    state.screen = screen; state.editing = false;
+    state.screen = screen; state.topic = null;
     if (date) {
       state.selectedDate = date;
       const [y, m] = date.split('-').map(Number);
       state.calYear = y; state.calMonth = m - 1;
     }
+    // Unsaved changes to a saved entry open where they were left.
+    state.editing = screen === 'entry' && !!getDay(currentProfile.id, state.selectedDate) && hasDraft(state.selectedDate);
     setRouteHash(appHash());
     renderApp();
     window.scrollTo(0, 0);
-    if (screen === 'entry') markFeedbackSeen(state.selectedDate);
+    if (screen === 'entry' && !state.editing) markFeedbackSeen(state.selectedDate);
   }
   function showApp(view, route) {
     if (isPendingDeletion()) { showLanding(); showRestoreModal(); return; }
@@ -1700,7 +1880,7 @@
   // ---- generic modal (welcome popup, cohort-full notice) ----
   function showModal(html, opts = {}) {
     const body = document.getElementById('ek-modal-body');
-    body.classList.toggle('wide', !!opts.wide);
+    body.className = `ek-modal-card ${opts.look || (opts.wide ? 'wide' : '')}`;
     body.innerHTML = html;
     document.getElementById('ek-modal').classList.add('open');
   }
@@ -2056,7 +2236,7 @@
   }
   // Half-written entries and replies are only kept in this tab.
   window.addEventListener('beforeunload', (e) => {
-    const started = Object.keys(state.diaryDrafts).length || Object.values(state.replyDrafts).some(d => d.answer || d.overall || d.items.some(it => it.status));
+    const started = (currentProfile && Object.keys({ ...state.diaryDrafts, ...state.photoDrafts }).some(hasDraft)) || Object.values(state.replyDrafts).some(d => d.answer || d.overall || d.items.some(it => it.status));
     if (started) e.preventDefault();
   });
 
@@ -2108,9 +2288,10 @@
     const { data, error } = await sb.functions.invoke('media', { body: { action: 'view', paths: need } });
     if (error || !data) { console.error('loading photos failed', error); return; }
     need.forEach(p => { if (data.urls[p]) photoLinks[p] = { url: data.urls[p], until: Date.now() + 50 * 60000 }; });
-    if (state.view === 'member' && state.screen === 'home') renderApp();
+    if (state.view !== 'member') return;
+    if (state.screen === 'home') renderApp(); else fillPhotos(); // redrawing would interrupt typing
   }
-  const coverHtml = (e) => { const link = e && e.photos[0] && photoLinks[e.photos[0]]; return link && link.url ? `<img src="${escapeHtml(link.url)}" alt="">` : ''; };
+  const coverHtml = (e) => { const link = e && e.photos[0] && photoLinks[e.photos[0].path]; return link && link.url ? `<img src="${escapeHtml(link.url)}" alt="">` : ''; };
   const isWaiting = (e) => !!(e.request && e.request.status === 'waiting');
   const isUnread = (e) => !!(e.feedback && !e.seenAt);
 
@@ -2165,27 +2346,168 @@
       <section class="home-recent"><h2>Recent entries</h2>${recent || '<p class="muted">Your entries will show up here.</p>'}</section>`;
   }
 
-  // ---- member: one entry (simple version until Figma 07 and 08 are built) ----
+  // ---- member: write an entry, read an entry ----
+  // Three topics a day, in turn; "Other topics" shows the next three.
+  function topicsHtml() {
+    const all = state.topics;
+    if (!all.length) return '';
+    const start = Math.floor(Date.parse(todayStr()) / 86400000) * 3 + state.topicSkip;
+    const shown = Array.from({ length: Math.min(3, all.length) }, (_, i) => all[(start + i) % all.length]);
+    return `<section class="home-card" style="padding:22px;">
+      <div class="topics-head"><div><h2>Today's topics</h2><p>Pick one to start, or write about anything you like.</p></div>
+        ${all.length > 3 ? '<button type="button" class="ui-btn small" id="topic-more">Other topics</button>' : ''}</div>
+      <div class="topics">${shown.map(t => `<button type="button" data-topic="${escapeHtml(t.ko)}" aria-pressed="${state.topic === t.ko}"><span lang="ko">${escapeHtml(t.ko)}</span><small>${escapeHtml(t.en)}</small></button>`).join('')}</div>
+    </section>`;
+  }
+  // Saved photos get their link from fillPhotos() when it isn't known yet.
+  function photoImg(p, alt) {
+    const link = p.path && photoLinks[p.path], url = p.url || (link && link.url);
+    return `<img ${url ? `src="${escapeHtml(url)}"` : ''} data-photo="${escapeHtml(p.path || '')}" alt="${alt}">`;
+  }
+  function fillPhotos() {
+    dzRoot.querySelectorAll('img[data-photo]:not([src])').forEach(img => {
+      const link = photoLinks[img.dataset.photo];
+      if (link && link.url) img.src = link.url;
+    });
+  }
+  const countLabel = (n) => n > DIARY_MAX_CHARS - 500 ? `${n} / ${DIARY_MAX_CHARS} characters` : `${n} character${n === 1 ? '' : 's'}`;
+  const fullDate = (date) => new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const backHtml = `<button type="button" class="ui-link quiet home-back" id="entry-back">${icon('left')}Back to calendar</button>`;
+
+  function writeHtml(date, entry) {
+    const text = state.diaryDrafts[date] ?? (entry ? entry.body : ''), photos = photosOf(date), off = state.diarySaving ? 'disabled' : '';
+    const button = (id, look, label) => `<button type="button" class="ui-btn ${look}" id="${id}" ${off}>${label}</button>`;
+    return `${backHtml}
+      <div class="entry-title"><p>${fullDate(date)}</p><h1>${entry ? 'Edit journal' : date === todayStr() ? "Today's journal" : 'Journal'}</h1></div>
+      ${entry ? '' : topicsHtml()}
+      <section class="home-card editor">
+        <textarea id="diary-text" lang="ko" maxlength="${DIARY_MAX_CHARS}" aria-label="Entry for ${longDate(date)}" placeholder="${escapeHtml(!entry && state.topic || 'Write in Korean…')}" ${off}>${escapeHtml(text)}</textarea>
+        <div class="photo-row">
+          <div class="photo-list">
+            ${photos.length < PHOTO_MAX ? `<button type="button" class="photo-add" id="photo-add" ${off}>${icon('image')}Add photo</button>` : ''}
+            ${photos.map((p, i) => `<div class="photo-item">${photoImg(p, `Photo ${i + 1}`)}<button type="button" data-remove-photo="${i}" aria-label="Remove photo ${i + 1}" ${off}><span>${icon('x')}</span></button></div>`).join('')}
+          </div>
+          <input type="file" id="photo-file" accept="image/jpeg,image/png" multiple hidden>
+          <p class="note">Up to ${PHOTO_MAX} photos per entry · JPG/PNG<br>Shows on your calendar · Photos are not sent to AI</p>
+          <span class="count" id="diary-count">${countLabel(text.length)}</span>
+        </div>
+      </section>
+      ${entry && entry.request ? '<p class="muted">Edits you make after the request aren\'t sent to your mentor.</p>' : ''}
+      <div class="entry-save">${entry
+        ? button('diary-cancel', '', 'Cancel') + button('diary-save', 'primary', state.diarySaving ? 'Saving...' : 'Save changes')
+        : button('diary-save', 'text', state.diarySaving ? 'Saving...' : 'Save without correction') + button('diary-save-ai', '', 'Get AI grammar check') + button('diary-save-mentor', 'primary', 'Request Korean mentor feedback')}</div>`;
+  }
   function entryHtml() {
     const date = state.selectedDate, entry = getDay(currentProfile.id, date);
-    const text = state.diaryDrafts[date] ?? (entry ? entry.body : '');
-    const writing = !entry || state.editing;
-    return `
-      <div><button type="button" class="ui-link quiet" id="entry-back">← Calendar</button>
-        <h1 style="margin-top:8px;">${new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' })}</h1></div>
-      <section class="home-card">${writing ? `
-        <textarea id="diary-text" lang="ko" maxlength="${DIARY_MAX_CHARS}" aria-label="Entry for ${longDate(date)}" placeholder="Write about your day in Korean...">${escapeHtml(text)}</textarea>
-        ${entry && entry.request ? '<p class="muted">Your mentor sees this entry as it was when you asked for feedback.</p>' : ''}
-        <div class="home-actions"><span id="diary-count">${text.length} / ${DIARY_MAX_CHARS}</span><span>
-          ${entry ? '<button type="button" class="ui-btn" id="diary-cancel">Cancel</button>' : ''}
-          <button type="button" class="ui-btn primary" id="diary-save" ${state.diarySaving ? 'disabled' : ''}>${state.diarySaving ? 'Saving...' : 'Save'}</button></span></div>` : `
+    if (!entry || state.editing) return writeHtml(date, entry);
+    const c = state.coupons, r = entry.request;
+    const ask = [
+      entry.ai ? '' : '<div><button type="button" class="ui-btn big" id="ask-ai">AI grammar check</button><p>Free · 1 a day · opens soon</p></div>',
+      r ? '' : `<div class="mentor"><button type="button" class="ui-btn primary big" id="ask-mentor">Korean mentor feedback ★</button>
+        <p>${c && c.paid ? `Uses 1 coupon (${c.remaining}/${c.total} left)` : 'Paid plan'} · reply within ${state.settings.reply_hours}h, Korean business days</p></div>`,
+    ].join('');
+    return `${backHtml}
+      <div class="entry-head"><h1>${fullDate(date)} · Journal</h1><span>
+        <button type="button" class="ui-btn small" id="diary-edit">Edit</button><button type="button" class="ui-btn small" id="diary-delete">Delete</button></span></div>
+      <section class="home-card journal">
         <p class="home-text" lang="ko">${escapeHtml(entry.body)}</p>
-        <div class="home-actions"><span>${tagHtml(entry)}</span><span>
-          <button type="button" class="ui-btn" id="diary-delete">Delete</button>
-          <button type="button" class="ui-btn" id="diary-edit">Edit</button></span></div>
-        ${entry.feedback ? feedbackHtml(entry.feedback) : ''}`}
+        ${entry.photos.length ? `<div class="journal-photos">${entry.photos.map((p, i) => `<button type="button" data-zoom aria-label="Enlarge photo ${i + 1}">${photoImg(p, `Photo ${i + 1} of ${shortDate(date)}`)}</button>`).join('')}</div>` : ''}
       </section>
-      <p class="muted">Your journal is private. A mentor sees an entry's text only when you ask for feedback on it, and never your photos.</p>`;
+      ${isWaiting(entry) ? `<section class="home-card state">
+        <div class="mr-head"><h2>Mentor feedback requested</h2><span class="tag mentor">Due by ${kstDue(r.dueAt)}</span></div>
+        ${r.question ? `<div class="mr-box"><b>Your question</b><p>${escapeHtml(r.question)}</p></div>` : ''}
+        <p class="note">Edits you make after the request aren't sent to your mentor.</p>
+        <button type="button" class="ui-btn small" id="request-cancel">Cancel request</button></section>` : ''}
+      ${entry.feedback ? `<section class="home-card state">${feedbackHtml(entry.feedback)}</section>` : ''}
+      ${ask ? `<div class="entry-ask">${ask}</div>` : ''}`;
+  }
+
+  // ---- member: ask a mentor ----
+  const questionDrafts = {}; // diary id -> question typed so far
+  function smallDialog(title, lines, buttons) {
+    showModal(`<h2>${title}</h2><div class="ask-text">${lines.map(l => `<p>${l}</p>`).join('')}</div><div class="ask-actions">${buttons}</div>`, { look: 'ask small' });
+    on('ask-close', 'click', closeModal);
+  }
+  function openMentorRequest(date) {
+    const entry = getDay(currentProfile.id, date), c = state.coupons;
+    if (!entry || entry.request || !c) return;
+    const set = state.settings;
+    if (!c.paid) {
+      smallDialog('Want to get mentor feedback?', ['Mentor feedback is a paid feature.',
+        `$${escapeHtml(set.price_usd)}/month: weekly Korean newsletter + ${escapeHtml(set.monthly_coupons)} mentor coupons a month`,
+        "If you're not satisfied, you can get a refund within one week."],
+        `<button type="button" class="ui-btn primary" id="ask-subscribe">Subscribe ($${escapeHtml(set.price_usd)}/month)</button><button type="button" class="ui-btn text" id="ask-close">Cancel</button>`);
+      on('ask-subscribe', 'click', () => { closeModal(); showToast('Subscriptions open soon.'); });
+      return;
+    }
+    if (c.remaining < 1) {
+      const end = new Date(c.period_end).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      smallDialog(`You've used all ${c.total} coupons this month`, [c.renews ? `New coupons arrive with your next payment on ${end}.` : `Your plan ends on ${end}.`],
+        '<button type="button" class="ui-btn primary" id="ask-close">OK</button>');
+      return;
+    }
+    const max = Number(set.question_max_chars), question = questionDrafts[entry.id] || '';
+    showModal(`
+      <div class="ask-head"><h2>Request Korean mentor feedback</h2><button type="button" id="ask-x" aria-label="Close">${icon('x')}</button></div>
+      <div class="ask-part"><b>Your entry · ${fullDate(date)}</b><div class="ask-entry" lang="ko" tabindex="0">${escapeHtml(entry.body)}</div></div>
+      <div class="ask-part"><label for="ask-question">Anything you want to ask? (optional)</label>
+        <small>Write it here and your mentor will use it when giving feedback.</small>
+        <textarea id="ask-question" maxlength="${max}" placeholder='e.g. Does "어제 친구랑 놀았어요" sound natural? Which ending is more polite here?'>${escapeHtml(question)}</textarea>
+        <small class="count" id="ask-count">${question.length} / ${max}</small></div>
+      <ul class="ask-info">
+        <li>${icon('ticket')}<span>Uses 1 coupon · Coupons this month: ${c.remaining}/${c.total} → ${c.remaining - 1}/${c.total}</span></li>
+        <li>${icon('clock')}<span>Reply within ${escapeHtml(set.reply_hours)}h (Korean business days)<span id="ask-due"></span></span></li>
+        <li>${icon('info')}<span>Your mentor sees the entry as it is now. Later edits won't be sent.</span></li></ul>
+      <p class="auth-msg error" id="ask-error" role="alert"></p>
+      <div class="ask-actions"><button type="button" class="ui-btn" id="ask-close">Cancel</button><button type="button" class="ui-btn primary" id="ask-send">Send request</button></div>`, { look: 'ask' });
+    on('ask-x', 'click', closeModal);
+    on('ask-close', 'click', closeModal);
+    on('ask-question', 'input', (e) => { questionDrafts[entry.id] = e.target.value; document.getElementById('ask-count').textContent = `${e.target.value.length} / ${max}`; });
+    on('ask-send', 'click', () => sendMentorRequest(entry));
+    sb.rpc('next_feedback_due').then(({ data }) => { const el = document.getElementById('ask-due'); if (data && el) el.textContent = ` · by ${kstDue(data)}`; });
+  }
+  async function sendMentorRequest(entry) {
+    const me = currentProfile.id, send = document.getElementById('ask-send'), question = (questionDrafts[entry.id] || '').trim();
+    send.disabled = true; send.textContent = 'Sending...';
+    const { data, error } = await sb.rpc('request_mentor_feedback', { p_diary: entry.id, p_question: question || null });
+    if (!currentProfile || currentProfile.id !== me) return;
+    const made = (data || [])[0];
+    if (error || !made) {
+      console.error(error);
+      const m = (error && error.message) || '';
+      if (/ALREADY_REQUESTED|NO_COUPONS_LEFT|PAID_ONLY|DIARY_NOT_FOUND/.test(m)) { // changed on another device
+        closeModal();
+        showToast(m.includes('ALREADY_REQUESTED') ? 'You already asked for feedback on this entry.' : m.includes('DIARY_NOT_FOUND') ? 'This entry was deleted.' : 'You have no coupons left to use.', true);
+        loadAll();
+      } else if (send.isConnected) {
+        send.disabled = false; send.textContent = 'Send request';
+        document.getElementById('ask-error').textContent = "Couldn't send your request. Please try again.";
+      } else showToast("Couldn't send your request. Please try again.", true);
+      return;
+    }
+    entry.request = { id: made.request_id, status: 'waiting', question: question || null, dueAt: made.due_at };
+    state.coupons.remaining = made.coupons_remaining;
+    delete questionDrafts[entry.id];
+    if (send.isConnected) closeModal();
+    showToast('Request sent.');
+    renderNav(); renderApp();
+    const { error: mailError } = await sb.functions.invoke('notify-submission', { body: { requestId: made.request_id } });
+    if (mailError) console.error('request email failed', mailError);
+  }
+  function confirmCancelRequest(date) {
+    const entry = getDay(currentProfile.id, date);
+    smallDialog('Cancel this request?', ["Your mentor won't review this entry, and your coupon comes back."],
+      '<button type="button" class="ui-btn danger" id="request-cancel-ok">Cancel request</button><button type="button" class="ui-btn text" id="ask-close">Keep it</button>');
+    on('request-cancel-ok', 'click', async (e) => {
+      e.target.disabled = true;
+      const { error } = await sb.rpc('cancel_feedback_request', { p_request: entry.request.id });
+      closeModal();
+      if (error) console.error(error);
+      const closed = error && (error.message || '').includes('CANNOT_CANCEL');
+      showToast(!error ? 'Request canceled. Your coupon is back.' : closed ? 'This request is already closed.' : "Couldn't cancel it. Please try again.", !!error);
+      if (!error) { entry.request = null; renderApp(); }
+      if (!error || closed) loadAll();
+    });
   }
   // Placeholder until the newsletter screens (Figma 11) are built.
   const newsletterHtml = () => `<h1>Newsletter</h1><section class="home-card"><h2>Coming soon</h2><p class="muted">Your weekly Korean newsletter will show up here.</p></section>`;
@@ -2201,7 +2523,7 @@
     }
     if (isLeader) { dzRoot.innerHTML = `<div class="home">${leaderBody()}</div>`; bindLeader(); return; }
     const tab = (screen, name, label) => `<button type="button" data-tab="${screen}" ${state.screen === screen ? 'aria-current="page"' : ''}>${icon(name)}${label}</button>`;
-    dzRoot.innerHTML = `<div class="home">${state.screen === 'entry' ? entryHtml() : state.screen === 'newsletter' ? newsletterHtml() : homeHtml()}</div>
+    dzRoot.innerHTML = `<div class="home ${state.screen === 'entry' ? 'entry' : ''}">${state.screen === 'entry' ? entryHtml() : state.screen === 'newsletter' ? newsletterHtml() : homeHtml()}</div>
       ${state.screen === 'entry' ? '' : `<div class="tabs" role="navigation" aria-label="Journal and newsletter">${tab('home', 'book', 'Journal')}${tab('newsletter', 'news', 'Newsletter')}</div>`}`;
     bindMember();
   }
@@ -2214,21 +2536,48 @@
       on('cal-prev', 'click', () => turn(-1, 'cal-prev'));
       on('cal-next', 'click', () => turn(1, 'cal-next'));
       const month = `${state.calYear}-${pad2(state.calMonth + 1)}-`, dates = datesOf(currentProfile.id);
-      const shown = dates.filter((d, i) => i < 3 || d.startsWith(month)).map(d => getDay(currentProfile.id, d).photos[0]).filter(Boolean);
+      const shown = dates.filter((d, i) => i < 3 || d.startsWith(month)).map(d => getDay(currentProfile.id, d).photos[0]).filter(Boolean).map(p => p.path);
       loadPhotoLinks(shown);
       return;
     }
     if (state.screen !== 'entry') return;
-    const date = state.selectedDate;
+    const date = state.selectedDate, entry = getDay(currentProfile.id, date);
     on('entry-back', 'click', () => goTo('home'));
-    on('diary-text', 'input', (e) => {
-      state.diaryDrafts[date] = e.target.value;
-      document.getElementById('diary-count').textContent = `${e.target.value.length} / ${DIARY_MAX_CHARS}`;
+    loadPhotoLinks(photosOf(date).map(p => p.path).filter(Boolean));
+    if (entry && !state.editing) {
+      on('diary-edit', 'click', () => { state.editing = true; renderApp(); window.scrollTo(0, 0); document.getElementById('diary-text').focus({ preventScroll: true }); });
+      on('diary-delete', 'click', () => confirmDeleteDiary(date));
+      on('ask-ai', 'click', () => showToast('The AI grammar check opens soon.'));
+      on('ask-mentor', 'click', () => openMentorRequest(date));
+      on('request-cancel', 'click', () => confirmCancelRequest(date));
+      dzRoot.querySelectorAll('[data-zoom]').forEach(btn => btn.addEventListener('click', () => { const src = btn.firstElementChild.src; if (src) openLightbox(src); }));
+      return;
+    }
+    const text = document.getElementById('diary-text');
+    const fit = () => { const y = window.scrollY; text.style.height = 'auto'; text.style.height = text.scrollHeight + 'px'; window.scrollTo(0, y); };
+    fit();
+    text.addEventListener('input', () => {
+      state.diaryDrafts[date] = text.value;
+      document.getElementById('diary-count').textContent = countLabel(text.value.length);
+      fit();
     });
+    dzRoot.querySelectorAll('[data-topic]').forEach(btn => btn.addEventListener('click', () => {
+      state.topic = state.topic === btn.dataset.topic ? null : btn.dataset.topic;
+      renderApp();
+      document.getElementById('diary-text').focus();
+    }));
+    on('topic-more', 'click', () => { state.topicSkip += 3; renderApp(); document.getElementById('topic-more').focus(); });
+    const file = document.getElementById('photo-file');
+    on('photo-add', 'click', () => file.click());
+    file.addEventListener('change', () => addPhotos(date, [...file.files]));
+    dzRoot.querySelectorAll('[data-remove-photo]').forEach(btn => btn.addEventListener('click', () => {
+      state.photoDrafts[date] = photosOf(date).filter((p, i) => i !== Number(btn.dataset.removePhoto));
+      renderApp();
+    }));
     on('diary-save', 'click', () => saveDiary(date));
-    on('diary-cancel', 'click', () => { delete state.diaryDrafts[date]; state.editing = false; renderApp(); });
-    on('diary-edit', 'click', () => { state.editing = true; renderApp(); document.getElementById('diary-text').focus(); });
-    on('diary-delete', 'click', () => confirmDeleteDiary(date));
+    on('diary-save-ai', 'click', () => saveDiary(date, 'ai'));
+    on('diary-save-mentor', 'click', () => saveDiary(date, 'mentor'));
+    on('diary-cancel', 'click', () => { clearDraft(date); state.editing = false; renderApp(); window.scrollTo(0, 0); });
   }
 
   const on = (id, type, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(type, fn); };
